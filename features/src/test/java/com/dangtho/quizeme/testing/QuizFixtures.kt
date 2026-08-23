@@ -28,21 +28,24 @@ fun quizFixture(
     status = status,
 )
 
-fun quizDetailFixture(quiz: Quiz = quizFixture()): QuizDetail {
-    val questionId = QuestionId("${quiz.id.value}.q01")
+fun quizDetailFixture(
+    quiz: Quiz = quizFixture(),
+    questionCount: Int = quiz.questionCount,
+): QuizDetail {
     return QuizDetail(
-        quiz = quiz,
-        questions = listOf(
+        quiz = quiz.copy(questionCount = questionCount),
+        questions = (1..questionCount).map { number ->
+            val questionId = QuestionId("${quiz.id.value}.q${number.toString().padStart(2, '0')}")
             Question(
                 id = questionId,
                 quizId = quiz.id,
-                text = "A fun question?",
-                order = 1,
+                text = "A fun question $number?",
+                order = number,
                 options = listOf(
-                    Option(OptionId("${questionId.value}.a"), questionId, "A"),
-                    Option(OptionId("${questionId.value}.b"), questionId, "B"),
+                    Option(OptionId("${questionId.value}.a"), questionId, "Answer A"),
+                    Option(OptionId("${questionId.value}.b"), questionId, "Answer B"),
                 ),
-            ),
-        ),
+            )
+        },
     )
 }

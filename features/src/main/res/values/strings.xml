@@ -79,6 +79,30 @@
     <string name="quiz_not_found">Quiz not found</string>
     <string name="quiz_not_found_description">This quiz may have moved or the link is invalid.</string>
     <string name="start_quiz">Start Quiz</string>
-    <string name="quiz_player_phase_3_note">Question answering arrives in Phase 3.</string>
     <string name="tag_format">#%1$s</string>
+
+    <string name="quiz_player_loading">Getting your questions ready…</string>
+    <string name="quiz_player_error">The quiz could not be started. Please try again.</string>
+    <string name="quiz_not_ready">This quiz isn’t ready yet</string>
+    <string name="quiz_not_ready_description">There are no questions to play right now.</string>
+    <string name="question_progress">Question %1$d / %2$d</string>
+    <string name="answer_selected">Selected</string>
+    <string name="answer_not_selected">Not selected</string>
+    <string name="answer_required">Pick an answer first 😄</string>
+    <string name="previous_question">Previous</string>
+    <string name="next_question">Next</string>
+    <string name="finish_quiz">Finish Quiz</string>
+    <string name="quit_quiz_title">Quit quiz?</string>
+    <string name="quit_quiz_message">You can lose your current answers.</string>
+    <string name="keep_playing">Keep Playing</string>
+    <string name="quit_quiz_confirm">Quit</string>
+    <string name="emoji_party" translatable="false">🎉</string>
+    <string name="quiz_complete_title">Quiz Complete!</string>
+    <string name="quiz_complete_description">You completed:\n%1$s</string>
+    <plurals name="quiz_complete_count">
+        <item quantity="one">%1$d / %2$d question</item>
+        <item quantity="other">%1$d / %2$d questions</item>
+    </plurals>
+    <string name="see_my_result">See My Result</string>
+    <string name="result_phase_4_note">Your vibe reveal arrives in Phase 4.</string>
 </resources>

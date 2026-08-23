@@ -24,9 +24,9 @@ share.
 3. Result sharing
 4. Returning users
 
-## Phase 2 scope
+## Phase 3 scope
 
-Phase 2 delivers the offline quiz catalog, content models, category/search
-discovery, and generic quiz details on top of the existing application shell.
-Gameplay, scoring, results, sharing, backend services, authentication,
-analytics, and gamification remain out of scope.
+Phase 3 delivers one generic Quiz Player, in-memory session behavior, answer
+selection and revision, deterministic navigation, quit confirmation, and a
+clean completion payload. Scoring, results, persistence, sharing, backend
+services, authentication, analytics, and gamification remain out of scope.

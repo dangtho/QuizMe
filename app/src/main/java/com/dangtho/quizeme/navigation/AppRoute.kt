@@ -17,6 +17,8 @@ object AppRoute {
     object QuizPlayer {
         const val QuizIdArgument = "quizId"
         const val Pattern = "quiz/{$QuizIdArgument}/play"
+
+        fun create(quizId: String): String = "quiz/${Uri.encode(quizId)}/play"
     }
 
     object Result {

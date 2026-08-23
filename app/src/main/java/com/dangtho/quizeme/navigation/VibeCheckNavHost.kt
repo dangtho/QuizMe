@@ -12,15 +12,18 @@ import com.dangtho.quizeme.presentation.explore.ExploreRoute
 import com.dangtho.quizeme.presentation.home.HomeRoute
 import com.dangtho.quizeme.presentation.profile.ProfileScreen
 import com.dangtho.quizeme.presentation.quizdetail.QuizDetailRoute
+import com.dangtho.quizeme.presentation.quizplayer.QuizPlayerRoute
 
 @Composable
 fun VibeCheckNavHost(
     navController: NavHostController,
     container: VibeCheckContainer,
     onNavigateToQuiz: (String) -> Unit,
+    onNavigateToQuizPlayer: (String) -> Unit,
     onNavigateToExplore: () -> Unit,
     onBack: () -> Unit,
     onComingSoon: () -> Unit,
+    onResultComingSoon: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -61,7 +64,25 @@ fun VibeCheckNavHost(
                 quizId = quizId,
                 getQuizById = container.getQuizById,
                 onBack = onBack,
-                onStartQuiz = onComingSoon,
+                onStartQuiz = { onNavigateToQuizPlayer(quizId) },
+            )
+        }
+        composable(
+            route = AppRoute.QuizPlayer.Pattern,
+            arguments = listOf(
+                navArgument(AppRoute.QuizPlayer.QuizIdArgument) {
+                    type = NavType.StringType
+                },
+            ),
+        ) { backStackEntry ->
+            val quizId = backStackEntry.arguments
+                ?.getString(AppRoute.QuizPlayer.QuizIdArgument)
+                .orEmpty()
+            QuizPlayerRoute(
+                quizId = quizId,
+                getQuizById = container.getQuizById,
+                onExit = onBack,
+                onResultComingSoon = onResultComingSoon,
             )
         }
     }
