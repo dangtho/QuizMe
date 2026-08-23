@@ -3,8 +3,9 @@
 ## Approach
 
 The app uses Kotlin, Jetpack Compose, Material 3, Clean Architecture, and MVVM.
-Phase 0 established physical Gradle boundaries; Phase 1 adds the application
-shell and reusable design system without changing those boundaries.
+Phase 0 established physical Gradle boundaries, Phase 1 added the application
+shell, and Phase 2 adds a local-first quiz content pipeline without changing
+dependency direction.
 
 ```text
 Android composition root
@@ -21,7 +22,7 @@ independent of whether content eventually comes from JSON or an API.
 ## Module dependency graph
 
 ```text
-:app      -> :features, :core
+:app      -> :features, :data, :core
 :features -> :domain, :core
 :data     -> :domain
 :domain   -> no project modules
@@ -35,9 +36,8 @@ independent of whether content eventually comes from JSON or an API.
 - `:data` owns repository implementations, sources, source models, and mappers.
 - `:features` owns Compose, ViewModels, UI state/events, and feature navigation.
 
-`:app` will add a dependency on `:data` when an approved feature needs runtime
-repository composition. Phase 1 does not retain that dependency solely for
-placeholder content.
+`:app` owns the Phase 2 manual composition root and supplies data-backed use
+cases to feature routes. No DI framework is required for this scope.
 
 The first `:features` module may split by feature later when build scale or
 ownership justifies it. `:data` does not depend on the UI-oriented `:core`.
@@ -68,11 +68,34 @@ do not define competing themes.
 
 ## Runtime flow
 
-Phase 1 Home presentation uses explicitly labeled preview content to exercise
-the shell. That content is resource-backed, has no repository/network/database
-access, and is not a production quiz source. In future phases, a ViewModel will
-turn domain use-case output into immutable UI state while keeping the generic
-quiz UI independent of the eventual JSON or API source.
+Phase 2 runtime flow is:
+
+```text
+JSON asset
+  ↓
+AssetQuizContentReader
+  ↓
+JsonQuizLocalDataSource
+  ↓
+DTO validation and mapping
+  ↓
+QuizRepositoryImpl
+  ↓
+Domain use case
+  ↓
+ViewModel / immutable UiState
+  ↓
+Generic Compose UI
+```
+
+The repository caches only successfully parsed and validated content. Failures
+remain retryable and are mapped to typed domain errors; raw parser exceptions
+never reach presentation.
+
+Quiz text, questions, options, tags, categories, status, and thumbnail keys are
+source data. Home, Explore, and Quiz Detail render generic models, so a new quiz
+in an existing category does not require a new Kotlin screen. Presentation maps
+domain categories to Android labels and icons without putting UI types in domain.
 
 ## Boundaries
 
@@ -85,11 +108,10 @@ quiz UI independent of the eventual JSON or API source.
 
 ## Decisions deferred
 
-Dependency-injection framework, database, HTTP client, JSON parser, and scoring
-abstractions will be selected only when an approved phase needs them. Hilt,
-Room, Retrofit, and DataStore are not baseline requirements.
+Dependency-injection framework, database, HTTP client, and scoring abstractions
+remain deferred. Phase 2 uses Kotlinx Serialization for one local JSON source;
+Hilt, Room, Retrofit, and DataStore are not requirements.
 
-The physical module migration was completed during Phase 0. Phase 2 may add a
-content model and catalog behind domain contracts; it must not create one UI
-screen per quiz. Future project-wide boundary changes remain dedicated
-architecture tasks.
+The physical module migration was completed during Phase 0. Phase 3 must reuse
+the Phase 2 `QuizDetail`, `Question`, and `Option` models and must not duplicate
+them in presentation.

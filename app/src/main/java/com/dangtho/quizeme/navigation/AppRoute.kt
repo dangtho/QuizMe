@@ -1,5 +1,7 @@
 package com.dangtho.quizeme.navigation
 
+import android.net.Uri
+
 object AppRoute {
     const val Home = "home"
     const val Explore = "explore"
@@ -8,6 +10,8 @@ object AppRoute {
     object QuizDetail {
         const val QuizIdArgument = "quizId"
         const val Pattern = "quiz/{$QuizIdArgument}"
+
+        fun create(quizId: String): String = "quiz/${Uri.encode(quizId)}"
     }
 
     object QuizPlayer {

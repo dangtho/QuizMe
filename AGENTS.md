@@ -16,8 +16,8 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 1 — App Shell + Design System. Physical
-multi-module Clean Architecture and the UI foundation are documented in
+The current implementation is Phase 2 — Quiz Catalog + Quiz Content Model.
+Physical multi-module Clean Architecture and the content pipeline are documented in
 `docs/architecture/architecture.md`.
 
 Do not implement a future phase unless the user explicitly requests it.
@@ -97,6 +97,13 @@ abstractions; domain never depends on data.
 ## Quiz and content rules
 
 - Quiz content is data and must not be hardcoded in Composables.
+- Quiz UI is generic. Never create quiz-specific screens.
+- Domain quiz models must not depend on Android, Compose, resources, DTOs, or storage.
+- DTOs stay in `:data` and never leak into presentation.
+- Repository interfaces belong to `:domain`; implementations belong to `:data`.
+- Navigation passes stable quiz IDs rather than serialized quiz objects.
+- Scoring, dimensions, personality calculation, and results are not catalog concerns.
+- Adding a quiz in an existing category must require content changes only, not Kotlin code.
 - UI consumes domain models through repository/use-case boundaries.
 - Moving content from local JSON to a backend must not require UI redesign.
 - Scoring and result selection belong to pure, deterministic domain logic.

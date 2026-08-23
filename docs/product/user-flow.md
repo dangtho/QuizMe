@@ -21,11 +21,11 @@ Android share sheet
 The happy path should minimize taps and keep progress visible. A user should
 never need an account to understand or complete the core experience.
 
-## Phase 0 flow
+## Phase 2 flow
 
-Phase 0 provides one start destination: Home. It renders a friendly foundation
-state and a content-empty state through MVVM. Destinations beyond Home are
-reserved for later phases and are intentionally not implemented.
+Home and Explore load the offline catalog through use cases. Selecting any quiz
+passes its stable ID to the same generic Quiz Detail screen. Start Quiz remains
+a controlled placeholder until Phase 3.
 
 ## State expectations
 

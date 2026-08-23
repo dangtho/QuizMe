@@ -24,9 +24,9 @@ share.
 3. Result sharing
 4. Returning users
 
-## Phase 0 scope
+## Phase 2 scope
 
-Phase 0 only establishes the Android, architecture, navigation, design-system,
-and testing foundations. Gameplay, scoring, results, content delivery,
-sharing, backend services, authentication, analytics, and gamification remain
-out of scope.
+Phase 2 delivers the offline quiz catalog, content models, category/search
+discovery, and generic quiz details on top of the existing application shell.
+Gameplay, scoring, results, sharing, backend services, authentication,
+analytics, and gamification remain out of scope.
