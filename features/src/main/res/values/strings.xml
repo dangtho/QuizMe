@@ -106,5 +106,45 @@
     <string name="result_strengths">Điểm mạnh</string>
     <string name="result_weaknesses">Điểm cần để ý</string>
     <string name="play_again">Play Again</string>
-    <string name="share_result">Share</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="favorite_update_failed">Could not update favorites.</string>
+    <string name="view_history">View History</string>
+    <string name="result_save_failed">Could not save your result.</string>
+    <string name="result_delete_failed">Could not delete the result.</string>
+    <string name="result_not_found">Result not found</string>
+    <string name="result_not_found_description">Maybe this result was deleted.</string>
+    <string name="delete_result">Delete result</string>
+    <string name="open_result">Open result</string>
+
+    <string name="history_title">History</string>
+    <string name="history_loading">Loading your results…</string>
+    <string name="history_empty_title">🎯 No results yet</string>
+    <string name="history_empty_description">Play a quiz and discover your vibe.</string>
+    <string name="history_load_failed">Could not load history.</string>
+    <string name="history_clear_failed">Could not clear history.</string>
+    <string name="history_today">Today</string>
+    <string name="history_yesterday">Yesterday</string>
+    <string name="history_earlier">Earlier</string>
+    <string name="clear_history">Clear all</string>
+    <string name="clear_history_title">Delete all history?</string>
+    <string name="clear_history_message">This removes every saved result from this device.</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="explore_quizzes">Explore Quizzes</string>
+
+    <string name="favorites_title">Favorites</string>
+    <string name="favorites_loading">Loading favorite quizzes…</string>
+    <string name="favorites_empty_title">❤️ No favorites yet</string>
+    <string name="favorites_empty_description">Save quizzes you want to play later.</string>
+    <string name="favorites_load_failed">Could not load favorites.</string>
+    <string name="open_quiz">Open quiz</string>
+
+    <string name="profile_loading">Loading your activity…</string>
+    <string name="profile_load_failed">Could not load your activity.</string>
+    <string name="profile_activity">Your Activity</string>
+    <string name="quizzes_played">Quizzes Played</string>
+    <string name="results_count">Results</string>
+    <string name="favorites_count">Favorites</string>
+    <string name="settings">Settings</string>
 </resources>

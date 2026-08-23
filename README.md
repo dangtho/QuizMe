@@ -5,7 +5,7 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 4 — Scoring Engine and Personality Result is implemented:
+Phase 5 — Result Experience, History, Favorites, and Local Persistence is implemented:
 
 - Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
 - 12 quizzes, 6 categories, and 65 questions
@@ -26,9 +26,16 @@ Phase 4 — Scoring Engine and Personality Result is implemented:
   strengths, weaknesses, Play Again, and a controlled sharing placeholder
 - Session state survives normal configuration changes through its ViewModel
 - Loading, empty, error, retry, and invalid-ID handling
+- Room database version 1 with an exported, migration-ready schema
+- Immutable result snapshots with profile/dimension display data and scoring version
+- Offline newest-first History with Today, Yesterday, and Earlier grouping
+- Historical Result Detail without rerunning scoring
+- Persistent favorite quizzes on Result and Quiz Detail
+- Favorites list backed by stable quiz IDs and the offline catalog
+- Individual result deletion, confirmed Clear All, and real Profile activity counts
 
-Result/history persistence, real sharing, backend, analytics, and authentication
-are intentionally deferred.
+Real sharing, backend/cloud sync, analytics, authentication, and Phase 6 discovery
+work remain intentionally deferred.
 
 ## Architecture
 
@@ -42,6 +49,14 @@ QuizDetail → QuizPlayerViewModel → QuizSession → UserAnswer → QuizComple
 
 ```text
 QuizCompleted → ScoringEngine → ScoringResult → ResultEngine → PersonalityResult
+```
+
+```text
+PersonalityResult → SaveQuizResultUseCase → Repository → LocalDataSource → Room
+```
+
+```text
+Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
 ```text
@@ -69,7 +84,18 @@ starts one in-memory session, and preserves selections by stable question ID.
 Next requires an answer, Previous restores the prior selection, and Finish emits
 `QuizCompleted`. A domain use case loads the quiz scoring configuration, scores
 the stable selections, and matches a content-defined profile. Incomplete attempts
-are discarded after quit and are not restored after process death.
+are discarded after quit and are not restored after process death. Completed
+results are saved before normal Result success; a storage failure keeps the
+generated result visible and shows a non-blocking warning.
+
+## Local persistence
+
+`VibeCheckDatabase` stores immutable quiz-result snapshots and stable favorite
+quiz IDs. Historical results include `scoringVersion = 1` and render stored
+data, so later content or scoring changes do not alter old results. Kotlinx
+Serialization stores profile and dimension snapshots in JSON columns because
+Phase 5 does not query individual dimensions. No destructive migration fallback
+or network dependency is configured. See `docs/persistence.md`.
 
 ## Validation
 
@@ -77,6 +103,7 @@ are discarded after quit and are not restored after process death.
 ./gradlew :domain:test
 ./gradlew :data:testDebugUnitTest
 ./gradlew :features:testDebugUnitTest
+./gradlew :data:connectedDebugAndroidTest
 ./gradlew test
 ./gradlew lint
 ./gradlew assembleDebug

@@ -27,11 +27,13 @@ class ResultScreenTest {
         composeRule.setContent {
             VibeCheckTheme {
                 ResultScreen(
-                    uiState = ResultUiState.Success(result()),
+                    uiState = successState(),
                     onBack = {},
                     onRetry = {},
                     onPlayAgain = {},
-                    onShare = {},
+                    onViewHistory = {},
+                    onToggleFavorite = {},
+                    onDelete = {},
                 )
             }
         }
@@ -40,7 +42,7 @@ class ResultScreenTest {
         composeRule.onNodeWithContentDescription("Kết nối, 82 percent")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Play Again").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Share").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("View History").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -48,16 +50,37 @@ class ResultScreenTest {
         composeRule.setContent {
             VibeCheckTheme(themeMode = ThemeMode.Dark) {
                 ResultScreen(
-                    uiState = ResultUiState.Success(result()),
+                    uiState = successState(),
                     onBack = {},
                     onRetry = {},
                     onPlayAgain = {},
-                    onShare = {},
+                    onViewHistory = {},
+                    onToggleFavorite = {},
+                    onDelete = {},
                 )
             }
         }
 
         composeRule.onNodeWithText("NGƯỜI BẠN QUỐC DÂN").assertIsDisplayed()
+    }
+
+    @Test
+    fun missingHistoricalResult_showsHelpfulBackState() {
+        composeRule.setContent {
+            VibeCheckTheme {
+                ResultScreen(
+                    uiState = ResultUiState.NotFound,
+                    onBack = {},
+                    onRetry = {},
+                    onPlayAgain = {},
+                    onViewHistory = {},
+                    onToggleFavorite = {},
+                    onDelete = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Result not found").assertIsDisplayed()
+        composeRule.onNodeWithText("Maybe this result was deleted.").assertIsDisplayed()
     }
 
     private fun result(): PersonalityResult {
@@ -75,4 +98,12 @@ class ResultScreenTest {
             Instant.parse("2026-08-23T00:00:00Z"),
         )
     }
+
+    private fun successState() = ResultUiState.Success(
+        result = result(),
+        quizTitle = "Test quiz",
+        resultId = null,
+        isFavorite = false,
+        isHistorical = false,
+    )
 }

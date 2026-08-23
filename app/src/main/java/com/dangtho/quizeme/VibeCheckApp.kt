@@ -1,11 +1,8 @@
 package com.dangtho.quizeme
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import com.dangtho.quizeme.core.designsystem.theme.ThemeMode
 import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.navigation.VibeCheckNavHost
@@ -16,16 +13,13 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun VibeCheckApp(
+    container: VibeCheckContainer,
     modifier: Modifier = Modifier,
     themeMode: ThemeMode = ThemeMode.System,
 ) {
     VibeCheckTheme(themeMode = themeMode) {
-        val applicationContext = LocalContext.current.applicationContext
-        val container = remember(applicationContext) { VibeCheckContainer(applicationContext) }
         val appState = rememberVibeCheckAppState()
         val coroutineScope = rememberCoroutineScope()
-        val comingSoonMessage = stringResource(R.string.feature_coming_soon)
-        val sharingComingSoonMessage = stringResource(R.string.sharing_coming_soon)
 
         VibeCheckScaffold(
             appState = appState,
@@ -40,15 +34,13 @@ fun VibeCheckApp(
                 onNavigateToExplore = {
                     appState.navigateTo(TopLevelDestination.Explore)
                 },
+                onNavigateToHistory = appState::navigateToHistory,
+                onNavigateToFavorites = appState::navigateToFavorites,
+                onNavigateToResult = appState::navigateToResult,
                 onBack = appState.navController::popBackStack,
-                onComingSoon = {
+                onShowMessage = { message ->
                     coroutineScope.launch {
-                        appState.showSnackbar(comingSoonMessage)
-                    }
-                },
-                onShareComingSoon = {
-                    coroutineScope.launch {
-                        appState.showSnackbar(sharingComingSoonMessage)
+                        appState.showSnackbar(message)
                     }
                 },
             )

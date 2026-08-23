@@ -177,9 +177,9 @@ private fun ProfileList(title: String, items: List<String>, marker: String, modi
 @Composable
 fun ResultActionButtons(
     playAgainLabel: String,
-    shareLabel: String,
+    historyLabel: String,
     onPlayAgain: () -> Unit,
-    onShare: () -> Unit,
+    onViewHistory: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -192,8 +192,8 @@ fun ResultActionButtons(
             modifier = Modifier.fillMaxWidth(),
         )
         SecondaryButton(
-            text = shareLabel,
-            onClick = onShare,
+            text = historyLabel,
+            onClick = onViewHistory,
             modifier = Modifier.fillMaxWidth(),
         )
     }

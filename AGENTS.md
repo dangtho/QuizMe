@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 4 — Scoring Engine and Personality Result.
+The current implementation is Phase 5 — Result Experience, History, Favorites, and Local Persistence.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -187,3 +187,14 @@ Use `.codex/workflows/feature.md` for features and
 - Never switch branches unless explicitly requested.
 - Never reset, rebase, force-push, or delete unrelated work.
 - Keep changes scoped to the requested task.
+
+## Local persistence rules
+
+- Room entities never leave `:data`; Domain and Presentation consume domain models only.
+- Presentation and ViewModels never access a Room DAO directly.
+- Room is the single source of truth for History and Favorites.
+- Result history stores immutable historical display data, including `scoringVersion`.
+- Historical results are loaded from their stored snapshot and are never recalculated automatically.
+- Favorite state is observed through the repository/database boundary, not a separate local Boolean.
+- Production database configuration must not use destructive migration fallback.
+- Persistence failures must become usable UI error or non-blocking warning states, never crashes.

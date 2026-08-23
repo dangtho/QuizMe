@@ -5,8 +5,9 @@
 The app uses Kotlin, Jetpack Compose, Material 3, Clean Architecture, and MVVM.
 Phase 0 established physical Gradle boundaries, Phase 1 added the application
 shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
-generic in-memory Quiz Player, and Phase 4 adds pure scoring and result engines
-without changing dependency direction.
+generic in-memory Quiz Player, Phase 4 added pure scoring and result engines,
+and Phase 5 adds Room-backed Result History and Favorites without changing
+dependency direction.
 
 ```text
 Android composition root
@@ -37,8 +38,8 @@ independent of whether content eventually comes from JSON or an API.
 - `:data` owns repository implementations, sources, source models, and mappers.
 - `:features` owns Compose, ViewModels, UI state/events, and feature navigation.
 
-`:app` owns the manual composition root and supplies data-backed use
-cases to feature routes. No DI framework is required for this scope.
+`:app` owns the manual, application-scoped composition root and supplies
+data-backed use cases to feature routes. No DI framework is required.
 
 The first `:features` module may split by feature later when build scale or
 ownership justifies it. `:data` does not depend on the UI-oriented `:core`.
@@ -58,10 +59,10 @@ creates one app-level scaffold and snackbar host, and mounts the centralized
 Navigation Compose host. Home, Explore, and Profile are top-level destinations;
 bottom navigation uses save/restore state and single-top behavior.
 
-Quiz Detail and Quiz Player are registered centrally. Phase 4 renders Result as
-the completed state of the player navigation entry, using a separate Result
-ViewModel and screen. This keeps the in-memory completion payload out of route
-arguments. History, Favorites, Search, and Settings remain reserved.
+Quiz Detail and Quiz Player are registered centrally. A newly generated Result
+remains the completed state of the player navigation entry, keeping answers out
+of route arguments. Persisted results use `result/{resultId}`. History and
+Favorites are registered feature routes; Settings remains reserved.
 
 The `:core` design system owns Material color schemes, typography, shapes,
 spacing, semantic success/warning/info colors, buttons, dialog conventions,
@@ -152,10 +153,33 @@ and normalizes each arbitrary dimension against its content-defined range.
 uses priority and stable profile ID for deterministic ties. Neither engine
 depends on Android, Compose, JSON, or ViewModel.
 
-The result stays scoped to the Quiz Player navigation back-stack entry in Phase
-4. This survives normal configuration changes without serializing a large
-result into navigation. Process-death restoration and stable stored result IDs
-belong to Phase 5 persistence.
+The newly generated result stays scoped to the Quiz Player navigation entry.
+Phase 5 saves its immutable snapshot before publishing normal success. A failed
+save still renders the generated result with a non-blocking warning.
+
+## Local persistence flow
+
+```text
+Presentation
+  ↓
+Focused use case
+  ↓
+Domain repository contract
+  ↓
+Data repository implementation
+  ↓
+LocalDataSource
+  ↓
+Room DAO / VibeCheckDatabase
+```
+
+`quiz_results` stores one row per completed attempt with a unique result ID,
+snapshot display data, completion time, and `scoringVersion`. Historical detail
+loads that snapshot by result ID and never reruns scoring or result matching.
+
+`favorite_quizzes` stores stable quiz IDs and creation timestamps. Room is the
+favorite source of truth; the offline catalog resolves quiz-card metadata.
+Profile counts use database count queries instead of loading all history rows.
 
 ## Boundaries
 
@@ -169,11 +193,12 @@ belong to Phase 5 persistence.
 
 ## Decisions deferred
 
-Dependency-injection framework, database, HTTP client, result/history
-persistence, and sharing remain deferred. Kotlinx Serialization still serves one local JSON
-source; Hilt, Room, Retrofit, and DataStore are not requirements.
+Dependency-injection framework, HTTP client, backend/cloud sync, sharing, and
+authentication remain deferred. Room is the approved Phase 5 local database.
+Kotlinx Serialization serves catalog JSON and internal snapshot columns without
+introducing another serializer.
 
 The physical module migration was completed during Phase 0. Phase 3 reuses the
 Phase 2 `QuizDetail`, `Question`, and `Option` models. Process-death restoration
-is intentionally deferred; stable IDs and immutable session models leave room
-for future SavedState or persistence without changing the player UI.
+remains intentionally in-memory; only successfully completed results are
+persisted.

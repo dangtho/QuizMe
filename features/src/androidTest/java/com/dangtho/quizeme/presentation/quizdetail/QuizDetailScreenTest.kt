@@ -20,6 +20,7 @@ class QuizDetailScreenTest {
                     onBack = {},
                     onRetry = {},
                     onStartQuiz = {},
+                    onToggleFavorite = {},
                 )
             }
         }

@@ -46,8 +46,15 @@ import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.core.ui.asString
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
+import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
+import com.dangtho.quizeme.domain.usecase.DeleteQuizResultUseCase
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.result.ResultRoute
+import com.dangtho.quizeme.presentation.result.ResultSource
 import com.dangtho.quizeme.presentation.quizplayer.component.AnswerOptionCard
 import com.dangtho.quizeme.presentation.quizplayer.component.QuizProgress
 
@@ -56,8 +63,15 @@ fun QuizPlayerRoute(
     quizId: String,
     getQuizById: GetQuizByIdUseCase,
     generateResult: GeneratePersonalityResultUseCase,
+    saveResult: SaveQuizResultUseCase,
+    getResultById: GetQuizResultByIdUseCase,
+    deleteResult: DeleteQuizResultUseCase,
+    addFavorite: AddFavoriteQuizUseCase,
+    removeFavorite: RemoveFavoriteQuizUseCase,
+    isFavorite: IsQuizFavoriteUseCase,
     onExit: () -> Unit,
-    onShare: () -> Unit,
+    onViewHistory: () -> Unit,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizPlayerViewModel = viewModel(
         factory = QuizPlayerViewModel.factory(quizId, getQuizById),
@@ -70,11 +84,18 @@ fun QuizPlayerRoute(
     val completed = state as? QuizPlayerUiState.Completed
     if (completed != null) {
         ResultRoute(
-            completion = completed.completion,
+            source = ResultSource.New(completed.completion, completed.quizTitle),
             generateResult = generateResult,
+            saveResult = saveResult,
+            getResultById = getResultById,
+            deleteResult = deleteResult,
+            addFavorite = addFavorite,
+            removeFavorite = removeFavorite,
+            isFavorite = isFavorite,
             onBack = onExit,
-            onPlayAgain = onExit,
-            onShare = onShare,
+            onPlayAgain = { onExit() },
+            onViewHistory = onViewHistory,
+            onShowMessage = onShowMessage,
             modifier = modifier,
         )
     } else {

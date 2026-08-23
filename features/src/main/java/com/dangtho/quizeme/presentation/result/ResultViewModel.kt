@@ -3,23 +3,61 @@ package com.dangtho.quizeme.presentation.result
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.dangtho.quizeme.domain.model.DimensionScore
+import com.dangtho.quizeme.domain.model.FavoriteQuiz
+import com.dangtho.quizeme.domain.model.PersistenceOperationResult
+import com.dangtho.quizeme.domain.model.PersonalityDimension
+import com.dangtho.quizeme.domain.model.PersonalityProfile
+import com.dangtho.quizeme.domain.model.PersonalityResult
 import com.dangtho.quizeme.domain.model.PersonalityResultGenerationResult
 import com.dangtho.quizeme.domain.model.QuizCompleted
+import com.dangtho.quizeme.domain.model.QuizResultHistory
+import com.dangtho.quizeme.domain.model.ResultId
+import com.dangtho.quizeme.domain.model.SaveQuizResultResult
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.DeleteQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
+import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
+import java.time.Instant
+import java.util.UUID
 import java.util.concurrent.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
+sealed interface ResultSource {
+    data class New(val completion: QuizCompleted, val quizTitle: String) : ResultSource
+    data class Historical(val resultId: ResultId) : ResultSource
+}
+
 class ResultViewModel(
-    private val completion: QuizCompleted,
+    private val source: ResultSource,
     private val generateResult: GeneratePersonalityResultUseCase,
+    private val saveResult: SaveQuizResultUseCase,
+    private val getResultById: GetQuizResultByIdUseCase,
+    private val deleteResult: DeleteQuizResultUseCase,
+    private val addFavorite: AddFavoriteQuizUseCase,
+    private val removeFavorite: RemoveFavoriteQuizUseCase,
+    private val isFavorite: IsQuizFavoriteUseCase,
+    private val now: () -> Instant = Instant::now,
+    resultIdFactory: () -> ResultId = { ResultId(UUID.randomUUID().toString()) },
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<ResultUiState>(ResultUiState.Loading)
     val uiState: StateFlow<ResultUiState> = _uiState.asStateFlow()
+    private val effectChannel = Channel<ResultEffect>(Channel.BUFFERED)
+    val effects: Flow<ResultEffect> = effectChannel.receiveAsFlow()
     private var loadJob: Job? = null
+    private var favoriteJob: Job? = null
+    private val newResultId = resultIdFactory()
 
     init {
         load()
@@ -27,15 +65,40 @@ class ResultViewModel(
 
     fun retry() = load()
 
+    fun toggleFavorite() {
+        val success = _uiState.value as? ResultUiState.Success ?: return
+        val favorite = success.isFavorite ?: return
+        viewModelScope.launch {
+            val operation = if (favorite) {
+                removeFavorite(success.result.quizId)
+            } else {
+                addFavorite(FavoriteQuiz(success.result.quizId, now()))
+            }
+            if (operation == PersistenceOperationResult.Failure) {
+                effectChannel.send(ResultEffect.FavoriteUpdateFailed)
+            }
+        }
+    }
+
+    fun delete() {
+        val resultId = (_uiState.value as? ResultUiState.Success)?.resultId ?: return
+        viewModelScope.launch {
+            when (deleteResult(resultId)) {
+                PersistenceOperationResult.Success -> effectChannel.send(ResultEffect.Deleted)
+                PersistenceOperationResult.Failure -> effectChannel.send(ResultEffect.DeleteFailed)
+            }
+        }
+    }
+
     private fun load() {
         loadJob?.cancel()
+        favoriteJob?.cancel()
         loadJob = viewModelScope.launch {
             _uiState.value = ResultUiState.Loading
             try {
-                _uiState.value = when (val result = generateResult(completion)) {
-                    is PersonalityResultGenerationResult.Success ->
-                        ResultUiState.Success(result.value)
-                    is PersonalityResultGenerationResult.Failure -> ResultUiState.Error
+                when (val value = source) {
+                    is ResultSource.New -> loadNew(value)
+                    is ResultSource.Historical -> loadHistorical(value.resultId)
                 }
             } catch (cancellation: CancellationException) {
                 throw cancellation
@@ -45,16 +108,130 @@ class ResultViewModel(
         }
     }
 
+    private suspend fun loadNew(source: ResultSource.New) {
+        when (val generated = generateResult(source.completion)) {
+            is PersonalityResultGenerationResult.Failure -> _uiState.value = ResultUiState.Error
+            is PersonalityResultGenerationResult.Success -> {
+                val saved = saveResult(newResultId, source.quizTitle, generated.value)
+                val persistedId = when (saved) {
+                    is SaveQuizResultResult.Saved -> saved.history.resultId
+                    is SaveQuizResultResult.NotSaved -> {
+                        effectChannel.send(ResultEffect.SaveFailed)
+                        null
+                    }
+                }
+                publishSuccess(
+                    result = generated.value,
+                    quizTitle = source.quizTitle,
+                    resultId = persistedId,
+                    historical = false,
+                )
+            }
+        }
+    }
+
+    private suspend fun loadHistorical(resultId: ResultId) {
+        getResultById(resultId)
+            .catch { _uiState.value = ResultUiState.Error }
+            .collect { history ->
+                if (history == null) {
+                    favoriteJob?.cancel()
+                    _uiState.value = ResultUiState.NotFound
+                } else {
+                    publishSuccess(
+                        result = history.toPersonalityResult(),
+                        quizTitle = history.quizTitle,
+                        resultId = history.resultId,
+                        historical = true,
+                    )
+                }
+            }
+    }
+
+    private fun publishSuccess(
+        result: PersonalityResult,
+        quizTitle: String,
+        resultId: ResultId?,
+        historical: Boolean,
+    ) {
+        _uiState.value = ResultUiState.Success(
+            result = result,
+            quizTitle = quizTitle,
+            resultId = resultId,
+            isFavorite = null,
+            isHistorical = historical,
+        )
+        favoriteJob?.cancel()
+        favoriteJob = viewModelScope.launch {
+            isFavorite(result.quizId)
+                .catch { effectChannel.send(ResultEffect.FavoriteUpdateFailed) }
+                .collect { favorite ->
+                    val current = _uiState.value as? ResultUiState.Success ?: return@collect
+                    if (current.result.quizId == result.quizId) {
+                        _uiState.value = current.copy(isFavorite = favorite)
+                    }
+                }
+        }
+    }
+
     companion object {
         fun factory(
-            completion: QuizCompleted,
+            source: ResultSource,
             generateResult: GeneratePersonalityResultUseCase,
+            saveResult: SaveQuizResultUseCase,
+            getResultById: GetQuizResultByIdUseCase,
+            deleteResult: DeleteQuizResultUseCase,
+            addFavorite: AddFavoriteQuizUseCase,
+            removeFavorite: RemoveFavoriteQuizUseCase,
+            isFavorite: IsQuizFavoriteUseCase,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 require(modelClass.isAssignableFrom(ResultViewModel::class.java))
-                return ResultViewModel(completion, generateResult) as T
+                return ResultViewModel(
+                    source,
+                    generateResult,
+                    saveResult,
+                    getResultById,
+                    deleteResult,
+                    addFavorite,
+                    removeFavorite,
+                    isFavorite,
+                ) as T
             }
         }
     }
 }
+
+private fun QuizResultHistory.toPersonalityResult() = PersonalityResult(
+    quizId = quizId,
+    profile = PersonalityProfile(
+        id = profile.id,
+        name = profile.name,
+        emoji = profile.emoji,
+        shortDescription = profile.shortDescription,
+        longDescription = profile.longDescription,
+        strengths = profile.strengths,
+        weaknesses = profile.weaknesses,
+        tags = profile.tags,
+        matchRules = emptyList(),
+        priority = 0,
+        isFallback = false,
+    ),
+    dimensionScores = dimensionScores.map { score ->
+        DimensionScore(
+            dimension = PersonalityDimension(
+                id = score.dimensionId,
+                name = score.name,
+                emoji = score.emoji,
+                minScore = 0,
+                maxScore = 100,
+            ),
+            rawScore = score.rawScore,
+            normalizedScore = score.normalizedScore,
+            percentage = score.percentage,
+        )
+    },
+    matchPercentage = matchPercentage,
+    completedAt = completedAt,
+)

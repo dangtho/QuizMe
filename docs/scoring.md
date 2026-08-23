@@ -38,6 +38,12 @@ lexicographically smallest stable profile ID. No randomness is used. Exactly
 one content-defined fallback is excluded from regular matching and is selected
 only when no regular profile is eligible.
 
+## Historical stability
+
+Phase 5 persists the finished display snapshot with `scoringVersion = 1`.
+Opening History never reruns scoring or profile matching, so future rules do not
+change an existing result.
+
 ## Editing scoring
 
 To change scoring, edit option `scores`, quiz dimension ranges, or profile match

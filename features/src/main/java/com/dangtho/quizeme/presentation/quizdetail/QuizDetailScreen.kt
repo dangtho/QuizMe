@@ -18,6 +18,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -36,28 +37,47 @@ import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.core.ui.asString
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizDetailUiModel
 import com.dangtho.quizeme.presentation.catalog.component.quizMetadata
+import com.dangtho.quizeme.presentation.common.FavoriteButton
 
 @Composable
 fun QuizDetailRoute(
     quizId: String,
     getQuizById: GetQuizByIdUseCase,
+    addFavorite: AddFavoriteQuizUseCase,
+    removeFavorite: RemoveFavoriteQuizUseCase,
+    isFavorite: IsQuizFavoriteUseCase,
     onBack: () -> Unit,
     onStartQuiz: () -> Unit,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizDetailViewModel = viewModel(
-        factory = QuizDetailViewModel.factory(quizId, getQuizById),
+        factory = QuizDetailViewModel.factory(
+            quizId,
+            getQuizById,
+            addFavorite,
+            removeFavorite,
+            isFavorite,
+        ),
     ),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val updateFailed = stringResource(R.string.favorite_update_failed)
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { onShowMessage(updateFailed) }
+    }
     QuizDetailScreen(
         uiState = state,
         onBack = onBack,
         onRetry = viewModel::retry,
         onStartQuiz = onStartQuiz,
+        onToggleFavorite = viewModel::toggleFavorite,
         modifier = modifier,
     )
 }
@@ -68,6 +88,7 @@ fun QuizDetailScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onStartQuiz: () -> Unit,
+    onToggleFavorite: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -106,7 +127,9 @@ fun QuizDetailScreen(
                     )
                     is QuizDetailUiState.Content -> QuizDetailContent(
                         quiz = state.quiz,
+                        isFavorite = state.isFavorite,
                         onStartQuiz = onStartQuiz,
+                        onToggleFavorite = onToggleFavorite,
                     )
                 }
             }
@@ -117,13 +140,28 @@ fun QuizDetailScreen(
 @Composable
 private fun QuizDetailContent(
     quiz: QuizDetailUiModel,
+    isFavorite: Boolean?,
     onStartQuiz: () -> Unit,
+    onToggleFavorite: () -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(VibeSpacing.lg),
     ) {
-        Text(text = quiz.emoji.asString(), style = MaterialTheme.typography.displayLarge)
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(text = quiz.emoji.asString(), style = MaterialTheme.typography.displayLarge)
+            FavoriteButton(
+                isFavorite = isFavorite == true,
+                enabled = isFavorite != null,
+                addDescription = stringResource(R.string.add_to_favorites),
+                removeDescription = stringResource(R.string.remove_from_favorites),
+                onClick = onToggleFavorite,
+            )
+        }
         Text(
             text = quiz.category.asString().uppercase(),
             style = MaterialTheme.typography.labelLarge,
@@ -179,6 +217,7 @@ private fun QuizDetailPreview() {
             onBack = {},
             onRetry = {},
             onStartQuiz = {},
+            onToggleFavorite = {},
         )
     }
 }

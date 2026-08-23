@@ -43,7 +43,7 @@ class VibeCheckNavigationTest {
     @Test
     fun bottomNavigationStillSwitchesTopLevelDestinations() {
         composeRule.onNodeWithText("Profile").performClick()
-        composeRule.onNodeWithText("Your personality journey starts here 😂").assertIsDisplayed()
+        composeRule.onNodeWithText("Your Activity").assertIsDisplayed()
         composeRule.onNodeWithText("Home").performClick()
         composeRule.onNodeWithText("Ready to discover your vibe?").assertIsDisplayed()
     }
@@ -85,8 +85,29 @@ class VibeCheckNavigationTest {
 
         composeRule.onNodeWithText("MÁY QUÉT TÒ MÒ").assertIsDisplayed()
         composeRule.onNodeWithText("Your Vibe").performScrollTo().assertIsDisplayed()
+        composeRule.activityRule.scenario.recreate()
+        composeRule.onNodeWithText("View History").performScrollTo().performClick()
+        composeRule.onNodeWithText("Today").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Open result").performClick()
+        composeRule.onNodeWithText("MÁY QUÉT TÒ MÒ").assertIsDisplayed()
         composeRule.onNodeWithText("Play Again").performScrollTo().performClick()
         composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
+    }
+
+    @Test
+    fun favoriteQuiz_persistsInFavorites_andCanBeRemoved() {
+        composeRule.onNodeWithText("View Quiz").performClick()
+        composeRule.onNodeWithContentDescription("Add to favorites").performClick()
+        composeRule.onNodeWithContentDescription("Remove from favorites").assertIsDisplayed()
+        pressBack()
+
+        composeRule.onNodeWithText("Profile").performClick()
+        composeRule.onAllNodesWithText("Favorites")[1].performClick()
+        composeRule.onNodeWithText("Bạn là người lên kế hoạch hay tùy cơ ứng biến?")
+            .performClick()
+        composeRule.onNodeWithContentDescription("Remove from favorites").performClick()
+        pressBack()
+        composeRule.onNodeWithText("❤️ No favorites yet").assertIsDisplayed()
     }
 
     @Test

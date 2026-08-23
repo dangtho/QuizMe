@@ -7,6 +7,10 @@ import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizDetailFixture
+import com.dangtho.quizeme.testing.FakeFavoriteRepository
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -27,6 +31,9 @@ class QuizDetailViewModelTest {
         val viewModel = QuizDetailViewModel(
             "quiz.developer.001",
             GetQuizByIdUseCase(repository),
+            AddFavoriteQuizUseCase(FakeFavoriteRepository()),
+            RemoveFavoriteQuizUseCase(FakeFavoriteRepository()),
+            IsQuizFavoriteUseCase(FakeFavoriteRepository()),
         )
         testScheduler.advanceUntilIdle()
 
@@ -39,7 +46,14 @@ class QuizDetailViewModelTest {
         val repository = FakeQuizRepository(
             detailResult = QuizCatalogResult.Failure(QuizCatalogError.QuizNotFound(id)),
         )
-        val viewModel = QuizDetailViewModel(id.value, GetQuizByIdUseCase(repository))
+        val favorites = FakeFavoriteRepository()
+        val viewModel = QuizDetailViewModel(
+            id.value,
+            GetQuizByIdUseCase(repository),
+            AddFavoriteQuizUseCase(favorites),
+            RemoveFavoriteQuizUseCase(favorites),
+            IsQuizFavoriteUseCase(favorites),
+        )
         testScheduler.advanceUntilIdle()
 
         assertEquals(QuizDetailUiState.NotFound, viewModel.uiState.value)
@@ -51,6 +65,9 @@ class QuizDetailViewModelTest {
             val viewModel = QuizDetailViewModel(
                 " ",
                 GetQuizByIdUseCase(FakeQuizRepository()),
+                AddFavoriteQuizUseCase(FakeFavoriteRepository()),
+                RemoveFavoriteQuizUseCase(FakeFavoriteRepository()),
+                IsQuizFavoriteUseCase(FakeFavoriteRepository()),
             )
             testScheduler.advanceUntilIdle()
 

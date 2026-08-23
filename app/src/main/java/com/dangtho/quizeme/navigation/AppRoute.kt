@@ -24,6 +24,8 @@ object AppRoute {
     object Result {
         const val ResultIdArgument = "resultId"
         const val Pattern = "result/{$ResultIdArgument}"
+
+        fun create(resultId: String): String = "result/${Uri.encode(resultId)}"
     }
 
     const val History = "history"

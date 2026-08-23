@@ -1,0 +1,69 @@
+# Local persistence
+
+## Scope
+
+Phase 5 persists completed result snapshots and favorite quiz IDs completely
+offline. It does not persist incomplete sessions and introduces no backend,
+account, cloud-sync, analytics, or sharing behavior.
+
+## Runtime boundary
+
+```text
+Compose → ViewModel → UseCase → Repository → LocalDataSource → Room DAO
+```
+
+Room types stay in `:data`. Domain owns framework-independent persistence models,
+repository contracts, and use cases. The application module creates one
+process-scoped database through the manual composition root.
+
+## Database
+
+`VibeCheckDatabase` is version 1 and exports its schema to `data/schemas`.
+Production does not use `fallbackToDestructiveMigration`; future versions must
+provide explicit migrations and migration tests.
+
+- `quiz_results` stores unique completed attempts.
+- `favorite_quizzes` stores stable quiz IDs selected by the user.
+
+Result indexes cover `quizId`, `profileId`, and completion time. The favorite
+primary key already indexes `quizId`.
+
+## Snapshot and serialization strategy
+
+Each result row stores scalar result, quiz and profile IDs, quiz title, match
+percentage, completion epoch milliseconds, and scoring version. Kotlinx
+Serialization JSON columns store profile display data and dimension scores.
+
+JSON is appropriate because Phase 5 does not query individual dimensions. It
+avoids premature normalization while keeping encoding explicit and testable.
+Mappers validate JSON, stable IDs, percentages, non-empty unique dimensions,
+normalized values, and scoring version. Invalid persisted data produces a load
+error; it is never silently recalculated.
+
+The immutable snapshot includes quiz title; profile name, emoji, descriptions,
+strengths, weaknesses and tags; and dimension ID, name, emoji, raw score,
+normalized score and percentage. Old results therefore remain readable when
+catalog content changes.
+
+## Scoring version
+
+Phase 5 writes `scoringVersion = 1`. Future scoring revisions may increment the
+value for new attempts, but stored results never pass through `ScoringEngine` or
+`ResultEngine` again.
+
+## Favorites
+
+Favorite rows contain only `quizId` and `createdAt`. Room is their single source
+of truth. The offline quiz repository resolves title, category, and icon for UI;
+missing catalog IDs are not silently deleted from the database.
+
+## Errors, threading, and privacy
+
+DAO writes are suspend functions and observable reads use Flow. Repository writes
+map storage exceptions to domain operation failures while preserving coroutine
+cancellation. A failed result save keeps scoring success visible and emits a
+non-blocking warning.
+
+The database contains no credentials, tokens, quiz answers, or sensitive personal
+information and is never logged. Android cloud backup excludes database files,
+keeping Phase 5 data local to the installation.

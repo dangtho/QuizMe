@@ -1,0 +1,99 @@
+package com.dangtho.quizeme.testing
+
+import com.dangtho.quizeme.domain.model.FavoriteQuiz
+import com.dangtho.quizeme.domain.model.PersistenceOperationResult
+import com.dangtho.quizeme.domain.model.QuizId
+import com.dangtho.quizeme.domain.model.QuizResultHistory
+import com.dangtho.quizeme.domain.model.ResultId
+import com.dangtho.quizeme.domain.repository.FavoriteRepository
+import com.dangtho.quizeme.domain.repository.QuizResultRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
+import com.dangtho.quizeme.domain.model.HistoricalDimensionScore
+import com.dangtho.quizeme.domain.model.HistoricalProfileSnapshot
+import com.dangtho.quizeme.domain.model.PersonalityDimensionId
+import com.dangtho.quizeme.domain.model.PersonalityProfileId
+import java.time.Instant
+
+fun historyFixture(
+    resultId: String = "result-1",
+    quizId: String = "quiz.developer.001",
+    completedAt: Instant = Instant.EPOCH,
+) = QuizResultHistory(
+    resultId = ResultId(resultId),
+    quizId = QuizId(quizId),
+    quizTitle = "Quiz title",
+    profile = HistoricalProfileSnapshot(
+        PersonalityProfileId("profile.test"), "Profile", "😂", "Short", "Long",
+        listOf("Good"), listOf("Busy"), emptySet(),
+    ),
+    matchPercentage = 90,
+    dimensionScores = listOf(
+        HistoricalDimensionScore(
+            PersonalityDimensionId("SOCIAL"), "Social", "📱", 4, 0.7, 70,
+        ),
+    ),
+    completedAt = completedAt,
+    scoringVersion = 1,
+)
+
+class FakeQuizResultRepository(
+    initialResults: List<QuizResultHistory> = emptyList(),
+    var writeResult: PersistenceOperationResult = PersistenceOperationResult.Success,
+    private val readFailure: Boolean = false,
+) : QuizResultRepository {
+    val results = MutableStateFlow(initialResults)
+
+    override suspend fun saveResult(result: QuizResultHistory): PersistenceOperationResult {
+        if (writeResult == PersistenceOperationResult.Success) {
+            results.value = results.value + result
+        }
+        return writeResult
+    }
+
+    override fun getResults(): Flow<List<QuizResultHistory>> = if (readFailure) {
+        kotlinx.coroutines.flow.flow { error("read failed") }
+    } else {
+        results
+    }
+    override fun getResult(resultId: ResultId): Flow<QuizResultHistory?> =
+        results.map { values -> values.firstOrNull { it.resultId == resultId } }
+    override suspend fun deleteResult(resultId: ResultId): PersistenceOperationResult {
+        if (writeResult == PersistenceOperationResult.Success) {
+            results.value = results.value.filterNot { it.resultId == resultId }
+        }
+        return writeResult
+    }
+    override suspend fun clearResults(): PersistenceOperationResult {
+        if (writeResult == PersistenceOperationResult.Success) results.value = emptyList()
+        return writeResult
+    }
+    override fun getResultCount(): Flow<Int> = results.map { it.size }
+    override fun getPlayedQuizCount(): Flow<Int> =
+        results.map { values -> values.map { it.quizId }.distinct().size }
+}
+
+class FakeFavoriteRepository(
+    initialFavorites: List<FavoriteQuiz> = emptyList(),
+    var writeResult: PersistenceOperationResult = PersistenceOperationResult.Success,
+) : FavoriteRepository {
+    val favorites = MutableStateFlow(initialFavorites)
+
+    override suspend fun addFavorite(favorite: FavoriteQuiz): PersistenceOperationResult {
+        if (writeResult == PersistenceOperationResult.Success) {
+            favorites.value = favorites.value.filterNot { it.quizId == favorite.quizId } + favorite
+        }
+        return writeResult
+    }
+    override suspend fun removeFavorite(quizId: QuizId): PersistenceOperationResult {
+        if (writeResult == PersistenceOperationResult.Success) {
+            favorites.value = favorites.value.filterNot { it.quizId == quizId }
+        }
+        return writeResult
+    }
+    override fun isFavorite(quizId: QuizId): Flow<Boolean> =
+        favorites.map { values -> values.any { it.quizId == quizId } }
+    override fun getFavorites(): Flow<List<FavoriteQuiz>> = favorites
+    override fun getFavoriteCount(): Flow<Int> = favorites.map { it.size }
+}

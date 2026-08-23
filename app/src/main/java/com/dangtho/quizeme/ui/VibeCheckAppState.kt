@@ -36,6 +36,18 @@ class VibeCheckAppState(
         }
     }
 
+    fun navigateToHistory() {
+        navController.navigate(AppRoute.History) { launchSingleTop = true }
+    }
+
+    fun navigateToFavorites() {
+        navController.navigate(AppRoute.Favorites) { launchSingleTop = true }
+    }
+
+    fun navigateToResult(resultId: String) {
+        navController.navigate(AppRoute.Result.create(resultId)) { launchSingleTop = true }
+    }
+
     suspend fun showSnackbar(message: String) {
         snackbarHostState.showSnackbar(message)
     }

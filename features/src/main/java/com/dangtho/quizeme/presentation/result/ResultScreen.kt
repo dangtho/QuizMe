@@ -17,6 +17,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,15 +26,21 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dangtho.quizeme.core.designsystem.component.ErrorState
+import com.dangtho.quizeme.core.designsystem.component.EmptyState
 import com.dangtho.quizeme.core.designsystem.component.LoadingMode
 import com.dangtho.quizeme.core.designsystem.component.LoadingState
 import com.dangtho.quizeme.core.designsystem.component.VibeIconButton
 import com.dangtho.quizeme.core.designsystem.icon.VibeIcons
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
-import com.dangtho.quizeme.domain.model.PersonalityResult
-import com.dangtho.quizeme.domain.model.QuizCompleted
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.DeleteQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
+import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
 import com.dangtho.quizeme.features.R
+import com.dangtho.quizeme.presentation.common.FavoriteButton
 import com.dangtho.quizeme.presentation.result.component.DimensionScoreCard
 import com.dangtho.quizeme.presentation.result.component.ProfileDescription
 import com.dangtho.quizeme.presentation.result.component.ResultActionButtons
@@ -43,23 +50,57 @@ import com.dangtho.quizeme.presentation.result.component.WeaknessList
 
 @Composable
 fun ResultRoute(
-    completion: QuizCompleted,
+    source: ResultSource,
     generateResult: GeneratePersonalityResultUseCase,
+    saveResult: SaveQuizResultUseCase,
+    getResultById: GetQuizResultByIdUseCase,
+    deleteResult: DeleteQuizResultUseCase,
+    addFavorite: AddFavoriteQuizUseCase,
+    removeFavorite: RemoveFavoriteQuizUseCase,
+    isFavorite: IsQuizFavoriteUseCase,
     onBack: () -> Unit,
-    onPlayAgain: () -> Unit,
-    onShare: () -> Unit,
+    onPlayAgain: (String) -> Unit,
+    onViewHistory: () -> Unit,
+    onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ResultViewModel = viewModel(
-        factory = ResultViewModel.factory(completion, generateResult),
+        factory = ResultViewModel.factory(
+            source,
+            generateResult,
+            saveResult,
+            getResultById,
+            deleteResult,
+            addFavorite,
+            removeFavorite,
+            isFavorite,
+        ),
     ),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val saveFailed = stringResource(R.string.result_save_failed)
+    val favoriteFailed = stringResource(R.string.favorite_update_failed)
+    val deleteFailed = stringResource(R.string.result_delete_failed)
+    LaunchedEffect(viewModel) {
+        viewModel.effects.collect { effect ->
+            when (effect) {
+                ResultEffect.SaveFailed -> onShowMessage(saveFailed)
+                ResultEffect.FavoriteUpdateFailed -> onShowMessage(favoriteFailed)
+                ResultEffect.DeleteFailed -> onShowMessage(deleteFailed)
+                ResultEffect.Deleted -> onBack()
+            }
+        }
+    }
     ResultScreen(
         uiState = state,
         onBack = onBack,
         onRetry = viewModel::retry,
-        onPlayAgain = onPlayAgain,
-        onShare = onShare,
+        onPlayAgain = {
+            val success = state as? ResultUiState.Success
+            if (success != null) onPlayAgain(success.result.quizId.value)
+        },
+        onViewHistory = onViewHistory,
+        onToggleFavorite = viewModel::toggleFavorite,
+        onDelete = viewModel::delete,
         modifier = modifier,
     )
 }
@@ -70,7 +111,9 @@ fun ResultScreen(
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onPlayAgain: () -> Unit,
-    onShare: () -> Unit,
+    onViewHistory: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -101,10 +144,19 @@ fun ResultScreen(
                         retryLabel = stringResource(R.string.retry),
                         onRetry = onRetry,
                     )
+                    ResultUiState.NotFound -> EmptyState(
+                        icon = VibeIcons.Info,
+                        title = stringResource(R.string.result_not_found),
+                        description = stringResource(R.string.result_not_found_description),
+                        actionLabel = stringResource(R.string.go_back),
+                        onAction = onBack,
+                    )
                     is ResultUiState.Success -> ResultContent(
-                        result = state.result,
+                        state = state,
                         onPlayAgain = onPlayAgain,
-                        onShare = onShare,
+                        onViewHistory = onViewHistory,
+                        onToggleFavorite = onToggleFavorite,
+                        onDelete = onDelete,
                     )
                 }
             }
@@ -114,10 +166,13 @@ fun ResultScreen(
 
 @Composable
 private fun ResultContent(
-    result: PersonalityResult,
+    state: ResultUiState.Success,
     onPlayAgain: () -> Unit,
-    onShare: () -> Unit,
+    onViewHistory: () -> Unit,
+    onToggleFavorite: () -> Unit,
+    onDelete: () -> Unit,
 ) {
+    val result = state.result
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(VibeSpacing.xl),
@@ -128,6 +183,24 @@ private fun ResultContent(
             resultLabel = stringResource(R.string.your_result),
             matchLabel = stringResource(R.string.result_match_label),
         )
+        androidx.compose.foundation.layout.Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            androidx.compose.material3.Text(
+                text = state.quizTitle,
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            FavoriteButton(
+                isFavorite = state.isFavorite == true,
+                enabled = state.isFavorite != null,
+                addDescription = stringResource(R.string.add_to_favorites),
+                removeDescription = stringResource(R.string.remove_from_favorites),
+                onClick = onToggleFavorite,
+            )
+        }
         DimensionScoreCard(
             scores = result.dimensionScores,
             title = stringResource(R.string.your_vibe),
@@ -150,10 +223,17 @@ private fun ResultContent(
         )
         ResultActionButtons(
             playAgainLabel = stringResource(R.string.play_again),
-            shareLabel = stringResource(R.string.share_result),
+            historyLabel = stringResource(R.string.view_history),
             onPlayAgain = onPlayAgain,
-            onShare = onShare,
+            onViewHistory = onViewHistory,
         )
+        if (state.isHistorical) {
+            com.dangtho.quizeme.core.designsystem.component.VibeTextButton(
+                text = stringResource(R.string.delete_result),
+                onClick = onDelete,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         Spacer(modifier = Modifier.height(VibeSpacing.xl))
     }
 }
