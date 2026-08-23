@@ -1,0 +1,40 @@
+package com.dangtho.quizeme.ui
+
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.remember
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import com.dangtho.quizeme.navigation.TopLevelDestination
+
+@Stable
+class VibeCheckAppState(
+    val navController: NavHostController,
+    val snackbarHostState: SnackbarHostState,
+) {
+    fun navigateTo(destination: TopLevelDestination) {
+        navController.navigate(destination.route) {
+            popUpTo(navController.graph.startDestinationId) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    suspend fun showSnackbar(message: String) {
+        snackbarHostState.showSnackbar(message)
+    }
+}
+
+@Composable
+fun rememberVibeCheckAppState(
+    navController: NavHostController = rememberNavController(),
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+): VibeCheckAppState = remember(navController, snackbarHostState) {
+    VibeCheckAppState(
+        navController = navController,
+        snackbarHostState = snackbarHostState,
+    )
+}

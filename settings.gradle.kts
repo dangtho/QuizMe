@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "QuizeMe"
+rootProject.name = "VibeCheck"
 include(":app")
 include(":core")
 include(":data")
