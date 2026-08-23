@@ -4,8 +4,9 @@
 
 The app uses Kotlin, Jetpack Compose, Material 3, Clean Architecture, and MVVM.
 Phase 0 established physical Gradle boundaries, Phase 1 added the application
-shell, Phase 2 added a local-first quiz content pipeline, and Phase 3 adds a
-generic in-memory Quiz Player without changing dependency direction.
+shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
+generic in-memory Quiz Player, and Phase 4 adds pure scoring and result engines
+without changing dependency direction.
 
 ```text
 Android composition root
@@ -57,9 +58,10 @@ creates one app-level scaffold and snackbar host, and mounts the centralized
 Navigation Compose host. Home, Explore, and Profile are top-level destinations;
 bottom navigation uses save/restore state and single-top behavior.
 
-Quiz Detail and Quiz Player are registered centrally. Result, History,
-Favorites, Search, and Settings remain reserved until their phases provide real
-screens. This avoids empty destinations and quiz-specific UI.
+Quiz Detail and Quiz Player are registered centrally. Phase 4 renders Result as
+the completed state of the player navigation entry, using a separate Result
+ViewModel and screen. This keeps the in-memory completion payload out of route
+arguments. History, Favorites, Search, and Settings remain reserved.
 
 The `:core` design system owns Material color schemes, typography, shapes,
 spacing, semantic success/warning/info colors, buttons, dialog conventions,
@@ -121,10 +123,39 @@ preserves prior answers, and emits completion answers in question order. The
 ViewModel owns the active session, so normal configuration changes do not lose
 progress. A confirmed quit discards the in-memory attempt.
 
-The player deliberately stops at `QuizCompleted`. Scoring dimensions and
-personality results are Phase 4 domain concerns; keeping them out of the player
-makes playback generic and lets the future scoring engine consume the same
-deterministic completion payload.
+The player deliberately stops at `QuizCompleted`; it never assigns meaning to
+answers. Phase 4 consumes that stable payload through the pipeline below.
+
+## Scoring and result flow
+
+```text
+QuizCompleted
+  ↓ GeneratePersonalityResultUseCase
+QuizDetail + QuizScoringConfiguration
+  ↓
+ScoringEngine
+  ↓
+ScoringResult / DimensionScore
+  ↓
+ResultEngine
+  ↓
+PersonalityResult
+  ↓
+ResultViewModel / immutable ResultUiState
+  ↓
+Generic ResultScreen
+```
+
+`ScoringEngine` validates questions/options, sums all configured contributions,
+and normalizes each arbitrary dimension against its content-defined range.
+`ResultEngine` applies profile thresholds and weighted target matching, then
+uses priority and stable profile ID for deterministic ties. Neither engine
+depends on Android, Compose, JSON, or ViewModel.
+
+The result stays scoped to the Quiz Player navigation back-stack entry in Phase
+4. This survives normal configuration changes without serializing a large
+result into navigation. Process-death restoration and stable stored result IDs
+belong to Phase 5 persistence.
 
 ## Boundaries
 
@@ -138,8 +169,8 @@ deterministic completion payload.
 
 ## Decisions deferred
 
-Dependency-injection framework, database, HTTP client, scoring, and session
-persistence remain deferred. Kotlinx Serialization still serves one local JSON
+Dependency-injection framework, database, HTTP client, result/history
+persistence, and sharing remain deferred. Kotlinx Serialization still serves one local JSON
 source; Hilt, Room, Retrofit, and DataStore are not requirements.
 
 The physical module migration was completed during Phase 0. Phase 3 reuses the

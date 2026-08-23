@@ -25,7 +25,7 @@ fun VibeCheckApp(
         val appState = rememberVibeCheckAppState()
         val coroutineScope = rememberCoroutineScope()
         val comingSoonMessage = stringResource(R.string.feature_coming_soon)
-        val resultComingSoonMessage = stringResource(R.string.phase_4_coming_soon)
+        val sharingComingSoonMessage = stringResource(R.string.sharing_coming_soon)
 
         VibeCheckScaffold(
             appState = appState,
@@ -46,9 +46,9 @@ fun VibeCheckApp(
                         appState.showSnackbar(comingSoonMessage)
                     }
                 },
-                onResultComingSoon = {
+                onShareComingSoon = {
                     coroutineScope.launch {
-                        appState.showSnackbar(resultComingSoonMessage)
+                        appState.showSnackbar(sharingComingSoonMessage)
                     }
                 },
             )

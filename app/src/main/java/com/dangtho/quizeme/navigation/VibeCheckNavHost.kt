@@ -23,7 +23,7 @@ fun VibeCheckNavHost(
     onNavigateToExplore: () -> Unit,
     onBack: () -> Unit,
     onComingSoon: () -> Unit,
-    onResultComingSoon: () -> Unit,
+    onShareComingSoon: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     NavHost(
@@ -81,8 +81,9 @@ fun VibeCheckNavHost(
             QuizPlayerRoute(
                 quizId = quizId,
                 getQuizById = container.getQuizById,
+                generateResult = container.generatePersonalityResult,
                 onExit = onBack,
-                onResultComingSoon = onResultComingSoon,
+                onShare = onShareComingSoon,
             )
         }
     }

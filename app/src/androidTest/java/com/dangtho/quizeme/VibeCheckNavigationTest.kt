@@ -63,7 +63,7 @@ class VibeCheckNavigationTest {
     }
 
     @Test
-    fun quizPlayer_finishesAllQuestions_withoutCreatingResult() {
+    fun quizPlayer_finishesAllQuestions_andDisplaysDataDrivenResult() {
         openFeaturedQuizPlayer()
         val answers = listOf(
             "Đi luôn, thay đồ trên đường tính tiếp",
@@ -71,6 +71,11 @@ class VibeCheckNavigationTest {
             "Mở ngay phương án B",
             "Checklist đầy đủ, túi nào ra túi đó",
             "Hôm nay, chia nhỏ việc luôn",
+            "Đọc đánh giá và thử ngay tính năng hữu ích",
+            "Xử lý việc nhỏ đã để dành",
+            "Gửi ba lựa chọn và mở bình chọn",
+            "Tìm nguồn đáng tin và ghi lại ý chính",
+            "Mình đã hoàn thành điều quan trọng",
         )
         answers.forEachIndexed { index, answer ->
             composeRule.onNodeWithText(answer).performClick()
@@ -78,11 +83,10 @@ class VibeCheckNavigationTest {
             composeRule.onNodeWithText(action).performScrollTo().performClick()
         }
 
-        composeRule.onNodeWithText("Quiz Complete!").assertIsDisplayed()
-        composeRule.onNodeWithText("5 / 5 questions").assertIsDisplayed()
-        composeRule.onNodeWithText("See My Result").performClick()
-        composeRule.onNodeWithText("Your result reveal arrives in Phase 4 👀")
-            .assertIsDisplayed()
+        composeRule.onNodeWithText("MÁY QUÉT TÒ MÒ").assertIsDisplayed()
+        composeRule.onNodeWithText("Your Vibe").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Play Again").performScrollTo().performClick()
+        composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
     }
 
     @Test

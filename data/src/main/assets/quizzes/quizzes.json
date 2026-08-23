@@ -7,15 +7,502 @@
       "category": "PERSONALITY",
       "thumbnailKey": "personality-planner",
       "estimatedTimeSeconds": 90,
-      "tags": ["personality", "lifestyle", "funny"],
+      "tags": [
+        "personality",
+        "lifestyle",
+        "funny"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.personality.001.q01","text":"Nhóm chat rủ đi ăn sau 15 phút, bạn làm gì?","order":1,"options":[{"id":"quiz.personality.001.q01.a","text":"Đi luôn, thay đồ trên đường tính tiếp"},{"id":"quiz.personality.001.q01.b","text":"Hỏi địa chỉ, menu và giờ về trước"},{"id":"quiz.personality.001.q01.c","text":"Đọc tin nhắn rồi chờ xem mọi người chốt chưa"}]},
-        {"id":"quiz.personality.001.q02","text":"Cuối tuần lý tưởng của bạn trông thế nào?","order":2,"options":[{"id":"quiz.personality.001.q02.a","text":"Lịch kín từ sáng đến tối"},{"id":"quiz.personality.001.q02.b","text":"Không lịch, thức dậy rồi quyết định"},{"id":"quiz.personality.001.q02.c","text":"Một kế hoạch chính và nhiều khoảng nghỉ"}]},
-        {"id":"quiz.personality.001.q03","text":"Kế hoạch bất ngờ bị đổi phút cuối?","order":3,"options":[{"id":"quiz.personality.001.q03.a","text":"Mở ngay phương án B"},{"id":"quiz.personality.001.q03.b","text":"Hay quá, đổi gió thôi"},{"id":"quiz.personality.001.q03.c","text":"Cần năm phút để tâm hồn tải lại"}]},
-        {"id":"quiz.personality.001.q04","text":"Khi đi du lịch, hành lý của bạn là…","order":4,"options":[{"id":"quiz.personality.001.q04.a","text":"Checklist đầy đủ, túi nào ra túi đó"},{"id":"quiz.personality.001.q04.b","text":"Vài bộ đồ và niềm tin"},{"id":"quiz.personality.001.q04.c","text":"Chuẩn bị kỹ nhưng vẫn quên sạc"}]},
-        {"id":"quiz.personality.001.q05","text":"Deadline còn một tuần, bạn bắt đầu lúc nào?","order":5,"options":[{"id":"quiz.personality.001.q05.a","text":"Hôm nay, chia nhỏ việc luôn"},{"id":"quiz.personality.001.q05.b","text":"Khi áp lực đủ tạo động lực"},{"id":"quiz.personality.001.q05.c","text":"Làm trước một chút rồi nghỉ rất lâu"}]}
-      ]
+        {
+          "id": "quiz.personality.001.q01",
+          "text": "Nhóm chat rủ đi ăn sau 15 phút, bạn làm gì?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.personality.001.q01.a",
+              "text": "Đi luôn, thay đồ trên đường tính tiếp",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q01.b",
+              "text": "Hỏi địa chỉ, menu và giờ về trước",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q01.c",
+              "text": "Đọc tin nhắn rồi chờ xem mọi người chốt chưa",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q02",
+          "text": "Cuối tuần lý tưởng của bạn trông thế nào?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.personality.001.q02.a",
+              "text": "Lịch kín từ sáng đến tối",
+              "scores": [
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                },
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q02.b",
+              "text": "Không lịch, thức dậy rồi quyết định",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q02.c",
+              "text": "Một kế hoạch chính và nhiều khoảng nghỉ",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CHILL",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q03",
+          "text": "Kế hoạch bất ngờ bị đổi phút cuối?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.personality.001.q03.a",
+              "text": "Mở ngay phương án B",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q03.b",
+              "text": "Hay quá, đổi gió thôi",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q03.c",
+              "text": "Cần năm phút để tâm hồn tải lại",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q04",
+          "text": "Khi đi du lịch, hành lý của bạn là…",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.personality.001.q04.a",
+              "text": "Checklist đầy đủ, túi nào ra túi đó",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q04.b",
+              "text": "Vài bộ đồ và niềm tin",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q04.c",
+              "text": "Chuẩn bị kỹ nhưng vẫn quên sạc",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 4
+                },
+                {
+                  "dimension": "CHILL",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q05",
+          "text": "Deadline còn một tuần, bạn bắt đầu lúc nào?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.personality.001.q05.a",
+              "text": "Hôm nay, chia nhỏ việc luôn",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q05.b",
+              "text": "Khi áp lực đủ tạo động lực",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q05.c",
+              "text": "Làm trước một chút rồi nghỉ rất lâu",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 2
+                },
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q06",
+          "text": "Một ứng dụng mới ai cũng nhắc tới?",
+          "order": 6,
+          "options": [
+            {
+              "id": "quiz.personality.001.q06.a",
+              "text": "Đọc đánh giá và thử ngay tính năng hữu ích",
+              "scores": [
+                {
+                  "dimension": "CURIOUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q06.b",
+              "text": "Đợi bạn bè dùng trước rồi hỏi cảm nhận",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q06.c",
+              "text": "Tải về khám phá không cần hướng dẫn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q07",
+          "text": "Bạn có một buổi chiều hoàn toàn trống?",
+          "order": 7,
+          "options": [
+            {
+              "id": "quiz.personality.001.q07.a",
+              "text": "Xử lý việc nhỏ đã để dành",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q07.b",
+              "text": "Pha đồ uống và nghỉ không áy náy",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q07.c",
+              "text": "Đi đâu đó chưa từng ghé",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q08",
+          "text": "Nhóm bạn không thống nhất được chỗ ăn?",
+          "order": 8,
+          "options": [
+            {
+              "id": "quiz.personality.001.q08.a",
+              "text": "Gửi ba lựa chọn và mở bình chọn",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q08.b",
+              "text": "Chỗ nào cũng được, miễn ngồi thoải mái",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q08.c",
+              "text": "Đề xuất quán mới chưa ai thử",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q09",
+          "text": "Gặp một chủ đề mình chưa hiểu?",
+          "order": 9,
+          "options": [
+            {
+              "id": "quiz.personality.001.q09.a",
+              "text": "Tìm nguồn đáng tin và ghi lại ý chính",
+              "scores": [
+                {
+                  "dimension": "CURIOUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q09.b",
+              "text": "Hỏi người biết rồi nghe họ kể",
+              "scores": [
+                {
+                  "dimension": "SOCIAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q09.c",
+              "text": "Nhảy vào thử để tự rút kinh nghiệm",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.001.q10",
+          "text": "Một năm nữa bạn muốn mình nhớ điều gì nhất?",
+          "order": 10,
+          "options": [
+            {
+              "id": "quiz.personality.001.q10.a",
+              "text": "Mình đã hoàn thành điều quan trọng",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q10.b",
+              "text": "Mình đã sống nhẹ nhàng và đủ vui",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.001.q10.c",
+              "text": "Mình đã thử một điều thật khác",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 60
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -20,
+            "maxScore": 20
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 60
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 20
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 60
+          }
+        ]
+      }
     },
     {
       "id": "quiz.personality.002",
@@ -24,15 +511,289 @@
       "category": "PERSONALITY",
       "thumbnailKey": "personality-social-battery",
       "estimatedTimeSeconds": 75,
-      "tags": ["personality", "social", "introvert"],
+      "tags": [
+        "personality",
+        "social",
+        "introvert"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.personality.002.q01","text":"Bạn đến một bữa tiệc toàn người lạ?","order":1,"options":[{"id":"quiz.personality.002.q01.a","text":"Chủ động làm quen vài người"},{"id":"quiz.personality.002.q01.b","text":"Bám theo người mình quen"},{"id":"quiz.personality.002.q01.c","text":"Tìm góc có đồ ăn ngon"}]},
-        {"id":"quiz.personality.002.q02","text":"Sau một ngày họp và nói chuyện liên tục?","order":2,"options":[{"id":"quiz.personality.002.q02.a","text":"Vẫn muốn đi cà phê tiếp"},{"id":"quiz.personality.002.q02.b","text":"Cần yên tĩnh một lúc"},{"id":"quiz.personality.002.q02.c","text":"Tắt thông báo và biến mất"}]},
-        {"id":"quiz.personality.002.q03","text":"Điện thoại reo từ số lạ?","order":3,"options":[{"id":"quiz.personality.002.q03.a","text":"Nghe ngay"},{"id":"quiz.personality.002.q03.b","text":"Đợi họ nhắn tin"},{"id":"quiz.personality.002.q03.c","text":"Tra số trước rồi mới tính"}]},
-        {"id":"quiz.personality.002.q04","text":"Trong nhóm bạn, bạn thường là người…","order":4,"options":[{"id":"quiz.personality.002.q04.a","text":"Khởi xướng cuộc vui"},{"id":"quiz.personality.002.q04.b","text":"Nghe chuyện và thả câu đúng lúc"},{"id":"quiz.personality.002.q04.c","text":"Chụp ảnh rồi lặng lẽ quan sát"}]},
-        {"id":"quiz.personality.002.q05","text":"Kế hoạch tối nay bị hủy?","order":5,"options":[{"id":"quiz.personality.002.q05.a","text":"Rủ người khác đi tiếp"},{"id":"quiz.personality.002.q05.b","text":"Hơi tiếc nhưng cũng nhẹ người"},{"id":"quiz.personality.002.q05.c","text":"Đây chính là món quà"}]}
-      ]
+        {
+          "id": "quiz.personality.002.q01",
+          "text": "Bạn đến một bữa tiệc toàn người lạ?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.personality.002.q01.a",
+              "text": "Chủ động làm quen vài người",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q01.b",
+              "text": "Bám theo người mình quen",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q01.c",
+              "text": "Tìm góc có đồ ăn ngon",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.002.q02",
+          "text": "Sau một ngày họp và nói chuyện liên tục?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.personality.002.q02.a",
+              "text": "Vẫn muốn đi cà phê tiếp",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q02.b",
+              "text": "Cần yên tĩnh một lúc",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q02.c",
+              "text": "Tắt thông báo và biến mất",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.002.q03",
+          "text": "Điện thoại reo từ số lạ?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.personality.002.q03.a",
+              "text": "Nghe ngay",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q03.b",
+              "text": "Đợi họ nhắn tin",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q03.c",
+              "text": "Tra số trước rồi mới tính",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.002.q04",
+          "text": "Trong nhóm bạn, bạn thường là người…",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.personality.002.q04.a",
+              "text": "Khởi xướng cuộc vui",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q04.b",
+              "text": "Nghe chuyện và thả câu đúng lúc",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q04.c",
+              "text": "Chụp ảnh rồi lặng lẽ quan sát",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.personality.002.q05",
+          "text": "Kế hoạch tối nay bị hủy?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.personality.002.q05.a",
+              "text": "Rủ người khác đi tiếp",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q05.b",
+              "text": "Hơi tiếc nhưng cũng nhẹ người",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.personality.002.q05.c",
+              "text": "Đây chính là món quà",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.love.001",
@@ -41,15 +802,289 @@
       "category": "LOVE",
       "thumbnailKey": "love-vibe",
       "estimatedTimeSeconds": 90,
-      "tags": ["love", "relationship", "dating"],
+      "tags": [
+        "love",
+        "relationship",
+        "dating"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.love.001.q01","text":"Người ấy nhắn “Em/Anh không sao” thì bạn…","order":1,"options":[{"id":"quiz.love.001.q01.a","text":"Gọi ngay để hỏi cho rõ"},{"id":"quiz.love.001.q01.b","text":"Cho họ chút thời gian rồi hỏi lại"},{"id":"quiz.love.001.q01.c","text":"Gửi đồ ăn kèm lời nhắn"}]},
-        {"id":"quiz.love.001.q02","text":"Một buổi hẹn lý tưởng?","order":2,"options":[{"id":"quiz.love.001.q02.a","text":"Nhà hàng đẹp và kế hoạch chỉn chu"},{"id":"quiz.love.001.q02.b","text":"Đi dạo, ăn vặt và nói chuyện"},{"id":"quiz.love.001.q02.c","text":"Ở nhà xem phim, không cần thay đồ"}]},
-        {"id":"quiz.love.001.q03","text":"Món quà khiến bạn vui nhất?","order":3,"options":[{"id":"quiz.love.001.q03.a","text":"Thứ mình từng vô tình nhắc tới"},{"id":"quiz.love.001.q03.b","text":"Một lá thư thật lòng"},{"id":"quiz.love.001.q03.c","text":"Một ngày dành trọn cho nhau"}]},
-        {"id":"quiz.love.001.q04","text":"Khi giận nhau, bạn thường…","order":4,"options":[{"id":"quiz.love.001.q04.a","text":"Muốn nói chuyện ngay"},{"id":"quiz.love.001.q04.b","text":"Cần bình tĩnh rồi mới trao đổi"},{"id":"quiz.love.001.q04.c","text":"Viết trước điều muốn nói"}]},
-        {"id":"quiz.love.001.q05","text":"Cách bạn nói “nhớ” mà không nói chữ nhớ?","order":5,"options":[{"id":"quiz.love.001.q05.a","text":"Hỏi hôm nay ăn gì"},{"id":"quiz.love.001.q05.b","text":"Gửi meme liên tục"},{"id":"quiz.love.001.q05.c","text":"Rủ gặp ngay khi có thể"}]}
-      ]
+        {
+          "id": "quiz.love.001.q01",
+          "text": "Người ấy nhắn “Em/Anh không sao” thì bạn…",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.love.001.q01.a",
+              "text": "Gọi ngay để hỏi cho rõ",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q01.b",
+              "text": "Cho họ chút thời gian rồi hỏi lại",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q01.c",
+              "text": "Gửi đồ ăn kèm lời nhắn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.001.q02",
+          "text": "Một buổi hẹn lý tưởng?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.love.001.q02.a",
+              "text": "Nhà hàng đẹp và kế hoạch chỉn chu",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q02.b",
+              "text": "Đi dạo, ăn vặt và nói chuyện",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q02.c",
+              "text": "Ở nhà xem phim, không cần thay đồ",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.001.q03",
+          "text": "Món quà khiến bạn vui nhất?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.love.001.q03.a",
+              "text": "Thứ mình từng vô tình nhắc tới",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q03.b",
+              "text": "Một lá thư thật lòng",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q03.c",
+              "text": "Một ngày dành trọn cho nhau",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.001.q04",
+          "text": "Khi giận nhau, bạn thường…",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.love.001.q04.a",
+              "text": "Muốn nói chuyện ngay",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q04.b",
+              "text": "Cần bình tĩnh rồi mới trao đổi",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q04.c",
+              "text": "Viết trước điều muốn nói",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.001.q05",
+          "text": "Cách bạn nói “nhớ” mà không nói chữ nhớ?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.love.001.q05.a",
+              "text": "Hỏi hôm nay ăn gì",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q05.b",
+              "text": "Gửi meme liên tục",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.001.q05.c",
+              "text": "Rủ gặp ngay khi có thể",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.love.002",
@@ -58,15 +1093,289 @@
       "category": "LOVE",
       "thumbnailKey": "love-texting",
       "estimatedTimeSeconds": 75,
-      "tags": ["love", "texting", "funny"],
+      "tags": [
+        "love",
+        "texting",
+        "funny"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.love.002.q01","text":"Người ấy seen 30 phút chưa trả lời?","order":1,"options":[{"id":"quiz.love.002.q01.a","text":"Chắc họ đang bận"},{"id":"quiz.love.002.q01.b","text":"Gửi thêm một chiếc meme"},{"id":"quiz.love.002.q01.c","text":"Não bắt đầu viết kịch bản"}]},
-        {"id":"quiz.love.002.q02","text":"Bạn thường chúc ngủ ngon bằng…","order":2,"options":[{"id":"quiz.love.002.q02.a","text":"Một câu ngắn gọn dễ thương"},{"id":"quiz.love.002.q02.b","text":"Tin nhắn dài tổng kết cả ngày"},{"id":"quiz.love.002.q02.c","text":"Sticker quen thuộc"}]},
-        {"id":"quiz.love.002.q03","text":"Khi có chuyện vui, bạn làm gì đầu tiên?","order":3,"options":[{"id":"quiz.love.002.q03.a","text":"Gọi kể ngay"},{"id":"quiz.love.002.q03.b","text":"Chụp màn hình gửi liền"},{"id":"quiz.love.002.q03.c","text":"Đợi gặp rồi kể cho trọn vẹn"}]},
-        {"id":"quiz.love.002.q04","text":"Tin nhắn của bạn thường có bao nhiêu emoji?","order":4,"options":[{"id":"quiz.love.002.q04.a","text":"Gần như không có"},{"id":"quiz.love.002.q04.b","text":"Một hai cái đúng chỗ"},{"id":"quiz.love.002.q04.c","text":"Emoji là dấu câu"}]},
-        {"id":"quiz.love.002.q05","text":"Hai người hiểu lầm qua tin nhắn?","order":5,"options":[{"id":"quiz.love.002.q05.a","text":"Chuyển sang gọi điện"},{"id":"quiz.love.002.q05.b","text":"Viết rõ từng ý"},{"id":"quiz.love.002.q05.c","text":"Hẹn gặp nói trực tiếp"}]}
-      ]
+        {
+          "id": "quiz.love.002.q01",
+          "text": "Người ấy seen 30 phút chưa trả lời?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.love.002.q01.a",
+              "text": "Chắc họ đang bận",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q01.b",
+              "text": "Gửi thêm một chiếc meme",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q01.c",
+              "text": "Não bắt đầu viết kịch bản",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.002.q02",
+          "text": "Bạn thường chúc ngủ ngon bằng…",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.love.002.q02.a",
+              "text": "Một câu ngắn gọn dễ thương",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q02.b",
+              "text": "Tin nhắn dài tổng kết cả ngày",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q02.c",
+              "text": "Sticker quen thuộc",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.002.q03",
+          "text": "Khi có chuyện vui, bạn làm gì đầu tiên?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.love.002.q03.a",
+              "text": "Gọi kể ngay",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q03.b",
+              "text": "Chụp màn hình gửi liền",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q03.c",
+              "text": "Đợi gặp rồi kể cho trọn vẹn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.002.q04",
+          "text": "Tin nhắn của bạn thường có bao nhiêu emoji?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.love.002.q04.a",
+              "text": "Gần như không có",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q04.b",
+              "text": "Một hai cái đúng chỗ",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q04.c",
+              "text": "Emoji là dấu câu",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.love.002.q05",
+          "text": "Hai người hiểu lầm qua tin nhắn?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.love.002.q05.a",
+              "text": "Chuyển sang gọi điện",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q05.b",
+              "text": "Viết rõ từng ý",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.love.002.q05.c",
+              "text": "Hẹn gặp nói trực tiếp",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.developer.001",
@@ -75,15 +1384,290 @@
       "category": "DEVELOPER",
       "thumbnailKey": "developer-type",
       "estimatedTimeSeconds": 120,
-      "tags": ["developer", "coding", "programming", "funny"],
+      "tags": [
+        "developer",
+        "coding",
+        "programming",
+        "funny"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.developer.001.q01","text":"Bug xuất hiện lúc 2 giờ sáng?","order":1,"options":[{"id":"quiz.developer.001.q01.a","text":"Debug ngay vì đang có flow"},{"id":"quiz.developer.001.q01.b","text":"Ghi chú rồi đi ngủ"},{"id":"quiz.developer.001.q01.c","text":"Restart thử trước đã"}]},
-        {"id":"quiz.developer.001.q02","text":"Code chạy nhưng bạn không hiểu tại sao?","order":2,"options":[{"id":"quiz.developer.001.q02.a","text":"Viết test để tìm nguyên nhân"},{"id":"quiz.developer.001.q02.b","text":"Không chạm vào nữa"},{"id":"quiz.developer.001.q02.c","text":"Nhờ đồng đội review"}]},
-        {"id":"quiz.developer.001.q03","text":"Bạn gặp một đoạn code cũ rất khó đọc?","order":3,"options":[{"id":"quiz.developer.001.q03.a","text":"Refactor từng bước"},{"id":"quiz.developer.001.q03.b","text":"Thêm comment cảnh báo"},{"id":"quiz.developer.001.q03.c","text":"Đóng file, lấy cà phê"}]},
-        {"id":"quiz.developer.001.q04","text":"Pull request có 47 comments?","order":4,"options":[{"id":"quiz.developer.001.q04.a","text":"Xử lý lần lượt, học được nhiều"},{"id":"quiz.developer.001.q04.b","text":"Thở sâu rồi mở comment đầu tiên"},{"id":"quiz.developer.001.q04.c","text":"Nhắn reviewer xin một cuộc gọi"}]},
-        {"id":"quiz.developer.001.q05","text":"Câu nói quen thuộc nhất của bạn?","order":5,"options":[{"id":"quiz.developer.001.q05.a","text":"Máy em chạy mà"},{"id":"quiz.developer.001.q05.b","text":"Để em thêm test"},{"id":"quiz.developer.001.q05.c","text":"Có cache ở đâu không?"}]}
-      ]
+        {
+          "id": "quiz.developer.001.q01",
+          "text": "Bug xuất hiện lúc 2 giờ sáng?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.developer.001.q01.a",
+              "text": "Debug ngay vì đang có flow",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q01.b",
+              "text": "Ghi chú rồi đi ngủ",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q01.c",
+              "text": "Restart thử trước đã",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.001.q02",
+          "text": "Code chạy nhưng bạn không hiểu tại sao?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.developer.001.q02.a",
+              "text": "Viết test để tìm nguyên nhân",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q02.b",
+              "text": "Không chạm vào nữa",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q02.c",
+              "text": "Nhờ đồng đội review",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.001.q03",
+          "text": "Bạn gặp một đoạn code cũ rất khó đọc?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.developer.001.q03.a",
+              "text": "Refactor từng bước",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q03.b",
+              "text": "Thêm comment cảnh báo",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q03.c",
+              "text": "Đóng file, lấy cà phê",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.001.q04",
+          "text": "Pull request có 47 comments?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.developer.001.q04.a",
+              "text": "Xử lý lần lượt, học được nhiều",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q04.b",
+              "text": "Thở sâu rồi mở comment đầu tiên",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q04.c",
+              "text": "Nhắn reviewer xin một cuộc gọi",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.001.q05",
+          "text": "Câu nói quen thuộc nhất của bạn?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.developer.001.q05.a",
+              "text": "Máy em chạy mà",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q05.b",
+              "text": "Để em thêm test",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.001.q05.c",
+              "text": "Có cache ở đâu không?",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.developer.002",
@@ -92,15 +1676,290 @@
       "category": "DEVELOPER",
       "thumbnailKey": "developer-production",
       "estimatedTimeSeconds": 105,
-      "tags": ["developer", "production", "debug", "teamwork"],
+      "tags": [
+        "developer",
+        "production",
+        "debug",
+        "teamwork"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.developer.002.q01","text":"Production alert vừa đỏ lúc cuối ngày?","order":1,"options":[{"id":"quiz.developer.002.q01.a","text":"Mở dashboard kiểm tra ngay"},{"id":"quiz.developer.002.q01.b","text":"Xác nhận phạm vi ảnh hưởng trước"},{"id":"quiz.developer.002.q01.c","text":"Tập hợp team xử lý cùng"}]},
-        {"id":"quiz.developer.002.q02","text":"Log dài hàng nghìn dòng?","order":2,"options":[{"id":"quiz.developer.002.q02.a","text":"Lọc theo request và thời gian"},{"id":"quiz.developer.002.q02.b","text":"Tìm từ khóa error"},{"id":"quiz.developer.002.q02.c","text":"So với lần deploy gần nhất"}]},
-        {"id":"quiz.developer.002.q03","text":"Fix gấp đã sẵn sàng?","order":3,"options":[{"id":"quiz.developer.002.q03.a","text":"Thêm test rồi mới merge"},{"id":"quiz.developer.002.q03.b","text":"Pair review thật nhanh"},{"id":"quiz.developer.002.q03.c","text":"Chuẩn bị cả rollback"}]},
-        {"id":"quiz.developer.002.q04","text":"Sự cố đã qua, bước tiếp theo?","order":4,"options":[{"id":"quiz.developer.002.q04.a","text":"Viết postmortem không đổ lỗi"},{"id":"quiz.developer.002.q04.b","text":"Bổ sung monitoring"},{"id":"quiz.developer.002.q04.c","text":"Cả hai, rồi đi ăn"}]},
-        {"id":"quiz.developer.002.q05","text":"Đồng đội hỏi “Ai deploy bản này?”","order":5,"options":[{"id":"quiz.developer.002.q05.a","text":"Kiểm tra lịch sử trước"},{"id":"quiz.developer.002.q05.b","text":"Tập trung sửa, tìm người sau"},{"id":"quiz.developer.002.q05.c","text":"Nhận nếu là mình và cùng xử lý"}]}
-      ]
+        {
+          "id": "quiz.developer.002.q01",
+          "text": "Production alert vừa đỏ lúc cuối ngày?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.developer.002.q01.a",
+              "text": "Mở dashboard kiểm tra ngay",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q01.b",
+              "text": "Xác nhận phạm vi ảnh hưởng trước",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q01.c",
+              "text": "Tập hợp team xử lý cùng",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.002.q02",
+          "text": "Log dài hàng nghìn dòng?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.developer.002.q02.a",
+              "text": "Lọc theo request và thời gian",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q02.b",
+              "text": "Tìm từ khóa error",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q02.c",
+              "text": "So với lần deploy gần nhất",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.002.q03",
+          "text": "Fix gấp đã sẵn sàng?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.developer.002.q03.a",
+              "text": "Thêm test rồi mới merge",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q03.b",
+              "text": "Pair review thật nhanh",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q03.c",
+              "text": "Chuẩn bị cả rollback",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.002.q04",
+          "text": "Sự cố đã qua, bước tiếp theo?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.developer.002.q04.a",
+              "text": "Viết postmortem không đổ lỗi",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q04.b",
+              "text": "Bổ sung monitoring",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q04.c",
+              "text": "Cả hai, rồi đi ăn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.developer.002.q05",
+          "text": "Đồng đội hỏi “Ai deploy bản này?”",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.developer.002.q05.a",
+              "text": "Kiểm tra lịch sử trước",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q05.b",
+              "text": "Tập trung sửa, tìm người sau",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.developer.002.q05.c",
+              "text": "Nhận nếu là mình và cùng xử lý",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.survival.001",
@@ -109,15 +1968,289 @@
       "category": "SURVIVAL",
       "thumbnailKey": "survival-zombie",
       "estimatedTimeSeconds": 120,
-      "tags": ["survival", "zombie", "adventure"],
+      "tags": [
+        "survival",
+        "zombie",
+        "adventure"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.survival.001.q01","text":"Tin zombie xuất hiện, việc đầu tiên của bạn?","order":1,"options":[{"id":"quiz.survival.001.q01.a","text":"Kiểm tra nguồn tin và gọi người thân"},{"id":"quiz.survival.001.q01.b","text":"Tích nước và đồ ăn"},{"id":"quiz.survival.001.q01.c","text":"Đóng cửa rồi lập kế hoạch"}]},
-        {"id":"quiz.survival.001.q02","text":"Bạn chọn nơi trú ẩn nào?","order":2,"options":[{"id":"quiz.survival.001.q02.a","text":"Nhà có cửa chắc và sân thượng"},{"id":"quiz.survival.001.q02.b","text":"Siêu thị gần nguồn đồ"},{"id":"quiz.survival.001.q02.c","text":"Rời thành phố càng sớm càng tốt"}]},
-        {"id":"quiz.survival.001.q03","text":"Một món phải mang theo?","order":3,"options":[{"id":"quiz.survival.001.q03.a","text":"Bộ sơ cứu"},{"id":"quiz.survival.001.q03.b","text":"Đèn pin đa năng"},{"id":"quiz.survival.001.q03.c","text":"Bản đồ giấy"}]},
-        {"id":"quiz.survival.001.q04","text":"Đồng đội lý tưởng là ai?","order":4,"options":[{"id":"quiz.survival.001.q04.a","text":"Người bình tĩnh biết sơ cứu"},{"id":"quiz.survival.001.q04.b","text":"Người khỏe và nhanh"},{"id":"quiz.survival.001.q04.c","text":"Người hài hước giữ tinh thần"}]},
-        {"id":"quiz.survival.001.q05","text":"Nghe tiếng động ngoài cửa lúc nửa đêm?","order":5,"options":[{"id":"quiz.survival.001.q05.a","text":"Quan sát qua camera hoặc khe an toàn"},{"id":"quiz.survival.001.q05.b","text":"Đánh thức cả nhóm"},{"id":"quiz.survival.001.q05.c","text":"Giữ im lặng và chuẩn bị đường lui"}]}
-      ]
+        {
+          "id": "quiz.survival.001.q01",
+          "text": "Tin zombie xuất hiện, việc đầu tiên của bạn?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.survival.001.q01.a",
+              "text": "Kiểm tra nguồn tin và gọi người thân",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q01.b",
+              "text": "Tích nước và đồ ăn",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q01.c",
+              "text": "Đóng cửa rồi lập kế hoạch",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.001.q02",
+          "text": "Bạn chọn nơi trú ẩn nào?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.survival.001.q02.a",
+              "text": "Nhà có cửa chắc và sân thượng",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q02.b",
+              "text": "Siêu thị gần nguồn đồ",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q02.c",
+              "text": "Rời thành phố càng sớm càng tốt",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.001.q03",
+          "text": "Một món phải mang theo?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.survival.001.q03.a",
+              "text": "Bộ sơ cứu",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q03.b",
+              "text": "Đèn pin đa năng",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q03.c",
+              "text": "Bản đồ giấy",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.001.q04",
+          "text": "Đồng đội lý tưởng là ai?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.survival.001.q04.a",
+              "text": "Người bình tĩnh biết sơ cứu",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q04.b",
+              "text": "Người khỏe và nhanh",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q04.c",
+              "text": "Người hài hước giữ tinh thần",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.001.q05",
+          "text": "Nghe tiếng động ngoài cửa lúc nửa đêm?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.survival.001.q05.a",
+              "text": "Quan sát qua camera hoặc khe an toàn",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q05.b",
+              "text": "Đánh thức cả nhóm",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.001.q05.c",
+              "text": "Giữ im lặng và chuẩn bị đường lui",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.survival.002",
@@ -126,15 +2259,289 @@
       "category": "SURVIVAL",
       "thumbnailKey": "survival-blackout",
       "estimatedTimeSeconds": 90,
-      "tags": ["survival", "blackout", "everyday"],
+      "tags": [
+        "survival",
+        "blackout",
+        "everyday"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.survival.002.q01","text":"Điện vừa tắt toàn khu, bạn làm gì?","order":1,"options":[{"id":"quiz.survival.002.q01.a","text":"Kiểm tra thông báo và cầu dao"},{"id":"quiz.survival.002.q01.b","text":"Tìm đèn pin"},{"id":"quiz.survival.002.q01.c","text":"Nhắn hỏi hàng xóm"}]},
-        {"id":"quiz.survival.002.q02","text":"Điện thoại chỉ còn 12% pin?","order":2,"options":[{"id":"quiz.survival.002.q02.a","text":"Bật tiết kiệm pin và tắt dữ liệu"},{"id":"quiz.survival.002.q02.b","text":"Dùng pin dự phòng"},{"id":"quiz.survival.002.q02.c","text":"Ghi số quan trọng ra giấy"}]},
-        {"id":"quiz.survival.002.q03","text":"Đồ trong tủ lạnh nên xử lý sao?","order":3,"options":[{"id":"quiz.survival.002.q03.a","text":"Ưu tiên ăn món dễ hỏng"},{"id":"quiz.survival.002.q03.b","text":"Hạn chế mở tủ"},{"id":"quiz.survival.002.q03.c","text":"Chia sẻ nấu chung với hàng xóm"}]},
-        {"id":"quiz.survival.002.q04","text":"Tối đến không có mạng?","order":4,"options":[{"id":"quiz.survival.002.q04.a","text":"Đọc sách hoặc chơi bài"},{"id":"quiz.survival.002.q04.b","text":"Ngủ sớm hiếm có"},{"id":"quiz.survival.002.q04.c","text":"Ngồi nói chuyện với mọi người"}]},
-        {"id":"quiz.survival.002.q05","text":"Món đồ bạn ước đã chuẩn bị?","order":5,"options":[{"id":"quiz.survival.002.q05.a","text":"Đèn sạc năng lượng mặt trời"},{"id":"quiz.survival.002.q05.b","text":"Thêm nước uống"},{"id":"quiz.survival.002.q05.c","text":"Một chiếc radio nhỏ"}]}
-      ]
+        {
+          "id": "quiz.survival.002.q01",
+          "text": "Điện vừa tắt toàn khu, bạn làm gì?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.survival.002.q01.a",
+              "text": "Kiểm tra thông báo và cầu dao",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q01.b",
+              "text": "Tìm đèn pin",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q01.c",
+              "text": "Nhắn hỏi hàng xóm",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.002.q02",
+          "text": "Điện thoại chỉ còn 12% pin?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.survival.002.q02.a",
+              "text": "Bật tiết kiệm pin và tắt dữ liệu",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q02.b",
+              "text": "Dùng pin dự phòng",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q02.c",
+              "text": "Ghi số quan trọng ra giấy",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.002.q03",
+          "text": "Đồ trong tủ lạnh nên xử lý sao?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.survival.002.q03.a",
+              "text": "Ưu tiên ăn món dễ hỏng",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q03.b",
+              "text": "Hạn chế mở tủ",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q03.c",
+              "text": "Chia sẻ nấu chung với hàng xóm",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.002.q04",
+          "text": "Tối đến không có mạng?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.survival.002.q04.a",
+              "text": "Đọc sách hoặc chơi bài",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q04.b",
+              "text": "Ngủ sớm hiếm có",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q04.c",
+              "text": "Ngồi nói chuyện với mọi người",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.survival.002.q05",
+          "text": "Món đồ bạn ước đã chuẩn bị?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.survival.002.q05.a",
+              "text": "Đèn sạc năng lượng mặt trời",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q05.b",
+              "text": "Thêm nước uống",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.survival.002.q05.c",
+              "text": "Một chiếc radio nhỏ",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.money.001",
@@ -143,15 +2550,290 @@
       "category": "MONEY",
       "thumbnailKey": "money-style",
       "estimatedTimeSeconds": 90,
-      "tags": ["money", "spending", "saving", "lifestyle"],
+      "tags": [
+        "money",
+        "spending",
+        "saving",
+        "lifestyle"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.money.001.q01","text":"Bất ngờ có thêm 10 triệu, bạn làm gì?","order":1,"options":[{"id":"quiz.money.001.q01.a","text":"Chuyển phần lớn vào tiết kiệm"},{"id":"quiz.money.001.q01.b","text":"Tự thưởng một món rồi giữ phần còn lại"},{"id":"quiz.money.001.q01.c","text":"Lập danh sách mục tiêu trước"}]},
-        {"id":"quiz.money.001.q02","text":"Bạn thấy món đồ yêu thích sale 70%?","order":2,"options":[{"id":"quiz.money.001.q02.a","text":"Kiểm tra xem thật sự có cần không"},{"id":"quiz.money.001.q02.b","text":"Sale sâu thế này là tín hiệu"},{"id":"quiz.money.001.q02.c","text":"Để giỏ hàng 24 giờ"}]},
-        {"id":"quiz.money.001.q03","text":"Bạn theo dõi chi tiêu bằng cách nào?","order":3,"options":[{"id":"quiz.money.001.q03.a","text":"Ứng dụng hoặc bảng tính"},{"id":"quiz.money.001.q03.b","text":"Nhớ tương đối trong đầu"},{"id":"quiz.money.001.q03.c","text":"Nhìn số dư cuối tháng"}]},
-        {"id":"quiz.money.001.q04","text":"Bạn bè rủ một chuyến đi bất ngờ?","order":4,"options":[{"id":"quiz.money.001.q04.a","text":"Xem ngân sách rồi quyết"},{"id":"quiz.money.001.q04.b","text":"Đi, trải nghiệm là khoản đầu tư"},{"id":"quiz.money.001.q04.c","text":"Tìm phiên bản tiết kiệm hơn"}]},
-        {"id":"quiz.money.001.q05","text":"Ngày lương về, cảm giác đầu tiên?","order":5,"options":[{"id":"quiz.money.001.q05.a","text":"Chia ngay các khoản"},{"id":"quiz.money.001.q05.b","text":"Giàu trong vài phút"},{"id":"quiz.money.001.q05.c","text":"Thanh toán hóa đơn cho nhẹ đầu"}]}
-      ]
+        {
+          "id": "quiz.money.001.q01",
+          "text": "Bất ngờ có thêm 10 triệu, bạn làm gì?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.money.001.q01.a",
+              "text": "Chuyển phần lớn vào tiết kiệm",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q01.b",
+              "text": "Tự thưởng một món rồi giữ phần còn lại",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q01.c",
+              "text": "Lập danh sách mục tiêu trước",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.001.q02",
+          "text": "Bạn thấy món đồ yêu thích sale 70%?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.money.001.q02.a",
+              "text": "Kiểm tra xem thật sự có cần không",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q02.b",
+              "text": "Sale sâu thế này là tín hiệu",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q02.c",
+              "text": "Để giỏ hàng 24 giờ",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.001.q03",
+          "text": "Bạn theo dõi chi tiêu bằng cách nào?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.money.001.q03.a",
+              "text": "Ứng dụng hoặc bảng tính",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q03.b",
+              "text": "Nhớ tương đối trong đầu",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q03.c",
+              "text": "Nhìn số dư cuối tháng",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.001.q04",
+          "text": "Bạn bè rủ một chuyến đi bất ngờ?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.money.001.q04.a",
+              "text": "Xem ngân sách rồi quyết",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q04.b",
+              "text": "Đi, trải nghiệm là khoản đầu tư",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q04.c",
+              "text": "Tìm phiên bản tiết kiệm hơn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.001.q05",
+          "text": "Ngày lương về, cảm giác đầu tiên?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.money.001.q05.a",
+              "text": "Chia ngay các khoản",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q05.b",
+              "text": "Giàu trong vài phút",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.001.q05.c",
+              "text": "Thanh toán hóa đơn cho nhẹ đầu",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.money.002",
@@ -160,15 +2842,290 @@
       "category": "MONEY",
       "thumbnailKey": "money-end-month",
       "estimatedTimeSeconds": 75,
-      "tags": ["money", "budget", "end-month", "funny"],
+      "tags": [
+        "money",
+        "budget",
+        "end-month",
+        "funny"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.money.002.q01","text":"Còn ba ngày và 50K, bữa tối là gì?","order":1,"options":[{"id":"quiz.money.002.q01.a","text":"Nấu từ đồ còn trong bếp"},{"id":"quiz.money.002.q01.b","text":"Tìm combo tiết kiệm"},{"id":"quiz.money.002.q01.c","text":"Mì gói được nâng cấp"}]},
-        {"id":"quiz.money.002.q02","text":"App giao đồ ăn gửi mã giảm giá?","order":2,"options":[{"id":"quiz.money.002.q02.a","text":"Xóa thông báo ngay"},{"id":"quiz.money.002.q02.b","text":"Tính tổng sau phí trước"},{"id":"quiz.money.002.q02.c","text":"Chỉ xem cho vui"}]},
-        {"id":"quiz.money.002.q03","text":"Bạn bè rủ cà phê?","order":3,"options":[{"id":"quiz.money.002.q03.a","text":"Rủ sang nhà uống"},{"id":"quiz.money.002.q03.b","text":"Chọn quán bình dân"},{"id":"quiz.money.002.q03.c","text":"Đi nhưng gọi món nhỏ nhất"}]},
-        {"id":"quiz.money.002.q04","text":"Bạn tìm thấy 20K trong túi áo cũ?","order":4,"options":[{"id":"quiz.money.002.q04.a","text":"Cứu tinh cho bữa sáng"},{"id":"quiz.money.002.q04.b","text":"Cất lại như quỹ dự phòng"},{"id":"quiz.money.002.q04.c","text":"Mua một niềm vui nhỏ"}]},
-        {"id":"quiz.money.002.q05","text":"Bài học cuối tháng của bạn?","order":5,"options":[{"id":"quiz.money.002.q05.a","text":"Lập ngân sách rõ hơn"},{"id":"quiz.money.002.q05.b","text":"Giảm vài khoản linh tinh"},{"id":"quiz.money.002.q05.c","text":"Tháng sau mình sẽ khác"}]}
-      ]
+        {
+          "id": "quiz.money.002.q01",
+          "text": "Còn ba ngày và 50K, bữa tối là gì?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.money.002.q01.a",
+              "text": "Nấu từ đồ còn trong bếp",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q01.b",
+              "text": "Tìm combo tiết kiệm",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q01.c",
+              "text": "Mì gói được nâng cấp",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.002.q02",
+          "text": "App giao đồ ăn gửi mã giảm giá?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.money.002.q02.a",
+              "text": "Xóa thông báo ngay",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q02.b",
+              "text": "Tính tổng sau phí trước",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q02.c",
+              "text": "Chỉ xem cho vui",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.002.q03",
+          "text": "Bạn bè rủ cà phê?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.money.002.q03.a",
+              "text": "Rủ sang nhà uống",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q03.b",
+              "text": "Chọn quán bình dân",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q03.c",
+              "text": "Đi nhưng gọi món nhỏ nhất",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.002.q04",
+          "text": "Bạn tìm thấy 20K trong túi áo cũ?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.money.002.q04.a",
+              "text": "Cứu tinh cho bữa sáng",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q04.b",
+              "text": "Cất lại như quỹ dự phòng",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q04.c",
+              "text": "Mua một niềm vui nhỏ",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.money.002.q05",
+          "text": "Bài học cuối tháng của bạn?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.money.002.q05.a",
+              "text": "Lập ngân sách rõ hơn",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q05.b",
+              "text": "Giảm vài khoản linh tinh",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.money.002.q05.c",
+              "text": "Tháng sau mình sẽ khác",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.funny.001",
@@ -177,15 +3134,289 @@
       "category": "FUNNY",
       "thumbnailKey": "funny-friend-group",
       "estimatedTimeSeconds": 90,
-      "tags": ["funny", "friends", "social"],
+      "tags": [
+        "funny",
+        "friends",
+        "social"
+      ],
       "status": "FEATURED",
       "questions": [
-        {"id":"quiz.funny.001.q01","text":"Nhóm chat im lặng ba ngày, bạn…","order":1,"options":[{"id":"quiz.funny.001.q01.a","text":"Thả một meme hồi sinh nhóm"},{"id":"quiz.funny.001.q01.b","text":"Rủ đi ăn luôn"},{"id":"quiz.funny.001.q01.c","text":"Đọc lại drama cũ"}]},
-        {"id":"quiz.funny.001.q02","text":"Đi ăn nhóm, ai là người gọi món?","order":2,"options":[{"id":"quiz.funny.001.q02.a","text":"Mình, cho nhanh"},{"id":"quiz.funny.001.q02.b","text":"Mỗi người chọn một món"},{"id":"quiz.funny.001.q02.c","text":"Mình chỉ phụ trách ăn"}]},
-        {"id":"quiz.funny.001.q03","text":"Cả nhóm lạc đường?","order":3,"options":[{"id":"quiz.funny.001.q03.a","text":"Mở bản đồ dẫn đường"},{"id":"quiz.funny.001.q03.b","text":"Hỏi người địa phương"},{"id":"quiz.funny.001.q03.c","text":"Chụp ảnh vì đây là kỷ niệm"}]},
-        {"id":"quiz.funny.001.q04","text":"Đến giờ chia hóa đơn?","order":4,"options":[{"id":"quiz.funny.001.q04.a","text":"Tính rõ từng người"},{"id":"quiz.funny.001.q04.b","text":"Chia đều cho tiện"},{"id":"quiz.funny.001.q04.c","text":"Chuyển khoản đầu tiên để làm gương"}]},
-        {"id":"quiz.funny.001.q05","text":"Một người trong nhóm buồn?","order":5,"options":[{"id":"quiz.funny.001.q05.a","text":"Ngồi nghe thật kỹ"},{"id":"quiz.funny.001.q05.b","text":"Mang đồ ăn đến"},{"id":"quiz.funny.001.q05.c","text":"Chọc cười rồi hỏi chuyện"}]}
-      ]
+        {
+          "id": "quiz.funny.001.q01",
+          "text": "Nhóm chat im lặng ba ngày, bạn…",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.funny.001.q01.a",
+              "text": "Thả một meme hồi sinh nhóm",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q01.b",
+              "text": "Rủ đi ăn luôn",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q01.c",
+              "text": "Đọc lại drama cũ",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.001.q02",
+          "text": "Đi ăn nhóm, ai là người gọi món?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.funny.001.q02.a",
+              "text": "Mình, cho nhanh",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q02.b",
+              "text": "Mỗi người chọn một món",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q02.c",
+              "text": "Mình chỉ phụ trách ăn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.001.q03",
+          "text": "Cả nhóm lạc đường?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.funny.001.q03.a",
+              "text": "Mở bản đồ dẫn đường",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q03.b",
+              "text": "Hỏi người địa phương",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q03.c",
+              "text": "Chụp ảnh vì đây là kỷ niệm",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.001.q04",
+          "text": "Đến giờ chia hóa đơn?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.funny.001.q04.a",
+              "text": "Tính rõ từng người",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q04.b",
+              "text": "Chia đều cho tiện",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q04.c",
+              "text": "Chuyển khoản đầu tiên để làm gương",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.001.q05",
+          "text": "Một người trong nhóm buồn?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.funny.001.q05.a",
+              "text": "Ngồi nghe thật kỹ",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q05.b",
+              "text": "Mang đồ ăn đến",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.001.q05.c",
+              "text": "Chọc cười rồi hỏi chuyện",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
     },
     {
       "id": "quiz.funny.002",
@@ -194,15 +3425,580 @@
       "category": "FUNNY",
       "thumbnailKey": "funny-alarm",
       "estimatedTimeSeconds": 75,
-      "tags": ["funny", "morning", "sleep", "lifestyle"],
+      "tags": [
+        "funny",
+        "morning",
+        "sleep",
+        "lifestyle"
+      ],
       "status": "PUBLISHED",
       "questions": [
-        {"id":"quiz.funny.002.q01","text":"Chuông báo thức đầu tiên vang lên?","order":1,"options":[{"id":"quiz.funny.002.q01.a","text":"Dậy ngay trước khi chuông hết"},{"id":"quiz.funny.002.q01.b","text":"Snooze đúng một lần"},{"id":"quiz.funny.002.q01.c","text":"Không nhớ đã tắt lúc nào"}]},
-        {"id":"quiz.funny.002.q02","text":"Bạn đặt bao nhiêu báo thức?","order":2,"options":[{"id":"quiz.funny.002.q02.a","text":"Một cái là đủ"},{"id":"quiz.funny.002.q02.b","text":"Ba cái cách nhau năm phút"},{"id":"quiz.funny.002.q02.c","text":"Một dãy từ sớm đến muộn"}]},
-        {"id":"quiz.funny.002.q03","text":"Thứ kéo bạn ra khỏi giường?","order":3,"options":[{"id":"quiz.funny.002.q03.a","text":"Danh sách việc cần làm"},{"id":"quiz.funny.002.q03.b","text":"Mùi cà phê hoặc đồ ăn"},{"id":"quiz.funny.002.q03.c","text":"Nỗi sợ đi muộn"}]},
-        {"id":"quiz.funny.002.q04","text":"Sáng nay lỡ dậy muộn?","order":4,"options":[{"id":"quiz.funny.002.q04.a","text":"Tăng tốc như phim hành động"},{"id":"quiz.funny.002.q04.b","text":"Bỏ bớt vài bước chuẩn bị"},{"id":"quiz.funny.002.q04.c","text":"Chấp nhận và nhắn báo trước"}]},
-        {"id":"quiz.funny.002.q05","text":"Cuối tuần bạn thức dậy lúc nào?","order":5,"options":[{"id":"quiz.funny.002.q05.a","text":"Gần như ngày thường"},{"id":"quiz.funny.002.q05.b","text":"Muộn hơn một chút"},{"id":"quiz.funny.002.q05.c","text":"Khi cơ thể tự quyết định"}]}
-      ]
+        {
+          "id": "quiz.funny.002.q01",
+          "text": "Chuông báo thức đầu tiên vang lên?",
+          "order": 1,
+          "options": [
+            {
+              "id": "quiz.funny.002.q01.a",
+              "text": "Dậy ngay trước khi chuông hết",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q01.b",
+              "text": "Snooze đúng một lần",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q01.c",
+              "text": "Không nhớ đã tắt lúc nào",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.002.q02",
+          "text": "Bạn đặt bao nhiêu báo thức?",
+          "order": 2,
+          "options": [
+            {
+              "id": "quiz.funny.002.q02.a",
+              "text": "Một cái là đủ",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q02.b",
+              "text": "Ba cái cách nhau năm phút",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q02.c",
+              "text": "Một dãy từ sớm đến muộn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.002.q03",
+          "text": "Thứ kéo bạn ra khỏi giường?",
+          "order": 3,
+          "options": [
+            {
+              "id": "quiz.funny.002.q03.a",
+              "text": "Danh sách việc cần làm",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q03.b",
+              "text": "Mùi cà phê hoặc đồ ăn",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q03.c",
+              "text": "Nỗi sợ đi muộn",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.002.q04",
+          "text": "Sáng nay lỡ dậy muộn?",
+          "order": 4,
+          "options": [
+            {
+              "id": "quiz.funny.002.q04.a",
+              "text": "Tăng tốc như phim hành động",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q04.b",
+              "text": "Bỏ bớt vài bước chuẩn bị",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q04.c",
+              "text": "Chấp nhận và nhắn báo trước",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quiz.funny.002.q05",
+          "text": "Cuối tuần bạn thức dậy lúc nào?",
+          "order": 5,
+          "options": [
+            {
+              "id": "quiz.funny.002.q05.a",
+              "text": "Gần như ngày thường",
+              "scores": [
+                {
+                  "dimension": "PRACTICAL",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q05.b",
+              "text": "Muộn hơn một chút",
+              "scores": [
+                {
+                  "dimension": "CHILL",
+                  "points": 6
+                },
+                {
+                  "dimension": "CURIOUS",
+                  "points": 2
+                }
+              ]
+            },
+            {
+              "id": "quiz.funny.002.q05.c",
+              "text": "Khi cơ thể tự quyết định",
+              "scores": [
+                {
+                  "dimension": "ADVENTUROUS",
+                  "points": 6
+                },
+                {
+                  "dimension": "SOCIAL",
+                  "points": -2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "scoring": {
+        "profileSetId": "vibe.core",
+        "dimensionRanges": [
+          {
+            "dimension": "PRACTICAL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "SOCIAL",
+            "minScore": -10,
+            "maxScore": 10
+          },
+          {
+            "dimension": "CHILL",
+            "minScore": 0,
+            "maxScore": 30
+          },
+          {
+            "dimension": "CURIOUS",
+            "minScore": 0,
+            "maxScore": 10
+          },
+          {
+            "dimension": "ADVENTUROUS",
+            "minScore": 0,
+            "maxScore": 30
+          }
+        ]
+      }
+    }
+  ],
+  "profileSets": [
+    {
+      "id": "vibe.core",
+      "dimensions": [
+        {
+          "id": "PRACTICAL",
+          "name": "Thực tế",
+          "emoji": "🧩"
+        },
+        {
+          "id": "SOCIAL",
+          "name": "Kết nối",
+          "emoji": "📱"
+        },
+        {
+          "id": "CHILL",
+          "name": "Thảnh thơi",
+          "emoji": "😴"
+        },
+        {
+          "id": "CURIOUS",
+          "name": "Tò mò",
+          "emoji": "🔎"
+        },
+        {
+          "id": "ADVENTUROUS",
+          "name": "Phiêu lưu",
+          "emoji": "🚀"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "profile.life-optimizer",
+          "name": "Người Tối Ưu Cuộc Sống",
+          "emoji": "😂",
+          "shortDescription": "Bạn luôn tìm được cách làm mọi thứ gọn hơn một nhịp.",
+          "longDescription": "Bạn thực tế, có phương án và hiếm khi để cuộc đời bắt gặp mình hoàn toàn bất ngờ.",
+          "strengths": [
+            "Biết ưu tiên",
+            "Giải quyết vấn đề nhanh",
+            "Đáng tin cậy"
+          ],
+          "weaknesses": [
+            "Đôi khi nghĩ hơi nhiều",
+            "Khó ngồi yên khi mọi thứ lộn xộn"
+          ],
+          "tags": [
+            "thực tế",
+            "tối ưu",
+            "cân bằng"
+          ],
+          "matchRules": [
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 55,
+              "weight": 1
+            }
+          ],
+          "priority": 50,
+          "isFallback": false
+        },
+        {
+          "id": "profile.national-friend",
+          "name": "Người Bạn Quốc Dân",
+          "emoji": "📱",
+          "shortDescription": "Bạn xuất hiện đúng lúc và luôn biết cách kéo mọi người lại gần.",
+          "longDescription": "Vibe của bạn khiến nhóm chat sống lại, cuộc hẹn bớt ngại và ai cũng cảm thấy được chào đón.",
+          "strengths": [
+            "Dễ kết nối",
+            "Biết lắng nghe",
+            "Tạo năng lượng tích cực"
+          ],
+          "weaknesses": [
+            "Dễ nhận quá nhiều lời rủ",
+            "Đôi khi quên dành thời gian cho mình"
+          ],
+          "tags": [
+            "xã hội",
+            "ấm áp",
+            "bạn bè"
+          ],
+          "matchRules": [
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 55,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            }
+          ],
+          "priority": 40,
+          "isFallback": false
+        },
+        {
+          "id": "profile.adventure-player",
+          "name": "Người Chơi Hệ Phiêu Lưu",
+          "emoji": "🚀",
+          "shortDescription": "Kế hoạch hay nhất của bạn thường bắt đầu bằng: đi rồi tính.",
+          "longDescription": "Bạn thích trải nghiệm mới, xử lý bất ngờ bằng năng lượng và luôn có chuyện vui để kể lại.",
+          "strengths": [
+            "Can đảm thử mới",
+            "Linh hoạt",
+            "Nhiều trải nghiệm"
+          ],
+          "weaknesses": [
+            "Thỉnh thoảng quên phương án B",
+            "Ví tiền cần được trấn an"
+          ],
+          "tags": [
+            "phiêu lưu",
+            "tự do",
+            "bất ngờ"
+          ],
+          "matchRules": [
+            {
+              "dimension": "ADVENTUROUS",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 85,
+              "weight": 3
+            },
+            {
+              "dimension": "CHILL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 45,
+              "weight": 1
+            }
+          ],
+          "priority": 30,
+          "isFallback": false
+        },
+        {
+          "id": "profile.chill-master",
+          "name": "Bậc Thầy Thảnh Thơi",
+          "emoji": "😴",
+          "shortDescription": "Bạn biết lúc nào nên cố và lúc nào nên gọi một giấc ngủ.",
+          "longDescription": "Bạn không để nhịp sống kéo mình chạy vô hạn. Bình tĩnh là siêu năng lực rất riêng của bạn.",
+          "strengths": [
+            "Giữ bình tĩnh",
+            "Biết nghỉ ngơi",
+            "Không dễ bị cuốn theo"
+          ],
+          "weaknesses": [
+            "Đôi lúc khởi động hơi lâu",
+            "Deadline có thể phải nhắc nhẹ"
+          ],
+          "tags": [
+            "chill",
+            "bình tĩnh",
+            "tận hưởng"
+          ],
+          "matchRules": [
+            {
+              "dimension": "CHILL",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 45,
+              "weight": 1
+            }
+          ],
+          "priority": 20,
+          "isFallback": false
+        },
+        {
+          "id": "profile.curiosity-radar",
+          "name": "Máy Quét Tò Mò",
+          "emoji": "🔎",
+          "shortDescription": "Một câu trả lời thường dẫn bạn tới ba câu hỏi thú vị hơn.",
+          "longDescription": "Bạn quan sát kỹ, thích hiểu bản chất và luôn phát hiện những chi tiết người khác bỏ qua.",
+          "strengths": [
+            "Học nhanh",
+            "Quan sát tốt",
+            "Đặt câu hỏi đúng"
+          ],
+          "weaknesses": [
+            "Dễ mở quá nhiều tab",
+            "Có thể phân tích lâu hơn cần thiết"
+          ],
+          "tags": [
+            "tò mò",
+            "khám phá",
+            "chi tiết"
+          ],
+          "matchRules": [
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 85,
+              "weight": 3
+            },
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 20,
+              "maxPercentage": 100,
+              "targetPercentage": 55,
+              "weight": 1
+            }
+          ],
+          "priority": 10,
+          "isFallback": false
+        },
+        {
+          "id": "profile.interesting-mystery",
+          "name": "Một Ẩn Số Thú Vị",
+          "emoji": "👀",
+          "shortDescription": "Bạn không chịu nằm gọn trong một chiếc hộp nào cả.",
+          "longDescription": "Vibe của bạn là một bản phối cân bằng: đủ thực tế để ổn, đủ bất ngờ để không bao giờ nhàm chán.",
+          "strengths": [
+            "Linh hoạt",
+            "Nhiều màu sắc",
+            "Khó đoán theo cách vui vẻ"
+          ],
+          "weaknesses": [
+            "Khó chọn một mood duy nhất",
+            "Bạn bè cần thêm dữ kiện để đoán"
+          ],
+          "tags": [
+            "cân bằng",
+            "bí ẩn",
+            "đa sắc"
+          ],
+          "matchRules": [
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "CHILL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            }
+          ],
+          "priority": 0,
+          "isFallback": true
+        }
+      ],
+      "fallbackProfileId": "profile.interesting-mystery"
     }
   ]
 }

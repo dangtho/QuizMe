@@ -23,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -46,7 +45,9 @@ import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.core.ui.asString
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
+import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
 import com.dangtho.quizeme.features.R
+import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.quizplayer.component.AnswerOptionCard
 import com.dangtho.quizeme.presentation.quizplayer.component.QuizProgress
 
@@ -54,8 +55,9 @@ import com.dangtho.quizeme.presentation.quizplayer.component.QuizProgress
 fun QuizPlayerRoute(
     quizId: String,
     getQuizById: GetQuizByIdUseCase,
+    generateResult: GeneratePersonalityResultUseCase,
     onExit: () -> Unit,
-    onResultComingSoon: () -> Unit,
+    onShare: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizPlayerViewModel = viewModel(
         factory = QuizPlayerViewModel.factory(quizId, getQuizById),
@@ -65,22 +67,33 @@ fun QuizPlayerRoute(
     val isPlaying = state is QuizPlayerUiState.Playing
     BackHandler(enabled = isPlaying, onBack = viewModel::requestQuit)
 
-    QuizPlayerScreen(
-        uiState = state,
-        onBack = if (isPlaying) viewModel::requestQuit else onExit,
-        onSelectAnswer = viewModel::selectAnswer,
-        onNext = viewModel::next,
-        onPrevious = viewModel::previous,
-        onFinish = viewModel::finish,
-        onRetry = viewModel::retry,
-        onKeepPlaying = viewModel::keepPlaying,
-        onConfirmQuit = {
-            viewModel.confirmQuit()
-            onExit()
-        },
-        onResultComingSoon = onResultComingSoon,
-        modifier = modifier,
-    )
+    val completed = state as? QuizPlayerUiState.Completed
+    if (completed != null) {
+        ResultRoute(
+            completion = completed.completion,
+            generateResult = generateResult,
+            onBack = onExit,
+            onPlayAgain = onExit,
+            onShare = onShare,
+            modifier = modifier,
+        )
+    } else {
+        QuizPlayerScreen(
+            uiState = state,
+            onBack = if (isPlaying) viewModel::requestQuit else onExit,
+            onSelectAnswer = viewModel::selectAnswer,
+            onNext = viewModel::next,
+            onPrevious = viewModel::previous,
+            onFinish = viewModel::finish,
+            onRetry = viewModel::retry,
+            onKeepPlaying = viewModel::keepPlaying,
+            onConfirmQuit = {
+                viewModel.confirmQuit()
+                onExit()
+            },
+            modifier = modifier,
+        )
+    }
 }
 
 @Composable
@@ -94,7 +107,6 @@ fun QuizPlayerScreen(
     onRetry: () -> Unit,
     onKeepPlaying: () -> Unit,
     onConfirmQuit: () -> Unit,
-    onResultComingSoon: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -147,9 +159,10 @@ fun QuizPlayerScreen(
                         onPrevious = onPrevious,
                         onFinish = onFinish,
                     )
-                    is QuizPlayerUiState.Completed -> CompletionContent(
-                        state = state,
-                        onResultComingSoon = onResultComingSoon,
+                    is QuizPlayerUiState.Completed -> LoadingState(
+                        contentDescription = stringResource(R.string.loading),
+                        message = stringResource(R.string.result_loading),
+                        mode = LoadingMode.Screen,
                     )
                 }
             }
@@ -256,52 +269,6 @@ private fun PlayingContent(
     }
 }
 
-@Composable
-private fun CompletionContent(
-    state: QuizPlayerUiState.Completed,
-    onResultComingSoon: () -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(VibeSpacing.lg),
-    ) {
-        Spacer(modifier = Modifier.height(VibeSpacing.xl))
-        Text(text = stringResource(R.string.emoji_party), style = MaterialTheme.typography.displayLarge)
-        Text(
-            text = stringResource(R.string.quiz_complete_title),
-            style = MaterialTheme.typography.headlineLarge,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = stringResource(R.string.quiz_complete_description, state.quizTitle),
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-        Text(
-            text = pluralStringResource(
-                R.plurals.quiz_complete_count,
-                state.totalQuestions,
-                state.answeredQuestions,
-                state.totalQuestions,
-            ),
-            style = MaterialTheme.typography.titleLarge,
-        )
-        PrimaryButton(
-            text = stringResource(R.string.see_my_result),
-            onClick = onResultComingSoon,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            text = stringResource(R.string.result_phase_4_note),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
 @VibePreview
 @Composable
 private fun QuizPlayerPreview() {
@@ -316,7 +283,6 @@ private fun QuizPlayerPreview() {
             onRetry = {},
             onKeepPlaying = {},
             onConfirmQuit = {},
-            onResultComingSoon = {},
         )
     }
 }

@@ -5,10 +5,10 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 3 — Generic Quiz Player is implemented:
+Phase 4 — Scoring Engine and Personality Result is implemented:
 
 - Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
-- 12 quizzes, 6 categories, and 60 questions
+- 12 quizzes, 6 categories, and 65 questions
 - Strict parsing, content validation, DTO-to-domain mapping, and typed errors
 - Domain repository contracts and focused catalog/detail/filter/search use cases
 - Real catalog content on Home
@@ -19,12 +19,16 @@ Phase 3 — Generic Quiz Player is implemented:
 - Answer selection, change, Next, Previous, restored answers, and deterministic order
 - Question progress, accessible selectable answer cards, and subtle transitions
 - Quit confirmation for top and system back actions
-- Completion payload containing ordered selections only, ready for Phase 4
+- Pure, deterministic multi-dimensional scoring with negative contributions
+- Content-defined ranges, rules, profiles, weighted matching, tie-breaking, and fallback
+- Five reusable vibe dimensions and six positive entertainment profiles
+- Accessible Result Screen with match percentage, dynamic dimension breakdown,
+  strengths, weaknesses, Play Again, and a controlled sharing placeholder
 - Session state survives normal configuration changes through its ViewModel
 - Loading, empty, error, retry, and invalid-ID handling
 
-Scoring, personality/results, session persistence, sharing, backend, and
-authentication are intentionally deferred.
+Result/history persistence, real sharing, backend, analytics, and authentication
+are intentionally deferred.
 
 ## Architecture
 
@@ -34,6 +38,10 @@ JSON asset → LocalDataSource → Repository → UseCase → ViewModel → UiSt
 
 ```text
 QuizDetail → QuizPlayerViewModel → QuizSession → UserAnswer → QuizCompleted
+```
+
+```text
+QuizCompleted → ScoringEngine → ScoringResult → ResultEngine → PersonalityResult
 ```
 
 ```text
@@ -59,8 +67,9 @@ Adding a quiz in an existing category requires a JSON change only.
 Start Quiz passes only the quiz ID. The player loads the existing `QuizDetail`,
 starts one in-memory session, and preserves selections by stable question ID.
 Next requires an answer, Previous restores the prior selection, and Finish emits
-`QuizCompleted` without calculating a score or result. Incomplete attempts are
-discarded after quit and are not restored after process death in Phase 3.
+`QuizCompleted`. A domain use case loads the quiz scoring configuration, scores
+the stable selections, and matches a content-defined profile. Incomplete attempts
+are discarded after quit and are not restored after process death.
 
 ## Validation
 

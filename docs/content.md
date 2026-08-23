@@ -2,76 +2,81 @@
 
 ## Source of truth
 
-Phase 2 content lives in:
+Offline content lives at `data/src/main/assets/quizzes/quizzes.json` and is
+loaded only through the data layer.
 
-```text
-data/src/main/assets/quizzes/quizzes.json
-```
-
-The file is available offline and is loaded through the data layer. Compose and
-ViewModels never open or parse this file directly.
-
-## Schema
+## Phase 4 schema
 
 ```json
 {
+  "profileSets": [{
+    "id": "vibe.core",
+    "dimensions": [{"id": "SOCIAL", "name": "Kết nối", "emoji": "📱"}],
+    "profiles": [{
+      "id": "profile.national-friend",
+      "name": "Người Bạn Quốc Dân",
+      "matchRules": [{
+        "dimension": "SOCIAL",
+        "minPercentage": 55,
+        "maxPercentage": 100,
+        "targetPercentage": 82,
+        "weight": 3
+      }]
+    }],
+    "fallbackProfileId": "profile.interesting-mystery"
+  }],
   "quizzes": [{
-    "id": "quiz.developer.001",
-    "title": "Bạn thuộc kiểu Developer nào?",
-    "description": "Bạn code bằng logic, cảm xúc hay cà phê?",
-    "category": "DEVELOPER",
-    "thumbnailKey": "developer-type",
-    "estimatedTimeSeconds": 120,
-    "tags": ["developer", "coding", "funny"],
-    "status": "FEATURED",
+    "id": "quiz.personality.001",
+    "scoring": {
+      "profileSetId": "vibe.core",
+      "dimensionRanges": [
+        {"dimension": "SOCIAL", "minScore": -20, "maxScore": 20}
+      ]
+    },
     "questions": [{
-      "id": "quiz.developer.001.q01",
-      "text": "Bug xuất hiện lúc 2 giờ sáng?",
-      "order": 1,
+      "id": "quiz.personality.001.q01",
       "options": [{
-        "id": "quiz.developer.001.q01.a",
-        "text": "Debug ngay"
+        "id": "quiz.personality.001.q01.a",
+        "text": "Đi luôn",
+        "scores": [
+          {"dimension": "SOCIAL", "points": 2},
+          {"dimension": "ADVENTUROUS", "points": 6}
+        ]
       }]
     }]
   }]
 }
 ```
 
-No scoring or result fields belong in the Phase 2 schema.
+Authoring keeps scores beside options, while the mapper produces separate
+domain `ScoringRule` models. DTOs never reach presentation.
 
-## ID rules
+## Stable IDs and categories
 
 - Quiz: `quiz.<category>.<three-digit-number>`
 - Question: `<quiz-id>.q<two-digit-number>`
-- Option: `<question-id>.<stable-letter-or-key>`
-- IDs are permanent, non-blank, and never derived from list positions.
-- Quiz and question IDs are globally unique. Option IDs are unique within their question.
-
-## Categories and status
-
-Supported categories are `PERSONALITY`, `LOVE`, `DEVELOPER`, `SURVIVAL`,
-`MONEY`, and `FUNNY`. Supported statuses are `FEATURED`, `PUBLISHED`, and
-`HIDDEN`. Hidden quizzes are excluded from the public catalog.
+- Option: `<question-id>.<stable-key>`
+- Dimension, profile, and profile-set IDs are permanent non-blank keys.
+- Categories remain `PERSONALITY`, `LOVE`, `DEVELOPER`, `SURVIVAL`, `MONEY`, and `FUNNY`.
 
 ## Validation
 
-Content loading rejects malformed JSON, missing required fields, invalid
-category/status values, duplicate IDs, blank text, invalid or duplicate order,
-empty quizzes, questions with fewer than two options, and non-positive duration.
+Validation rejects malformed JSON, duplicate/blank IDs, invalid category or
+status, invalid order, fewer than two options, missing score contributions,
+unknown dimension/profile-set references, duplicate dimensions, invalid score
+ranges, invalid threshold/target/weight values, and missing or multiple fallback
+profiles.
 
 ## Add a quiz
 
-1. Add one quiz object under `quizzes` using a new stable ID.
-2. Use an existing category and thumbnail key/fallback category illustration.
-3. Add 5–8 natural questions with at least two options each.
-4. Do not add score, result, UI color, drawable ID, or navigation fields.
-5. Run `./gradlew :data:testDebugUnitTest`.
+1. Add a quiz with stable IDs and natural questions/options.
+2. Reference a profile set and provide a range for each dimension.
+3. Add one or more valid `scores` to every option.
+4. Run data/domain tests.
 
-No Kotlin file or quiz-specific screen is needed.
+No Kotlin screen, ViewModel, scoring branch, or result component is required.
 
-## Add a category
-
-Adding a validated category is a schema extension: add the enum value in
-`:domain`, accept it in the data validator, and add its label/icon mapping and
-string resources in `:features`. Existing generic catalog/detail screens remain
-unchanged.
+Profiles are added entirely inside a profile set and render through the generic
+Result Screen. A new category still requires the Domain category value plus its
+presentation label/icon mapping because categories are catalog UI taxonomy,
+not arbitrary scoring dimensions.

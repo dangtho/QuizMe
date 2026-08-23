@@ -25,20 +25,21 @@ class QuizContentValidatorTest {
         assertTrue(validator.isValid(catalog))
         assertEquals(12, catalog.quizzes.size)
         assertEquals(6, catalog.quizzes.map(QuizDto::category).toSet().size)
-        assertTrue(catalog.quizzes.all { it.questions.size in 5..8 })
+        assertTrue(catalog.quizzes.all { it.questions.size in 5..10 })
+        assertTrue(catalog.quizzes.any { it.questions.size >= 10 })
     }
 
     @Test
     fun duplicateQuizId_isRejected() {
         val quiz = validCatalog.quizzes.single()
-        assertFalse(validator.isValid(QuizCatalogDto(listOf(quiz, quiz))))
+        assertFalse(validator.isValid(validCatalog.copy(quizzes = listOf(quiz, quiz))))
     }
 
     @Test
     fun duplicateQuestionIdAcrossQuizzes_isRejected() {
         val quiz = validCatalog.quizzes.single()
         val secondQuiz = quiz.copy(id = "quiz.developer.002")
-        assertFalse(validator.isValid(QuizCatalogDto(listOf(quiz, secondQuiz))))
+        assertFalse(validator.isValid(validCatalog.copy(quizzes = listOf(quiz, secondQuiz))))
     }
 
     @Test
@@ -66,6 +67,63 @@ class QuizContentValidatorTest {
         }
     }
 
+    @Test
+    fun duplicateDimensionAndInvalidRange_areRejected() {
+        val profileSet = validCatalog.profileSets.single()
+        assertFalse(
+            validator.isValid(
+                validCatalog.copy(
+                    profileSets = listOf(
+                        profileSet.copy(dimensions = profileSet.dimensions + profileSet.dimensions.first()),
+                    ),
+                ),
+            ),
+        )
+
+        val quiz = validCatalog.quizzes.single()
+        val range = quiz.scoring.dimensionRanges.single().copy(minScore = 10, maxScore = 10)
+        assertFalse(
+            validator.isValid(
+                validCatalog.copy(
+                    quizzes = listOf(quiz.copy(scoring = quiz.scoring.copy(dimensionRanges = listOf(range)))),
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun invalidScoringAndProfileReferences_areRejected() {
+        val quiz = validCatalog.quizzes.single()
+        val question = quiz.questions.single()
+        val option = question.options.first().copy(
+            scores = listOf(question.options.first().scores.single().copy(dimension = "MISSING")),
+        )
+        val invalidQuestion = question.copy(options = listOf(option, question.options.last()))
+        assertFalse(validator.isValid(catalogWith(quiz, invalidQuestion)))
+
+        val profileSet = validCatalog.profileSets.single()
+        val profile = profileSet.profiles.first().copy(
+            matchRules = listOf(profileSet.profiles.first().matchRules.single().copy(dimension = "MISSING")),
+        )
+        assertFalse(
+            validator.isValid(
+                validCatalog.copy(profileSets = listOf(profileSet.copy(profiles = listOf(profile) + profileSet.profiles.drop(1)))),
+            ),
+        )
+    }
+
+    @Test
+    fun missingConfiguredFallback_isRejected() {
+        val profileSet = validCatalog.profileSets.single()
+        assertFalse(
+            validator.isValid(
+                validCatalog.copy(
+                    profileSets = listOf(profileSet.copy(fallbackProfileId = "missing")),
+                ),
+            ),
+        )
+    }
+
     private fun catalogWith(quiz: QuizDto, question: QuestionDto): QuizCatalogDto =
-        QuizCatalogDto(listOf(quiz.copy(questions = listOf(question))))
+        validCatalog.copy(quizzes = listOf(quiz.copy(questions = listOf(question))))
 }

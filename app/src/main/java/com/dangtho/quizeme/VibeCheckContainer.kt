@@ -8,6 +8,7 @@ import com.dangtho.quizeme.domain.usecase.FilterQuizzesByCategoryUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.SearchQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
 
 class VibeCheckContainer(context: Context) {
     private val repository = QuizRepositoryImpl(
@@ -20,4 +21,5 @@ class VibeCheckContainer(context: Context) {
     val getQuizById = GetQuizByIdUseCase(repository)
     val filterQuizzesByCategory = FilterQuizzesByCategoryUseCase()
     val searchQuizzes = SearchQuizzesUseCase()
+    val generatePersonalityResult = GeneratePersonalityResultUseCase(repository)
 }

@@ -7,6 +7,7 @@ import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.domain.model.QuizDetail
 import com.dangtho.quizeme.domain.model.QuizId
 import com.dangtho.quizeme.domain.model.QuizStatus
+import com.dangtho.quizeme.domain.model.QuizScoringConfiguration
 import com.dangtho.quizeme.domain.model.ThumbnailKey
 import com.dangtho.quizeme.domain.repository.QuizRepository
 import kotlinx.coroutines.runBlocking
@@ -85,6 +86,12 @@ class QuizUseCasesTest {
             QuizCatalogResult.Success(quizzes)
 
         override suspend fun getQuizById(id: QuizId): QuizCatalogResult<QuizDetail> = detailResult
+
+        override suspend fun getScoringConfigurationByQuizId(
+            id: QuizId,
+        ): QuizCatalogResult<QuizScoringConfiguration> = QuizCatalogResult.Failure(
+            QuizCatalogError.Unknown,
+        )
     }
 }
 

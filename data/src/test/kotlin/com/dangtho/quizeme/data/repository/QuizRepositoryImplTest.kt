@@ -21,9 +21,11 @@ class QuizRepositoryImplTest {
 
         val catalog = repository.getQuizzes()
         val detail = repository.getQuizById(QuizId("quiz.developer.001"))
+        val scoring = repository.getScoringConfigurationByQuizId(QuizId("quiz.developer.001"))
 
         assertTrue(catalog is QuizCatalogResult.Success)
         assertTrue(detail is QuizCatalogResult.Success)
+        assertTrue(scoring is QuizCatalogResult.Success)
         assertEquals(1, source.loadCount)
     }
 

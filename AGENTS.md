@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 3 — Generic Quiz Player.
+The current implementation is Phase 4 — Scoring Engine and Personality Result.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -102,7 +102,7 @@ abstractions; domain never depends on data.
 - DTOs stay in `:data` and never leak into presentation.
 - Repository interfaces belong to `:domain`; implementations belong to `:data`.
 - Navigation passes stable quiz IDs rather than serialized quiz objects.
-- Scoring, dimensions, personality calculation, and results are not catalog concerns.
+- Scoring configuration is content data but scoring behavior belongs to domain.
 - Adding a quiz in an existing category must require content changes only, not Kotlin code.
 - UI consumes domain models through repository/use-case boundaries.
 - Moving content from local JSON to a backend must not require UI redesign.
@@ -115,6 +115,13 @@ abstractions; domain never depends on data.
 - Question and option order is deterministic and follows validated content.
 - Scoring and result selection belong to pure, deterministic domain logic.
 - The same quiz definition and ordered answers must produce the same result.
+- Scoring and profile matching must be data-driven; never branch on question,
+  option, quiz, or profile IDs in Kotlin engines or presentation.
+- Scoring and Result engines are deterministic, platform-independent domain logic.
+- UI renders dimension scores and profiles but never calculates or selects them.
+- One answer may contribute to multiple arbitrary dimensions, including negative points.
+- Personality results are entertainment/vibe output, never medical or psychological diagnosis.
+- Do not log quiz answers or personality results unnecessarily.
 - Results must be funny, positive, relatable, safe, and shareable.
 - Avoid diagnosis, medical claims, harmful labels, sensitive profiling, and
   private user information.

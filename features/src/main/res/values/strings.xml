@@ -96,13 +96,15 @@
     <string name="quit_quiz_message">You can lose your current answers.</string>
     <string name="keep_playing">Keep Playing</string>
     <string name="quit_quiz_confirm">Quit</string>
-    <string name="emoji_party" translatable="false">🎉</string>
-    <string name="quiz_complete_title">Quiz Complete!</string>
-    <string name="quiz_complete_description">You completed:\n%1$s</string>
-    <plurals name="quiz_complete_count">
-        <item quantity="one">%1$d / %2$d question</item>
-        <item quantity="other">%1$d / %2$d questions</item>
-    </plurals>
-    <string name="see_my_result">See My Result</string>
-    <string name="result_phase_4_note">Your vibe reveal arrives in Phase 4.</string>
+    <string name="result_loading">Reading your vibe…</string>
+    <string name="result_error_title">Couldn’t create your result 😅</string>
+    <string name="result_error_message">Your answers are safe for this attempt. Please try again.</string>
+    <string name="your_result">🎉 YOUR RESULT</string>
+    <string name="result_match_label">You understand your vibe this much:</string>
+    <string name="your_vibe">Your Vibe</string>
+    <string name="dimension_score_description">%1$s, %2$d percent</string>
+    <string name="result_strengths">Điểm mạnh</string>
+    <string name="result_weaknesses">Điểm cần để ý</string>
+    <string name="play_again">Play Again</string>
+    <string name="share_result">Share</string>
 </resources>
