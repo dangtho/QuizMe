@@ -27,7 +27,6 @@ class QuizPlayerScreenTest {
                     onRetry = {},
                     onKeepPlaying = {},
                     onConfirmQuit = {},
-                    onResultComingSoon = {},
                 )
             }
         }
@@ -52,7 +51,6 @@ class QuizPlayerScreenTest {
                     onRetry = {},
                     onKeepPlaying = {},
                     onConfirmQuit = {},
-                    onResultComingSoon = {},
                 )
             }
         }

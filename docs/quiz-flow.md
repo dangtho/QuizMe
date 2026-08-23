@@ -23,7 +23,11 @@ Finish last answered question
         ↓
 QuizCompleted
         ↓
-Future Phase 4 Scoring Engine
+ScoringEngine
+        ↓
+ResultEngine
+        ↓
+ResultScreen
 ```
 
 ## State transitions
@@ -61,7 +65,7 @@ and does not store incomplete or completed sessions in a database. Stable IDs
 and immutable models permit a later SavedState or persistence adapter without
 putting storage concerns in Compose.
 
-## Phase 4 boundary
+## Scoring boundary
 
 The player records what was selected and emits:
 
@@ -69,5 +73,19 @@ The player records what was selected and emits:
 QuizCompleted(quizId, ordered answers, completedAt)
 ```
 
-It does not assign dimension values, calculate personality scores, select a
-result profile, or create a result card.
+The player does not assign dimension values or choose a profile. The completed
+payload is consumed by pure domain engines. Result presentation receives only a
+finished `PersonalityResult` and never recalculates scores.
+
+## Result lifecycle
+
+```text
+Completed → Result Loading → Result Success
+                         └→ Result Error → Retry
+
+Result → Play Again → Quiz Detail → Start Quiz → new QuizSession
+```
+
+The result ViewModel shares the player navigation entry in Phase 4. This avoids
+serializing answers or `PersonalityResult`; process-death restoration remains a
+Phase 5 persistence concern.

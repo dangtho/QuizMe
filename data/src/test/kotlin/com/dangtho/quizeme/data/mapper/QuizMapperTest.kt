@@ -11,7 +11,8 @@ import kotlin.time.Duration.Companion.seconds
 class QuizMapperTest {
     @Test
     fun dto_mapsNestedQuizQuestionAndOptionModels() {
-        val dto = Json.decodeFromString<QuizCatalogDto>(VALID_JSON).quizzes.single()
+        val catalog = Json.decodeFromString<QuizCatalogDto>(VALID_JSON)
+        val dto = catalog.quizzes.single()
 
         val detail = dto.toDomain()
 
@@ -24,5 +25,9 @@ class QuizMapperTest {
             detail.questions.single().id,
             detail.questions.single().options.first().questionId,
         )
+        val scoring = catalog.toScoringConfigurations().single()
+        assertEquals("SOCIAL", scoring.dimensions.single().id.value)
+        assertEquals(10, scoring.scoringRules.first().contributions.single().points)
+        assertEquals("profile.fallback", scoring.fallbackProfileId.value)
     }
 }

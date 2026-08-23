@@ -46,6 +46,27 @@ class JsonQuizLocalDataSourceTest {
 
 internal const val VALID_JSON = """
 {
+  "profileSets": [{
+    "id":"test.profiles",
+    "dimensions":[{"id":"SOCIAL","name":"Social","emoji":"📱"}],
+    "profiles":[
+      {
+        "id":"profile.social","name":"Social","emoji":"📱",
+        "shortDescription":"Friendly","longDescription":"Friendly profile",
+        "strengths":["Connects"],"weaknesses":["Busy"],"tags":["social"],
+        "matchRules":[{"dimension":"SOCIAL","minPercentage":50,"maxPercentage":100,"targetPercentage":80,"weight":1}],
+        "priority":1
+      },
+      {
+        "id":"profile.fallback","name":"Mystery","emoji":"👀",
+        "shortDescription":"Balanced","longDescription":"Balanced profile",
+        "strengths":["Flexible"],"weaknesses":["Unclear"],"tags":["balanced"],
+        "matchRules":[{"dimension":"SOCIAL","minPercentage":0,"maxPercentage":100,"targetPercentage":50,"weight":1}],
+        "priority":0,"isFallback":true
+      }
+    ],
+    "fallbackProfileId":"profile.fallback"
+  }],
   "quizzes": [{
     "id":"quiz.developer.001",
     "title":"Quiz",
@@ -55,13 +76,14 @@ internal const val VALID_JSON = """
     "estimatedTimeSeconds":60,
     "tags":["coding"],
     "status":"PUBLISHED",
+    "scoring":{"profileSetId":"test.profiles","dimensionRanges":[{"dimension":"SOCIAL","minScore":0,"maxScore":10}]},
     "questions":[{
       "id":"quiz.developer.001.q01",
       "text":"Question?",
       "order":1,
       "options":[
-        {"id":"quiz.developer.001.q01.a","text":"A"},
-        {"id":"quiz.developer.001.q01.b","text":"B"}
+        {"id":"quiz.developer.001.q01.a","text":"A","scores":[{"dimension":"SOCIAL","points":10}]},
+        {"id":"quiz.developer.001.q01.b","text":"B","scores":[{"dimension":"SOCIAL","points":0}]}
       ]
     }]
   }]

@@ -10,6 +10,14 @@ import com.dangtho.quizeme.domain.model.QuizDetail
 import com.dangtho.quizeme.domain.model.QuizId
 import com.dangtho.quizeme.domain.model.QuizStatus
 import com.dangtho.quizeme.domain.model.ThumbnailKey
+import com.dangtho.quizeme.domain.model.PersonalityDimension
+import com.dangtho.quizeme.domain.model.PersonalityDimensionId
+import com.dangtho.quizeme.domain.model.PersonalityProfile
+import com.dangtho.quizeme.domain.model.PersonalityProfileId
+import com.dangtho.quizeme.domain.model.ProfileMatchRule
+import com.dangtho.quizeme.domain.model.QuizScoringConfiguration
+import com.dangtho.quizeme.domain.model.ScoreContribution
+import com.dangtho.quizeme.domain.model.ScoringRule
 import kotlin.time.Duration.Companion.minutes
 
 fun quizFixture(
@@ -47,5 +55,38 @@ fun quizDetailFixture(
                 ),
             )
         },
+    )
+}
+
+fun quizScoringFixture(
+    detail: QuizDetail = quizDetailFixture(),
+): QuizScoringConfiguration {
+    val dimensionId = PersonalityDimensionId("SOCIAL")
+    val fallbackId = PersonalityProfileId("profile.fallback")
+    return QuizScoringConfiguration(
+        quizId = detail.quiz.id,
+        dimensions = listOf(PersonalityDimension(dimensionId, "Kết nối", "📱", 0, 10)),
+        scoringRules = detail.questions.flatMap { question ->
+            question.options.mapIndexed { index, option ->
+                ScoringRule(
+                    question.id,
+                    option.id,
+                    listOf(ScoreContribution(dimensionId, if (index == 0) 10 else 0)),
+                )
+            }
+        },
+        profiles = listOf(
+            PersonalityProfile(
+                PersonalityProfileId("profile.social"), "Người Bạn Quốc Dân", "📱",
+                "Friendly", "A friendly profile", listOf("Connects"), listOf("Busy"),
+                emptySet(), listOf(ProfileMatchRule(dimensionId, 50, 100, 100, 1)), 1, false,
+            ),
+            PersonalityProfile(
+                fallbackId, "Một Ẩn Số Thú Vị", "👀", "Balanced", "A balanced profile",
+                listOf("Flexible"), listOf("Unclear"), emptySet(),
+                listOf(ProfileMatchRule(dimensionId, 0, 100, 50, 1)), 0, true,
+            ),
+        ),
+        fallbackProfileId = fallbackId,
     )
 }
