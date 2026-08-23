@@ -2,6 +2,7 @@ package com.dangtho.quizeme.core.designsystem.icon
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 object VibeIcons {
     val Back: ImageVector = Icons.AutoMirrored.Rounded.ArrowBack
+    val Check: ImageVector = Icons.Rounded.Check
     val Home: ImageVector = Icons.Rounded.Home
     val Explore: ImageVector = Icons.Rounded.Explore
     val Profile: ImageVector = Icons.Rounded.Person

@@ -24,7 +24,8 @@ fun VibeCheckApp(
         val container = remember(applicationContext) { VibeCheckContainer(applicationContext) }
         val appState = rememberVibeCheckAppState()
         val coroutineScope = rememberCoroutineScope()
-        val comingSoonMessage = stringResource(R.string.phase_3_coming_soon)
+        val comingSoonMessage = stringResource(R.string.feature_coming_soon)
+        val resultComingSoonMessage = stringResource(R.string.phase_4_coming_soon)
 
         VibeCheckScaffold(
             appState = appState,
@@ -35,6 +36,7 @@ fun VibeCheckApp(
                 container = container,
                 modifier = contentModifier,
                 onNavigateToQuiz = appState::navigateToQuiz,
+                onNavigateToQuizPlayer = appState::navigateToQuizPlayer,
                 onNavigateToExplore = {
                     appState.navigateTo(TopLevelDestination.Explore)
                 },
@@ -42,6 +44,11 @@ fun VibeCheckApp(
                 onComingSoon = {
                     coroutineScope.launch {
                         appState.showSnackbar(comingSoonMessage)
+                    }
+                },
+                onResultComingSoon = {
+                    coroutineScope.launch {
+                        appState.showSnackbar(resultComingSoonMessage)
                     }
                 },
             )

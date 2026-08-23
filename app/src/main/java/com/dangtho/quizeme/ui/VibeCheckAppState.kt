@@ -30,6 +30,12 @@ class VibeCheckAppState(
         }
     }
 
+    fun navigateToQuizPlayer(quizId: String) {
+        navController.navigate(AppRoute.QuizPlayer.create(quizId)) {
+            launchSingleTop = true
+        }
+    }
+
     suspend fun showSnackbar(message: String) {
         snackbarHostState.showSnackbar(message)
     }

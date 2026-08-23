@@ -4,8 +4,8 @@
 
 The app uses Kotlin, Jetpack Compose, Material 3, Clean Architecture, and MVVM.
 Phase 0 established physical Gradle boundaries, Phase 1 added the application
-shell, and Phase 2 adds a local-first quiz content pipeline without changing
-dependency direction.
+shell, Phase 2 added a local-first quiz content pipeline, and Phase 3 adds a
+generic in-memory Quiz Player without changing dependency direction.
 
 ```text
 Android composition root
@@ -36,7 +36,7 @@ independent of whether content eventually comes from JSON or an API.
 - `:data` owns repository implementations, sources, source models, and mappers.
 - `:features` owns Compose, ViewModels, UI state/events, and feature navigation.
 
-`:app` owns the Phase 2 manual composition root and supplies data-backed use
+`:app` owns the manual composition root and supplies data-backed use
 cases to feature routes. No DI framework is required for this scope.
 
 The first `:features` module may split by feature later when build scale or
@@ -57,9 +57,9 @@ creates one app-level scaffold and snackbar host, and mounts the centralized
 Navigation Compose host. Home, Explore, and Profile are top-level destinations;
 bottom navigation uses save/restore state and single-top behavior.
 
-Contracts for Quiz Detail, Quiz Player, Result, History, Favorites, Search,
-and Settings are reserved centrally but are not registered until their phases
-provide real screens. This avoids empty destinations and quiz-specific UI.
+Quiz Detail and Quiz Player are registered centrally. Result, History,
+Favorites, Search, and Settings remain reserved until their phases provide real
+screens. This avoids empty destinations and quiz-specific UI.
 
 The `:core` design system owns Material color schemes, typography, shapes,
 spacing, semantic success/warning/info colors, buttons, dialog conventions,
@@ -97,9 +97,39 @@ source data. Home, Explore, and Quiz Detail render generic models, so a new quiz
 in an existing category does not require a new Kotlin screen. Presentation maps
 domain categories to Android labels and icons without putting UI types in domain.
 
+## Quiz Player flow
+
+Phase 3 reuses the Phase 2 models and repository boundary:
+
+```text
+QuizDetail
+  ↓ stable quizId navigation
+QuizPlayerViewModel
+  ↓ GetQuizByIdUseCase
+QuizDetail with ordered questions
+  ↓
+QuizSession
+  ↓ select / next / previous / finish
+UserAnswer keyed by QuestionId
+  ↓
+QuizCompleted
+```
+
+`QuizSession` is immutable, Android-free, and records only selected option IDs.
+It validates the active question and option, blocks unanswered advancement,
+preserves prior answers, and emits completion answers in question order. The
+ViewModel owns the active session, so normal configuration changes do not lose
+progress. A confirmed quit discards the in-memory attempt.
+
+The player deliberately stops at `QuizCompleted`. Scoring dimensions and
+personality results are Phase 4 domain concerns; keeping them out of the player
+makes playback generic and lets the future scoring engine consume the same
+deterministic completion payload.
+
 ## Boundaries
 
-- Composables contain no scoring, result selection, persistence, or content.
+- Composables contain no session mutation, scoring, result selection,
+  persistence, or content.
 - Presentation does not import Room, Retrofit, DataStore, or concrete data
   repositories.
 - Domain contains no Android or Compose types.
@@ -108,10 +138,11 @@ domain categories to Android labels and icons without putting UI types in domain
 
 ## Decisions deferred
 
-Dependency-injection framework, database, HTTP client, and scoring abstractions
-remain deferred. Phase 2 uses Kotlinx Serialization for one local JSON source;
-Hilt, Room, Retrofit, and DataStore are not requirements.
+Dependency-injection framework, database, HTTP client, scoring, and session
+persistence remain deferred. Kotlinx Serialization still serves one local JSON
+source; Hilt, Room, Retrofit, and DataStore are not requirements.
 
-The physical module migration was completed during Phase 0. Phase 3 must reuse
-the Phase 2 `QuizDetail`, `Question`, and `Option` models and must not duplicate
-them in presentation.
+The physical module migration was completed during Phase 0. Phase 3 reuses the
+Phase 2 `QuizDetail`, `Question`, and `Option` models. Process-death restoration
+is intentionally deferred; stable IDs and immutable session models leave room
+for future SavedState or persistence without changing the player UI.

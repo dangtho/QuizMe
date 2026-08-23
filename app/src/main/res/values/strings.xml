@@ -3,5 +3,6 @@
     <string name="nav_home">Home</string>
     <string name="nav_explore">Explore</string>
     <string name="nav_profile">Profile</string>
-    <string name="phase_3_coming_soon">Quiz Player arrives in Phase 3 👀</string>
+    <string name="feature_coming_soon">This feature is coming soon 👀</string>
+    <string name="phase_4_coming_soon">Your result reveal arrives in Phase 4 👀</string>
 </resources>

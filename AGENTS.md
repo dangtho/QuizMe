@@ -16,8 +16,8 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 2 — Quiz Catalog + Quiz Content Model.
-Physical multi-module Clean Architecture and the content pipeline are documented in
+The current implementation is Phase 3 — Generic Quiz Player.
+Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
 Do not implement a future phase unless the user explicitly requests it.
@@ -106,6 +106,13 @@ abstractions; domain never depends on data.
 - Adding a quiz in an existing category must require content changes only, not Kotlin code.
 - UI consumes domain models through repository/use-case boundaries.
 - Moving content from local JSON to a backend must not require UI redesign.
+- Quiz Player is generic; never create quiz-specific player screens.
+- Quiz session state belongs outside Composables and is owned by the ViewModel/domain.
+- User answers are keyed by stable question ID and contain selections only.
+- Quiz Player does not calculate scores or determine personality results.
+- Quiz Player navigation passes only a stable quiz ID.
+- Incomplete sessions remain in memory and are not persisted during Phase 3.
+- Question and option order is deterministic and follows validated content.
 - Scoring and result selection belong to pure, deterministic domain logic.
 - The same quiz definition and ordered answers must produce the same result.
 - Results must be funny, positive, relatable, safe, and shareable.
