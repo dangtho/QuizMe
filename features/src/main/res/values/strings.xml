@@ -1,0 +1,63 @@
+<resources>
+    <string name="home_greeting">Good morning 👋</string>
+    <string name="home_subtitle">Ready to discover your vibe?</string>
+    <string name="featured_quiz">TODAY’S VIBE</string>
+    <string name="play_now">Play Now</string>
+    <string name="categories">Categories</string>
+    <string name="popular_quizzes">Popular Quizzes</string>
+    <string name="recently_played">Recently Played</string>
+    <string name="quiz_metadata">%1$s · %2$s</string>
+    <plurals name="quiz_question_count">
+        <item quantity="one">%d question</item>
+        <item quantity="other">%d questions</item>
+    </plurals>
+    <plurals name="quiz_minute_count">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d mins</item>
+    </plurals>
+
+    <string name="loading">Loading</string>
+    <string name="home_loading">Finding a fun vibe for you…</string>
+    <string name="home_empty_title">No quizzes yet</string>
+    <string name="home_empty_description">Fresh quizzes are being prepared. Come back soon!</string>
+    <string name="recent_empty_title">No completed quizzes yet</string>
+    <string name="recent_empty_description">Your completed quizzes will appear here.</string>
+    <string name="error_title">Something went wrong</string>
+    <string name="error_message">Please try again.</string>
+    <string name="retry">Retry</string>
+
+    <string name="category_personality">Personality</string>
+    <string name="category_love">Love</string>
+    <string name="category_developer">Developer</string>
+    <string name="category_funny">Funny</string>
+    <string name="category_money">Money</string>
+
+    <string name="quiz_featured_title">Bạn là kiểu người nào? 😂</string>
+    <string name="quiz_featured_description">Một phút để xem hôm nay vibe của bạn có gì thú vị.</string>
+    <string name="quiz_developer_title">Bạn thuộc kiểu Developer nào?</string>
+    <string name="quiz_developer_description">Bug whisperer hay deadline sprinter?</string>
+    <string name="quiz_love_title">Tình yêu của bạn mang vibe gì?</string>
+    <string name="quiz_love_description">Tìm chiếc mood tình yêu hợp bạn nhất.</string>
+    <string name="quiz_popularity_hot">Hot today</string>
+    <string name="quiz_popularity_12k">12K plays</string>
+    <string name="quiz_popularity_8k">8K plays</string>
+
+    <string name="emoji_fire" translatable="false">🔥</string>
+    <string name="emoji_brain" translatable="false">🧠</string>
+    <string name="emoji_heart" translatable="false">❤️</string>
+    <string name="emoji_laptop" translatable="false">💻</string>
+    <string name="emoji_laugh" translatable="false">😂</string>
+    <string name="emoji_money" translatable="false">💰</string>
+    <string name="emoji_love_letter" translatable="false">💌</string>
+
+    <string name="explore_title">Explore</string>
+    <string name="explore_coming_soon">More quizzes are coming 👀</string>
+    <string name="explore_description">Trending vibes, categories, and fresh discoveries will live here.</string>
+
+    <string name="profile_title">VibeCheck</string>
+    <string name="profile_subtitle">Your personality journey starts here 😂</string>
+    <string name="profile_my_results">My Results</string>
+    <string name="profile_favorites">Favorites</string>
+    <string name="profile_history">History</string>
+    <string name="coming_soon">Coming soon</string>
+</resources>

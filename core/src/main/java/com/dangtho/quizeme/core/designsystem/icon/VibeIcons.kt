@@ -1,0 +1,29 @@
+package com.dangtho.quizeme.core.designsystem.icon
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.ui.graphics.vector.ImageVector
+
+object VibeIcons {
+    val Home: ImageVector = Icons.Rounded.Home
+    val Explore: ImageVector = Icons.Rounded.Explore
+    val Profile: ImageVector = Icons.Rounded.Person
+    val Play: ImageVector = Icons.Rounded.PlayArrow
+    val Featured: ImageVector = Icons.Rounded.Bolt
+    val History: ImageVector = Icons.Rounded.History
+    val Favorite: ImageVector = Icons.Rounded.Favorite
+    val Search: ImageVector = Icons.Rounded.Search
+    val Settings: ImageVector = Icons.Rounded.Settings
+    val Retry: ImageVector = Icons.Rounded.Refresh
+    val Info: ImageVector = Icons.Rounded.Info
+}

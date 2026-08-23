@@ -1,8 +1,8 @@
-# QuizeMe Project Rules
+# VibeCheck Project Rules
 
 ## Project
 
-"Bạn Có Thật Sự Biết Mình?" is a playful Android personality-quiz app. It
+VibeCheck ("Bạn Có Thật Sự Biết Mình?") is a playful Android personality-quiz app. It
 must feel casual, fast, visual, social, positive, and meme-friendly. It must
 never present results as psychological, medical, or academic assessment.
 
@@ -16,8 +16,8 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 0 — Project Foundation. Physical
-multi-module Clean Architecture is implemented and documented in
+The current implementation is Phase 1 — App Shell + Design System. Physical
+multi-module Clean Architecture and the UI foundation are documented in
 `docs/architecture/architecture.md`.
 
 Do not implement a future phase unless the user explicitly requests it.
@@ -40,7 +40,7 @@ only when an approved feature needs it. Do not add speculative dependencies.
 Use:
 
 ```text
-QuizeMe/
+VibeCheck/
 ├── app/
 ├── core/
 ├── data/
@@ -107,6 +107,13 @@ abstractions; domain never depends on data.
 
 ## UI state and Compose
 
+- User-facing UI strings belong in Android string resources.
+- Color, typography, shape, and spacing values belong in the centralized
+  `:core` design system rather than feature screens.
+- Composables must not access repositories or data sources directly.
+- Business logic belongs outside presentation; Composables render state and
+  emit user events.
+- Create shared components only when they are genuinely reusable.
 - Prefer stateless Composables and hoisted state.
 - Model loading, success/content, empty, error, and retry where applicable.
 - Keep navigation simple and user actions minimal.
