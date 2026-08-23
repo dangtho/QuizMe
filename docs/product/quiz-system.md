@@ -6,10 +6,10 @@ Quiz content is data, not UI code. Presentation consumes domain models exposed
 through repository contracts. Local JSON is the intended first source; a
 remote source may replace or augment it later without changing Composables.
 
-Each future quiz definition is expected to include metadata, questions,
-answers, scoring effects, and result profiles. Phase 0 defines only quiz-list
-metadata and its repository seam so that no gameplay or scoring behavior is
-introduced early.
+Phase 2 quiz definitions include metadata, questions, and answer options.
+Scoring effects and result profiles are intentionally absent until their
+approved phases. Content is parsed, validated, and mapped into pure domain
+models before presentation receives it.
 
 ## Scoring boundary
 
@@ -25,9 +25,7 @@ private user information.
 
 ## Explicitly deferred
 
-- Question and answer models
 - Quiz sessions
 - Score dimensions
 - Result selection
-- JSON parsing and validation
 - Remote APIs and persistence

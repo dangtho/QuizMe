@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.dangtho.quizeme.navigation.TopLevelDestination
+import com.dangtho.quizeme.navigation.AppRoute
 
 @Stable
 class VibeCheckAppState(
@@ -20,6 +21,12 @@ class VibeCheckAppState(
             }
             launchSingleTop = true
             restoreState = true
+        }
+    }
+
+    fun navigateToQuiz(quizId: String) {
+        navController.navigate(AppRoute.QuizDetail.create(quizId)) {
+            launchSingleTop = true
         }
     }
 

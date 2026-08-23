@@ -3,8 +3,11 @@
     <string name="home_subtitle">Ready to discover your vibe?</string>
     <string name="featured_quiz">TODAY’S VIBE</string>
     <string name="play_now">Play Now</string>
+    <string name="view_quiz">View Quiz</string>
     <string name="categories">Categories</string>
     <string name="popular_quizzes">Popular Quizzes</string>
+    <string name="recommended_quizzes">Recommended Quizzes</string>
+    <string name="all_quizzes">All Quizzes</string>
     <string name="recently_played">Recently Played</string>
     <string name="quiz_metadata">%1$s · %2$s</string>
     <plurals name="quiz_question_count">
@@ -24,11 +27,14 @@
     <string name="recent_empty_description">Your completed quizzes will appear here.</string>
     <string name="error_title">Something went wrong</string>
     <string name="error_message">Please try again.</string>
+    <string name="catalog_error_message">The quiz catalog could not be loaded. Please try again.</string>
     <string name="retry">Retry</string>
 
+    <string name="category_all">All</string>
     <string name="category_personality">Personality</string>
     <string name="category_love">Love</string>
     <string name="category_developer">Developer</string>
+    <string name="category_survival">Survival</string>
     <string name="category_funny">Funny</string>
     <string name="category_money">Money</string>
 
@@ -49,8 +55,14 @@
     <string name="emoji_laugh" translatable="false">😂</string>
     <string name="emoji_money" translatable="false">💰</string>
     <string name="emoji_love_letter" translatable="false">💌</string>
+    <string name="emoji_sparkles" translatable="false">✨</string>
+    <string name="emoji_zombie" translatable="false">🧟</string>
 
     <string name="explore_title">Explore</string>
+    <string name="explore_loading">Loading the quiz catalog…</string>
+    <string name="search_quizzes">Search quizzes</string>
+    <string name="no_quizzes_found">No quizzes found</string>
+    <string name="no_quizzes_found_description">Try another keyword or category.</string>
     <string name="explore_coming_soon">More quizzes are coming 👀</string>
     <string name="explore_description">Trending vibes, categories, and fresh discoveries will live here.</string>
 
@@ -60,4 +72,13 @@
     <string name="profile_favorites">Favorites</string>
     <string name="profile_history">History</string>
     <string name="coming_soon">Coming soon</string>
+
+    <string name="back">Back</string>
+    <string name="go_back">Go back</string>
+    <string name="quiz_detail_loading">Loading quiz details…</string>
+    <string name="quiz_not_found">Quiz not found</string>
+    <string name="quiz_not_found_description">This quiz may have moved or the link is invalid.</string>
+    <string name="start_quiz">Start Quiz</string>
+    <string name="quiz_player_phase_3_note">Question answering arrives in Phase 3.</string>
+    <string name="tag_format">#%1$s</string>
 </resources>

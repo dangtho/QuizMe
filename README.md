@@ -5,41 +5,53 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 1 — App Shell + Design System is implemented:
+Phase 2 — Quiz Catalog + Quiz Content Model is implemented:
 
-- Thin `MainActivity` and a single `VibeCheckApp` composition root
-- Home, Explore, and Profile top-level destinations
-- State-preserving Material 3 bottom navigation
-- Reusable light/dark/system theme, colors, typography, shapes, and spacing
-- Reusable buttons, dialog convention, and loading/error/empty states
-- Polished Home UI backed only by presentation preview content
-- Navigation contracts prepared for later quiz and account-adjacent screens
+- Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
+- 12 quizzes, 6 categories, and 60 questions
+- Strict parsing, content validation, DTO-to-domain mapping, and typed errors
+- Domain repository contracts and focused catalog/detail/filter/search use cases
+- Real catalog content on Home
+- Searchable and category-filterable Explore catalog
+- Generic Quiz Detail reached through stable `quiz/{quizId}` navigation
+- Loading, empty, error, retry, and invalid-ID handling
 
-Explore and Profile intentionally contain polished placeholders. Quiz catalog
-data, gameplay, scoring, results, persistence, search, history, favorites,
-authentication, backend services, and sharing are deferred to later phases.
+Quiz Player, answer selection, scoring, personality/results, persistence,
+sharing, backend, and authentication are intentionally deferred.
 
-## Modules
+## Architecture
 
 ```text
-:app      application entry point, scaffold, and navigation
-:core     reusable design system and UI infrastructure
-:features presentation screens, UI state, and ViewModels
-:domain   framework-independent models and repository contracts
-:data     repository implementations and data sources
+JSON asset → LocalDataSource → Repository → UseCase → ViewModel → UiState → Compose
 ```
 
-Dependency direction is enforced by Gradle module dependencies. Domain remains
-free of Android and Compose.
+```text
+:app      -> :features, :data, :core
+:features -> :domain, :core
+:data     -> :domain
+:domain   -> no project modules
+:core     -> no project modules
+```
+
+Domain has no Android, Compose, resource, JSON DTO, or persistence dependency.
+See `docs/architecture/architecture.md` and `docs/content.md` for details.
+
+## Local catalog
+
+Categories: Personality, Love, Developer, Survival, Money, and Funny. Search is
+local, trimmed, case-insensitive, and matches title, description, and tags.
+Adding a quiz in an existing category requires a JSON change only.
 
 ## Validation
 
 ```shell
+./gradlew :domain:test
+./gradlew :data:testDebugUnitTest
+./gradlew :features:testDebugUnitTest
 ./gradlew test
 ./gradlew lint
 ./gradlew assembleDebug
 ./gradlew assembleDebugAndroidTest
 ```
 
-Run `./gradlew connectedDebugAndroidTest` when an emulator or device is
-available.
+Run `./gradlew connectedDebugAndroidTest` when an emulator or device is attached.

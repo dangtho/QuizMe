@@ -1,41 +1,48 @@
 package com.dangtho.quizeme.presentation.home
 
+import com.dangtho.quizeme.domain.model.QuizCatalogError
+import com.dangtho.quizeme.domain.model.QuizCatalogResult
+import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
+import com.dangtho.quizeme.testing.FakeQuizRepository
+import com.dangtho.quizeme.testing.MainDispatcherRule
+import com.dangtho.quizeme.testing.quizFixture
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
-    @Test
-    fun initialState_exposesPresentationPreviewContent() {
-        val state = HomeViewModel().uiState.value
+    @get:Rule
+    val dispatcherRule = MainDispatcherRule()
 
-        assertTrue(state is HomeUiState.Content)
-        state as HomeUiState.Content
-        assertTrue(state.content.categories.isNotEmpty())
-        assertTrue(state.content.popularQuizzes.isNotEmpty())
-        assertEquals(state.content.categories.first().id, state.selectedCategoryId)
+    @Test
+    fun catalogSuccess_exposesRealQuizContent() = runTest(dispatcherRule.dispatcher) {
+        val repository = FakeQuizRepository(
+            quizzesResult = QuizCatalogResult.Success(listOf(quizFixture())),
+        )
+        val viewModel = HomeViewModel(GetQuizzesUseCase(repository))
+        testScheduler.advanceUntilIdle()
+
+        val state = viewModel.uiState.value as HomeUiState.Content
+        assertEquals("quiz.developer.001", state.content.featuredQuiz.id)
+        assertEquals(6, state.content.categories.size)
     }
 
     @Test
-    fun selectCategory_updatesOnlySelectedCategory() {
-        val viewModel = HomeViewModel()
-        val initial = viewModel.uiState.value as HomeUiState.Content
-        val category = initial.content.categories.last()
+    fun emptyAndFailure_areExplicitStatesAndRetryReloads() = runTest(dispatcherRule.dispatcher) {
+        val repository = FakeQuizRepository()
+        val viewModel = HomeViewModel(GetQuizzesUseCase(repository))
+        testScheduler.advanceUntilIdle()
+        assertEquals(HomeUiState.Empty, viewModel.uiState.value)
 
-        viewModel.selectCategory(category.id)
+        repository.quizzesResult = QuizCatalogResult.Failure(QuizCatalogError.ContentUnavailable)
+        viewModel.retry()
+        testScheduler.advanceUntilIdle()
 
-        val updated = viewModel.uiState.value as HomeUiState.Content
-        assertEquals(category.id, updated.selectedCategoryId)
-        assertEquals(initial.content, updated.content)
-    }
-
-    @Test
-    fun selectUnknownCategory_keepsCurrentSelection() {
-        val viewModel = HomeViewModel()
-        val initial = viewModel.uiState.value
-
-        viewModel.selectCategory("unknown")
-
-        assertEquals(initial, viewModel.uiState.value)
+        assertTrue(viewModel.uiState.value is HomeUiState.Error)
+        assertEquals(2, repository.catalogCalls)
     }
 }
