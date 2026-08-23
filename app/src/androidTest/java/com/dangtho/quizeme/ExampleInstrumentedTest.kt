@@ -1,24 +1,19 @@
 package com.dangtho.quizeme
 
-import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.ext.junit.runners.AndroidJUnit4
-
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import org.junit.Rule
 import org.junit.Test
-import org.junit.runner.RunWith
 
-import org.junit.Assert.*
+class AppLaunchTest {
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
 
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
-@RunWith(AndroidJUnit4::class)
-class ExampleInstrumentedTest {
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("com.dangtho.quizeme", appContext.packageName)
+    fun launch_displaysHomeDestination() {
+        composeRule
+            .onNodeWithText("Bạn Có Thật Sự Biết Mình?")
+            .assertIsDisplayed()
     }
 }

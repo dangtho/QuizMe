@@ -1,0 +1,161 @@
+# QuizeMe Project Rules
+
+## Project
+
+"Bạn Có Thật Sự Biết Mình?" is a playful Android personality-quiz app. It
+must feel casual, fast, visual, social, positive, and meme-friendly. It must
+never present results as psychological, medical, or academic assessment.
+
+The core loop is:
+
+```text
+Home → Select quiz → Answer → Reveal result → Create result card → Share
+```
+
+Protect quiz completion, result reveal, sharing, and returning-user value.
+
+## Current phase
+
+The current implementation is Phase 0 — Project Foundation. Physical
+multi-module Clean Architecture is implemented and documented in
+`docs/architecture/architecture.md`.
+
+Do not implement a future phase unless the user explicitly requests it.
+
+## Technology
+
+Required now:
+
+- Kotlin
+- Jetpack Compose and Material 3
+- Clean Architecture and MVVM
+- Coroutines, Flow, and StateFlow
+- Navigation Compose
+
+Adopt Hilt, Room, Retrofit, DataStore, or another infrastructure dependency
+only when an approved feature needs it. Do not add speculative dependencies.
+
+## Module architecture
+
+Use:
+
+```text
+QuizeMe/
+├── app/
+├── core/
+├── data/
+├── domain/
+└── features/
+```
+
+- `app`: application entry point, top-level navigation composition, and
+  dependency composition only.
+- `core`: genuinely reusable Android/UI infrastructure without feature
+  business rules.
+- `domain`: pure Kotlin models, repository contracts, and use cases.
+- `data`: repository implementations, data sources, source models, and
+  mappers.
+- `features`: Compose presentation, ViewModels, immutable UI state, events,
+  and feature navigation entry points.
+
+Allowed project dependencies:
+
+```text
+:app      -> :features, :data, :core
+:features -> :domain, :core
+:data     -> :domain
+:domain   -> no project modules
+:core     -> no project modules
+```
+
+Do not make `:data` depend on a UI-oriented `:core`. If future shared pure
+utilities justify another boundary, propose a narrowly scoped module rather
+than broadening `:core`.
+
+The initial `:features` module may be split into modules such as
+`:feature:home`, `:feature:quiz`, and `:feature:result` when build scale or
+ownership justifies it. Do not split speculatively.
+
+## Architecture boundaries
+
+- Domain must remain Android-free and framework-independent.
+- Presentation depends on domain abstractions, never concrete data classes.
+- Data implements repository contracts owned by domain.
+- `app` is the composition root and may wire data implementations to feature
+  abstractions.
+- DTOs, persistence entities, and data-source details never leave `:data`.
+- Composables do not call repositories and contain no business rules.
+- ViewModels expose immutable `StateFlow` state and coordinate domain-facing
+  operations.
+- Use cases own business rules. A trivial read may use a repository contract
+  directly when an extra use case adds no behavior; document that decision.
+
+Runtime calls may flow from Compose to ViewModel to use case/repository and
+then to a data source. Compile-time dependencies still point toward domain
+abstractions; domain never depends on data.
+
+## Quiz and content rules
+
+- Quiz content is data and must not be hardcoded in Composables.
+- UI consumes domain models through repository/use-case boundaries.
+- Moving content from local JSON to a backend must not require UI redesign.
+- Scoring and result selection belong to pure, deterministic domain logic.
+- The same quiz definition and ordered answers must produce the same result.
+- Results must be funny, positive, relatable, safe, and shareable.
+- Avoid diagnosis, medical claims, harmful labels, sensitive profiling, and
+  private user information.
+
+## UI state and Compose
+
+- Prefer stateless Composables and hoisted state.
+- Model loading, success/content, empty, error, and retry where applicable.
+- Keep navigation simple and user actions minimal.
+- Use lifecycle-aware state collection.
+- Consider accessibility, contrast, semantics, and 48 dp touch targets.
+- Avoid unnecessary recomposition and side effects.
+
+## Testing
+
+Keep tests with the module that owns the behavior:
+
+- `:domain`: use cases and deterministic business rules.
+- `:data`: repositories, mappers, and data sources.
+- `:features`: ViewModels, UI state/events, and Compose behavior.
+- `:app`: application integration and top-level navigation.
+
+Before finishing, run relevant checks. Prefer targeted tasks first, then:
+
+```shell
+./gradlew test
+./gradlew lint
+./gradlew assembleDebug
+```
+
+For Compose UI changes, run `./gradlew connectedDebugAndroidTest` when a
+device/emulator is available. Otherwise run `./gradlew assembleDebugAndroidTest`
+and clearly report that instrumentation tests were compiled but not executed.
+
+## Required workflow
+
+Every change follows:
+
+1. Inspect repository, all applicable `AGENTS.md` files, Git status, and diffs.
+2. Analyze requirements, current phase, existing behavior, and ownership.
+3. Plan the smallest in-scope change.
+4. Implement without overwriting unrelated work.
+5. Add or update meaningful tests.
+6. Run checks and builds proportional to risk.
+7. Review correctness, architecture, product safety, and scope.
+8. Fix confirmed findings and rerun affected verification.
+9. Inspect final staged and unstaged diffs and report remaining issues.
+
+Use `.codex/workflows/feature.md` for features and
+`.codex/workflows/architecture-migration.md` for the physical module migration.
+
+## Git safety
+
+- Preserve existing staged and unstaged user changes.
+- Never create a commit unless explicitly requested.
+- Never switch branches unless explicitly requested.
+- Never reset, rebase, force-push, or delete unrelated work.
+- Keep changes scoped to the requested task.

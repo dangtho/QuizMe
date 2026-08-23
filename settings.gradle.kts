@@ -24,3 +24,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "QuizeMe"
 include(":app")
+include(":core")
+include(":data")
+include(":domain")
+include(":features")
