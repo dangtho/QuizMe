@@ -60,6 +60,8 @@ class QuizContentValidator {
     private fun isValidQuiz(quiz: QuizDto, profileDimensionIds: Set<String>): Boolean {
         if (quiz.id.isBlank() || quiz.title.isBlank() || quiz.description.isBlank()) return false
         if (quiz.thumbnailKey.isBlank() || quiz.estimatedTimeSeconds <= 0) return false
+        if (quiz.popularityScore < 0 || quiz.trendingScore < 0) return false
+        if (runCatching { java.time.Instant.parse(quiz.createdAt) }.isFailure) return false
         if (quiz.tags.any(String::isBlank)) return false
         if (quiz.category.toQuizCategory() == null || quiz.status.toQuizStatus() == null) return false
         if (quiz.questions.isEmpty() || quiz.questions.map { it.id }.hasDuplicates()) return false

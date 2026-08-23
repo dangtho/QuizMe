@@ -27,11 +27,16 @@ class HomeScreenTest {
                         HomeContentUiModel(
                             featuredQuiz = PreviewCatalogData.quiz,
                             categories = catalogCategories(),
-                            recommendedQuizzes = listOf(PreviewCatalogData.quiz),
+                            trendingQuizzes = listOf(PreviewCatalogData.quiz),
+                            popularQuizzes = listOf(PreviewCatalogData.quiz),
+                            newQuizzes = listOf(PreviewCatalogData.quiz),
+                            favoriteQuizzes = emptyList(),
                         ),
                     ),
                     onCategoryClick = {},
                     onQuizClick = {},
+                    onSearchClick = {},
+                    onToggleFavorite = { _, _ -> },
                     onRetry = {},
                 )
             }
@@ -40,7 +45,7 @@ class HomeScreenTest {
         composeRule.onNodeWithText("TODAY’S VIBE").assertExists()
         composeRule.onNodeWithText("Categories").assertExists()
         composeRule.onAllNodes(hasScrollAction())[0]
-            .performScrollToNode(hasText("Recommended Quizzes"))
-        composeRule.onNodeWithText("Recommended Quizzes").assertExists()
+            .performScrollToNode(hasText("Trending in VibeCheck"))
+        composeRule.onNodeWithText("Trending in VibeCheck").assertExists()
     }
 }

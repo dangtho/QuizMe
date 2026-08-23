@@ -5,7 +5,7 @@
 Offline content lives at `data/src/main/assets/quizzes/quizzes.json` and is
 loaded only through the data layer.
 
-## Phase 4 schema
+## Catalog schema
 
 ```json
 {
@@ -27,6 +27,9 @@ loaded only through the data layer.
   }],
   "quizzes": [{
     "id": "quiz.personality.001",
+    "popularityScore": 92,
+    "trendingScore": 88,
+    "createdAt": "2026-08-01T00:00:00Z",
     "scoring": {
       "profileSetId": "vibe.core",
       "dimensionRanges": [
@@ -66,6 +69,9 @@ status, invalid order, fewer than two options, missing score contributions,
 unknown dimension/profile-set references, duplicate dimensions, invalid score
 ranges, invalid threshold/target/weight values, and missing or multiple fallback
 profiles.
+Phase 6 additionally rejects negative popularity/trending scores and malformed
+ISO-8601 creation timestamps. These values are deterministic editorial metadata,
+not live usage analytics.
 
 ## Add a quiz
 

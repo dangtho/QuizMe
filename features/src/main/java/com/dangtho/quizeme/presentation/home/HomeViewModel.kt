@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.dangtho.quizeme.core.ui.UiText
 import com.dangtho.quizeme.domain.model.QuizCatalogResult
-import com.dangtho.quizeme.domain.model.QuizStatus
-import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
+import com.dangtho.quizeme.domain.model.*
+import com.dangtho.quizeme.domain.usecase.*
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.catalogCategories
 import com.dangtho.quizeme.presentation.catalog.toPreviewUiModel
@@ -15,9 +15,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.catch
+import java.time.Instant
 
 class HomeViewModel(
     private val getQuizzes: GetQuizzesUseCase,
+    private val getFeatured: GetFeaturedQuizzesUseCase,
+    private val getTrending: GetTrendingQuizzesUseCase,
+    private val getPopular: GetPopularQuizzesUseCase,
+    private val getNew: GetNewQuizzesUseCase,
+    private val getFavorites: GetFavoriteQuizzesUseCase,
+    private val addFavorite: AddFavoriteQuizUseCase,
+    private val removeFavorite: RemoveFavoriteQuizUseCase,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
@@ -28,6 +37,10 @@ class HomeViewModel(
     }
 
     fun retry() = load()
+    fun toggleFavorite(quizId: String, favorite: Boolean) = viewModelScope.launch {
+        val id = QuizId(quizId)
+        if (favorite) removeFavorite(id) else addFavorite(FavoriteQuiz(id, Instant.now()))
+    }
 
     private fun load() {
         loadJob?.cancel()
@@ -43,18 +56,22 @@ class HomeViewModel(
                     if (quizzes.isEmpty()) {
                         HomeUiState.Empty
                     } else {
-                        val featured = quizzes.firstOrNull { it.status == QuizStatus.Featured }
+                        val featured = getFeatured(quizzes).firstOrNull()
                             ?: quizzes.first()
-                        HomeUiState.Content(
-                            HomeContentUiModel(
-                                featuredQuiz = featured.toPreviewUiModel(),
-                                categories = catalogCategories(),
-                                recommendedQuizzes = quizzes
-                                    .filterNot { it.id == featured.id }
-                                    .take(4)
-                                    .map { it.toPreviewUiModel() },
-                            ),
-                        )
+                        getFavorites().catch { _uiState.value = HomeUiState.Error(UiText.Resource(R.string.catalog_error_message)) }
+                            .collect { favorites ->
+                                val favoriteIds = favorites.map { it.quizId }.toSet()
+                                fun List<Quiz>.cards(limit: Int = 4) = take(limit).map { it.toPreviewUiModel(it.id in favoriteIds) }
+                                _uiState.value = HomeUiState.Content(HomeContentUiModel(
+                                    featuredQuiz = featured.toPreviewUiModel(featured.id in favoriteIds),
+                                    categories = catalogCategories(),
+                                    trendingQuizzes = getTrending(quizzes).cards(),
+                                    popularQuizzes = getPopular(quizzes).cards(),
+                                    newQuizzes = getNew(quizzes).cards(),
+                                    favoriteQuizzes = quizzes.filter { it.id in favoriteIds }.cards(),
+                                ))
+                            }
+                        return@launch
                     }
                 }
             }
@@ -62,12 +79,15 @@ class HomeViewModel(
     }
 
     companion object {
-        fun factory(getQuizzes: GetQuizzesUseCase): ViewModelProvider.Factory =
+        fun factory(getQuizzes: GetQuizzesUseCase, getFeatured: GetFeaturedQuizzesUseCase,
+            getTrending: GetTrendingQuizzesUseCase, getPopular: GetPopularQuizzesUseCase,
+            getNew: GetNewQuizzesUseCase, getFavorites: GetFavoriteQuizzesUseCase,
+            addFavorite: AddFavoriteQuizUseCase, removeFavorite: RemoveFavoriteQuizUseCase): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     require(modelClass.isAssignableFrom(HomeViewModel::class.java))
-                    return HomeViewModel(getQuizzes) as T
+                    return HomeViewModel(getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites, addFavorite, removeFavorite) as T
                 }
             }
     }

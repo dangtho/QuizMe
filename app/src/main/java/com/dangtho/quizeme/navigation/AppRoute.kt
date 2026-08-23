@@ -31,5 +31,10 @@ object AppRoute {
     const val History = "history"
     const val Favorites = "favorites"
     const val Search = "search"
+    object Category {
+        const val CategoryIdArgument = "categoryId"
+        const val Pattern = "category/{$CategoryIdArgument}"
+        fun create(categoryId: String) = "category/${Uri.encode(categoryId)}"
+    }
     const val Settings = "settings"
 }

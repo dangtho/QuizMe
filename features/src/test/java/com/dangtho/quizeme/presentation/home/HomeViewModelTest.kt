@@ -3,7 +3,9 @@ package com.dangtho.quizeme.presentation.home
 import com.dangtho.quizeme.domain.model.QuizCatalogError
 import com.dangtho.quizeme.domain.model.QuizCatalogResult
 import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.*
 import com.dangtho.quizeme.testing.FakeQuizRepository
+import com.dangtho.quizeme.testing.FakeFavoriteRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizFixture
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -23,7 +25,7 @@ class HomeViewModelTest {
         val repository = FakeQuizRepository(
             quizzesResult = QuizCatalogResult.Success(listOf(quizFixture())),
         )
-        val viewModel = HomeViewModel(GetQuizzesUseCase(repository))
+        val viewModel = viewModel(repository)
         testScheduler.advanceUntilIdle()
 
         val state = viewModel.uiState.value as HomeUiState.Content
@@ -34,7 +36,7 @@ class HomeViewModelTest {
     @Test
     fun emptyAndFailure_areExplicitStatesAndRetryReloads() = runTest(dispatcherRule.dispatcher) {
         val repository = FakeQuizRepository()
-        val viewModel = HomeViewModel(GetQuizzesUseCase(repository))
+        val viewModel = viewModel(repository)
         testScheduler.advanceUntilIdle()
         assertEquals(HomeUiState.Empty, viewModel.uiState.value)
 
@@ -44,5 +46,14 @@ class HomeViewModelTest {
 
         assertTrue(viewModel.uiState.value is HomeUiState.Error)
         assertEquals(2, repository.catalogCalls)
+    }
+
+    private fun viewModel(repository: FakeQuizRepository): HomeViewModel {
+        val favorites = FakeFavoriteRepository()
+        return HomeViewModel(
+            GetQuizzesUseCase(repository), GetFeaturedQuizzesUseCase(), GetTrendingQuizzesUseCase(),
+            GetPopularQuizzesUseCase(), GetNewQuizzesUseCase(), GetFavoriteQuizzesUseCase(favorites),
+            AddFavoriteQuizUseCase(favorites), RemoveFavoriteQuizUseCase(favorites),
+        )
     }
 }

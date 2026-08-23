@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.dangtho.quizeme.core.designsystem.preview.VibePreview
 import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
+import com.dangtho.quizeme.presentation.common.FavoriteButton
 
 @Composable
 fun QuizPreviewCard(
@@ -34,6 +35,10 @@ fun QuizPreviewCard(
     popularity: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isFavorite: Boolean? = null,
+    onFavoriteClick: (() -> Unit)? = null,
+    addFavoriteDescription: String = "",
+    removeFavoriteDescription: String = "",
 ) {
     Card(
         modifier = modifier
@@ -68,6 +73,15 @@ fun QuizPreviewCard(
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (isFavorite != null && onFavoriteClick != null) {
+                    FavoriteButton(
+                        isFavorite = isFavorite,
+                        enabled = true,
+                        addDescription = addFavoriteDescription,
+                        removeDescription = removeFavoriteDescription,
+                        onClick = onFavoriteClick,
                     )
                 }
             }

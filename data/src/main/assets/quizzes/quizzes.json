@@ -13,6 +13,9 @@
         "funny"
       ],
       "status": "FEATURED",
+      "popularityScore": 92,
+      "trendingScore": 88,
+      "createdAt": "2026-08-01T00:00:00Z",
       "questions": [
         {
           "id": "quiz.personality.001.q01",
@@ -517,6 +520,9 @@
         "introvert"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 72,
+      "trendingScore": 81,
+      "createdAt": "2026-08-18T00:00:00Z",
       "questions": [
         {
           "id": "quiz.personality.002.q01",
@@ -808,6 +814,9 @@
         "dating"
       ],
       "status": "FEATURED",
+      "popularityScore": 95,
+      "trendingScore": 91,
+      "createdAt": "2026-07-20T00:00:00Z",
       "questions": [
         {
           "id": "quiz.love.001.q01",
@@ -1099,6 +1108,9 @@
         "funny"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 78,
+      "trendingScore": 85,
+      "createdAt": "2026-08-20T00:00:00Z",
       "questions": [
         {
           "id": "quiz.love.002.q01",
@@ -1391,6 +1403,9 @@
         "funny"
       ],
       "status": "FEATURED",
+      "popularityScore": 90,
+      "trendingScore": 94,
+      "createdAt": "2026-07-25T00:00:00Z",
       "questions": [
         {
           "id": "quiz.developer.001.q01",
@@ -1683,6 +1698,9 @@
         "teamwork"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 83,
+      "trendingScore": 90,
+      "createdAt": "2026-08-22T00:00:00Z",
       "questions": [
         {
           "id": "quiz.developer.002.q01",
@@ -1974,6 +1992,9 @@
         "adventure"
       ],
       "status": "FEATURED",
+      "popularityScore": 87,
+      "trendingScore": 79,
+      "createdAt": "2026-06-15T00:00:00Z",
       "questions": [
         {
           "id": "quiz.survival.001.q01",
@@ -2265,6 +2286,9 @@
         "everyday"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 68,
+      "trendingScore": 74,
+      "createdAt": "2026-08-10T00:00:00Z",
       "questions": [
         {
           "id": "quiz.survival.002.q01",
@@ -2557,6 +2581,9 @@
         "lifestyle"
       ],
       "status": "FEATURED",
+      "popularityScore": 86,
+      "trendingScore": 84,
+      "createdAt": "2026-07-05T00:00:00Z",
       "questions": [
         {
           "id": "quiz.money.001.q01",
@@ -2849,6 +2876,9 @@
         "funny"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 80,
+      "trendingScore": 89,
+      "createdAt": "2026-08-21T00:00:00Z",
       "questions": [
         {
           "id": "quiz.money.002.q01",
@@ -3140,6 +3170,9 @@
         "social"
       ],
       "status": "FEATURED",
+      "popularityScore": 93,
+      "trendingScore": 87,
+      "createdAt": "2026-07-12T00:00:00Z",
       "questions": [
         {
           "id": "quiz.funny.001.q01",
@@ -3432,6 +3465,9 @@
         "lifestyle"
       ],
       "status": "PUBLISHED",
+      "popularityScore": 76,
+      "trendingScore": 86,
+      "createdAt": "2026-08-19T00:00:00Z",
       "questions": [
         {
           "id": "quiz.funny.002.q01",

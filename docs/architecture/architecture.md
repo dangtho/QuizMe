@@ -8,6 +8,7 @@ shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
 generic in-memory Quiz Player, Phase 4 added pure scoring and result engines,
 and Phase 5 adds Room-backed Result History and Favorites without changing
 dependency direction.
+Phase 6 adds offline Search and Discovery while preserving the same boundaries.
 
 ```text
 Android composition root
@@ -180,6 +181,29 @@ loads that snapshot by result ID and never reruns scoring or result matching.
 `favorite_quizzes` stores stable quiz IDs and creation timestamps. Room is the
 favorite source of truth; the offline catalog resolves quiz-card metadata.
 Profile counts use database count queries instead of loading all history rows.
+
+## Search and discovery flow
+
+```text
+SearchScreen / Home / CategoryQuizScreen
+  ↓
+Feature ViewModel
+  ↓
+Search and discovery use cases
+  ↓
+QuizRepository
+  ↓
+Cached validated JSON catalog
+```
+
+`SearchNormalizer` and `SearchQuizzesUseCase` own accent-insensitive matching,
+ranking, filtering, and sorting. Home composes content-driven Featured,
+Trending, Popular, New, Categories, and optional Favorites sections. Quiz cards
+emit callbacks only; ViewModels update favorites through the existing Room-backed
+repository. Search and category routes pass stable IDs to the shared Quiz Detail.
+
+Recent searches follow `ViewModel → UseCase → RecentSearchRepository →
+LocalDataSource → Room`. They do not share or log user queries.
 
 ## Boundaries
 

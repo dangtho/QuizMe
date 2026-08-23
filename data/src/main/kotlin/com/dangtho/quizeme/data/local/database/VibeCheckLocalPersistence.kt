@@ -5,6 +5,8 @@ import com.dangtho.quizeme.data.repository.FavoriteRepositoryImpl
 import com.dangtho.quizeme.data.repository.QuizResultRepositoryImpl
 import com.dangtho.quizeme.domain.repository.FavoriteRepository
 import com.dangtho.quizeme.domain.repository.QuizResultRepository
+import com.dangtho.quizeme.data.repository.RecentSearchRepositoryImpl
+import com.dangtho.quizeme.domain.repository.RecentSearchRepository
 
 class VibeCheckLocalPersistence(context: Context) {
     private val database = VibeCheckDatabase.create(context)
@@ -14,5 +16,8 @@ class VibeCheckLocalPersistence(context: Context) {
     )
     val favorites: FavoriteRepository = FavoriteRepositoryImpl(
         RoomFavoriteQuizLocalDataSource(database.favoriteQuizDao()),
+    )
+    val recentSearches: RecentSearchRepository = RecentSearchRepositoryImpl(
+        RoomRecentSearchLocalDataSource(database.recentSearchDao()),
     )
 }

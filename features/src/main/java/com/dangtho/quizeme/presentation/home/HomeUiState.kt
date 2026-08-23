@@ -9,7 +9,10 @@ import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
 data class HomeContentUiModel(
     val featuredQuiz: QuizPreviewUiModel,
     val categories: List<CategoryUiModel>,
-    val recommendedQuizzes: List<QuizPreviewUiModel>,
+    val trendingQuizzes: List<QuizPreviewUiModel>,
+    val popularQuizzes: List<QuizPreviewUiModel>,
+    val newQuizzes: List<QuizPreviewUiModel>,
+    val favoriteQuizzes: List<QuizPreviewUiModel>,
 )
 
 sealed interface HomeUiState {

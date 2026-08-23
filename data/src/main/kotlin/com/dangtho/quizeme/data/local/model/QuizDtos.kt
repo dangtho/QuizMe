@@ -57,6 +57,9 @@ data class QuizDto(
     val estimatedTimeSeconds: Int,
     val tags: List<String>,
     val status: String,
+    val popularityScore: Int = 0,
+    val trendingScore: Int = 0,
+    val createdAt: String = "1970-01-01T00:00:00Z",
     val scoring: QuizScoringDto = QuizScoringDto(),
     val questions: List<QuestionDto>,
 )

@@ -18,6 +18,9 @@ import com.dangtho.quizeme.presentation.quizplayer.QuizPlayerRoute
 import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.result.ResultSource
 import com.dangtho.quizeme.domain.model.ResultId
+import com.dangtho.quizeme.domain.model.QuizCategory
+import com.dangtho.quizeme.presentation.search.SearchRoute
+import com.dangtho.quizeme.presentation.category.CategoryQuizRoute
 
 @Composable
 fun VibeCheckNavHost(
@@ -28,6 +31,8 @@ fun VibeCheckNavHost(
     onNavigateToExplore: () -> Unit,
     onNavigateToHistory: () -> Unit,
     onNavigateToFavorites: () -> Unit,
+    onNavigateToSearch: () -> Unit,
+    onNavigateToCategory: (String) -> Unit,
     onNavigateToResult: (String) -> Unit,
     onBack: () -> Unit,
     onShowMessage: (String) -> Unit,
@@ -41,8 +46,16 @@ fun VibeCheckNavHost(
         composable(route = AppRoute.Home) {
             HomeRoute(
                 getQuizzes = container.getQuizzes,
+                getFeatured = container.getFeaturedQuizzes,
+                getTrending = container.getTrendingQuizzes,
+                getPopular = container.getPopularQuizzes,
+                getNew = container.getNewQuizzes,
+                getFavorites = container.getFavoriteQuizzes,
+                addFavorite = container.addFavoriteQuiz,
+                removeFavorite = container.removeFavoriteQuiz,
                 onQuizClick = onNavigateToQuiz,
-                onCategoryClick = { onNavigateToExplore() },
+                onCategoryClick = { onNavigateToCategory(it.name) },
+                onSearchClick = onNavigateToSearch,
             )
         }
         composable(route = AppRoute.Explore) {
@@ -50,6 +63,9 @@ fun VibeCheckNavHost(
                 getQuizzes = container.getQuizzes,
                 filterByCategory = container.filterQuizzesByCategory,
                 searchQuizzes = container.searchQuizzes,
+                getFavorites = container.getFavoriteQuizzes,
+                addFavorite = container.addFavoriteQuiz,
+                removeFavorite = container.removeFavoriteQuiz,
                 onQuizClick = onNavigateToQuiz,
             )
         }
@@ -130,6 +146,26 @@ fun VibeCheckNavHost(
                 onQuizClick = onNavigateToQuiz,
                 onExplore = onNavigateToExplore,
                 onShowMessage = onShowMessage,
+            )
+        }
+        composable(route = AppRoute.Search) {
+            SearchRoute(
+                getQuizzes = container.getQuizzes, searchQuizzes = container.searchQuizzes,
+                getRecentSearches = container.getRecentSearches, saveRecentSearch = container.saveRecentSearch,
+                removeRecentSearch = container.removeRecentSearch, clearRecentSearches = container.clearRecentSearches,
+                getFavorites = container.getFavoriteQuizzes, addFavorite = container.addFavoriteQuiz,
+                removeFavorite = container.removeFavoriteQuiz, onBack = onBack, onQuizClick = onNavigateToQuiz,
+            )
+        }
+        composable(
+            route = AppRoute.Category.Pattern,
+            arguments = listOf(navArgument(AppRoute.Category.CategoryIdArgument) { type = NavType.StringType }),
+        ) { entry ->
+            val category = entry.arguments?.getString(AppRoute.Category.CategoryIdArgument)
+                ?.let { value -> QuizCategory.entries.firstOrNull { it.name == value } }
+            if (category != null) CategoryQuizRoute(
+                category, container.getQuizzes, container.searchQuizzes, container.getFavoriteQuizzes,
+                container.addFavoriteQuiz, container.removeFavoriteQuiz, onBack, onNavigateToExplore, onNavigateToQuiz,
             )
         }
         composable(

@@ -5,6 +5,10 @@ import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.domain.usecase.FilterQuizzesByCategoryUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.SearchQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetFavoriteQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.testing.FakeFavoriteRepository
 import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizFixture
@@ -26,12 +30,16 @@ class ExploreViewModelTest {
             quizFixture(),
             quizFixture(id = "quiz.love.001", category = QuizCategory.Love),
         )
+        val favorites = FakeFavoriteRepository()
         val viewModel = ExploreViewModel(
             getQuizzes = GetQuizzesUseCase(
                 FakeQuizRepository(QuizCatalogResult.Success(quizzes)),
             ),
             filterByCategory = FilterQuizzesByCategoryUseCase(),
             searchQuizzes = SearchQuizzesUseCase(),
+            getFavorites = GetFavoriteQuizzesUseCase(favorites),
+            addFavorite = AddFavoriteQuizUseCase(favorites),
+            removeFavorite = RemoveFavoriteQuizUseCase(favorites),
         )
         testScheduler.advanceUntilIdle()
 

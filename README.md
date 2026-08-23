@@ -5,7 +5,7 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 5 — Result Experience, History, Favorites, and Local Persistence is implemented:
+Phase 6 — Search, Discovery, and Quiz Catalog Experience is implemented:
 
 - Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
 - 12 quizzes, 6 categories, and 65 questions
@@ -26,15 +26,20 @@ Phase 5 — Result Experience, History, Favorites, and Local Persistence is impl
   strengths, weaknesses, Play Again, and a controlled sharing placeholder
 - Session state survives normal configuration changes through its ViewModel
 - Loading, empty, error, retry, and invalid-ID handling
-- Room database version 1 with an exported, migration-ready schema
+- Room database version 2 with exported schemas and an explicit 1→2 migration
 - Immutable result snapshots with profile/dimension display data and scoring version
 - Offline newest-first History with Today, Yesterday, and Earlier grouping
 - Historical Result Detail without rerunning scoring
 - Persistent favorite quizzes on Result and Quiz Detail
 - Favorites list backed by stable quiz IDs and the offline catalog
 - Individual result deletion, confirmed Clear All, and real Profile activity counts
+- Accent-insensitive Vietnamese search with deterministic relevance ranking
+- Combined category/duration filters and Relevance, Popular, Newest, A–Z sorts
+- Dedicated Search and Category screens using stable-ID navigation
+- Content-driven Featured, Trending, Popular, New, Categories, and Favorites discovery
+- Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
-Real sharing, backend/cloud sync, analytics, authentication, and Phase 6 discovery
+Real sharing, backend/cloud sync, analytics, authentication, and Phase 7 sharing
 work remain intentionally deferred.
 
 ## Architecture
@@ -74,7 +79,8 @@ See `docs/architecture/architecture.md`, `docs/content.md`, and
 ## Local catalog
 
 Categories: Personality, Love, Developer, Survival, Money, and Funny. Search is
-local, trimmed, case-insensitive, and matches title, description, and tags.
+local, accent-insensitive, whitespace-normalized, ranked, and matches title,
+description, category, and tags.
 Adding a quiz in an existing category requires a JSON change only.
 
 ## Quiz playback

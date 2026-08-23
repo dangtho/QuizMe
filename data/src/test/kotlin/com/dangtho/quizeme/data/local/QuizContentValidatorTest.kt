@@ -51,6 +51,14 @@ class QuizContentValidatorTest {
     }
 
     @Test
+    fun invalidDiscoveryMetadata_isRejected() {
+        val quiz = validCatalog.quizzes.single()
+        assertFalse(validator.isValid(validCatalog.copy(quizzes = listOf(quiz.copy(popularityScore = -1)))))
+        assertFalse(validator.isValid(validCatalog.copy(quizzes = listOf(quiz.copy(trendingScore = -1)))))
+        assertFalse(validator.isValid(validCatalog.copy(quizzes = listOf(quiz.copy(createdAt = "not-a-date")))))
+    }
+
+    @Test
     fun invalidQuestionStructure_isRejected() {
         val quiz = validCatalog.quizzes.single()
         val question = quiz.questions.single()

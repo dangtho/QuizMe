@@ -18,12 +18,16 @@ process-scoped database through the manual composition root.
 
 ## Database
 
-`VibeCheckDatabase` is version 1 and exports its schema to `data/schemas`.
+`VibeCheckDatabase` is version 2 and exports its schema to `data/schemas`.
 Production does not use `fallbackToDestructiveMigration`; future versions must
 provide explicit migrations and migration tests.
 
 - `quiz_results` stores unique completed attempts.
 - `favorite_quizzes` stores stable quiz IDs selected by the user.
+- `recent_searches` stores normalized/display queries and timestamps, newest first.
+
+Migration 1→2 adds only `recent_searches`; existing results and favorites remain
+unchanged. Production still has no destructive fallback.
 
 Result indexes cover `quizId`, `profileId`, and completion time. The favorite
 primary key already indexes `quizId`.

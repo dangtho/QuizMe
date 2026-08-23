@@ -22,6 +22,14 @@ import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.SearchQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetFeaturedQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetTrendingQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetPopularQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetNewQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetRecentSearchesUseCase
+import com.dangtho.quizeme.domain.usecase.SaveRecentSearchUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveRecentSearchUseCase
+import com.dangtho.quizeme.domain.usecase.ClearRecentSearchesUseCase
 
 class VibeCheckContainer(context: Context) {
     private val quizRepository = QuizRepositoryImpl(
@@ -32,11 +40,16 @@ class VibeCheckContainer(context: Context) {
     private val persistence = VibeCheckLocalPersistence(context)
     private val resultRepository = persistence.quizResults
     private val favoriteRepository = persistence.favorites
+    private val recentSearchRepository = persistence.recentSearches
 
     val getQuizzes = GetQuizzesUseCase(quizRepository)
     val getQuizById = GetQuizByIdUseCase(quizRepository)
     val filterQuizzesByCategory = FilterQuizzesByCategoryUseCase()
     val searchQuizzes = SearchQuizzesUseCase()
+    val getFeaturedQuizzes = GetFeaturedQuizzesUseCase()
+    val getTrendingQuizzes = GetTrendingQuizzesUseCase()
+    val getPopularQuizzes = GetPopularQuizzesUseCase()
+    val getNewQuizzes = GetNewQuizzesUseCase()
     val generatePersonalityResult = GeneratePersonalityResultUseCase(quizRepository)
     val saveQuizResult = SaveQuizResultUseCase(resultRepository)
     val getQuizHistory = GetQuizHistoryUseCase(resultRepository)
@@ -50,4 +63,8 @@ class VibeCheckContainer(context: Context) {
     val isQuizFavorite = IsQuizFavoriteUseCase(favoriteRepository)
     val getFavoriteQuizzes = GetFavoriteQuizzesUseCase(favoriteRepository)
     val getFavoriteCount = GetFavoriteCountUseCase(favoriteRepository)
+    val getRecentSearches = GetRecentSearchesUseCase(recentSearchRepository)
+    val saveRecentSearch = SaveRecentSearchUseCase(recentSearchRepository)
+    val removeRecentSearch = RemoveRecentSearchUseCase(recentSearchRepository)
+    val clearRecentSearches = ClearRecentSearchesUseCase(recentSearchRepository)
 }

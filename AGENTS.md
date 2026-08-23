@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 5 — Result Experience, History, Favorites, and Local Persistence.
+The current implementation is Phase 6 — Search, Discovery, and Quiz Catalog Experience.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -198,3 +198,13 @@ Use `.codex/workflows/feature.md` for features and
 - Favorite state is observed through the repository/database boundary, not a separate local Boolean.
 - Production database configuration must not use destructive migration fallback.
 - Persistence failures must become usable UI error or non-blocking warning states, never crashes.
+
+## Search and discovery rules
+
+- Search normalization, matching, filtering, ranking, and sorting belong in Domain.
+- Search normalization is reusable and must not be duplicated in ViewModels.
+- Composables and quiz cards never perform ranking or access repositories directly.
+- Discovery navigation passes stable quiz and category IDs, never complete domain objects.
+- Favorites remain repository/Room-backed across Home, Search, Category, Detail, and Favorites.
+- Discovery and recent searches work fully offline.
+- Featured, Popular, Trending, and New are content metadata; never hard-code quiz IDs or imply real analytics.

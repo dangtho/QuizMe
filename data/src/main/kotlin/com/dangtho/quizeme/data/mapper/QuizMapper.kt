@@ -23,6 +23,7 @@ import com.dangtho.quizeme.domain.model.QuizScoringConfiguration
 import com.dangtho.quizeme.domain.model.ScoreContribution
 import com.dangtho.quizeme.domain.model.ScoringRule
 import kotlin.time.Duration.Companion.seconds
+import java.time.Instant
 
 fun QuizDto.toDomain(): QuizDetail {
     val quizId = QuizId(id)
@@ -39,6 +40,9 @@ fun QuizDto.toDomain(): QuizDetail {
         estimatedTime = estimatedTimeSeconds.seconds,
         tags = tags.toSet(),
         status = requireNotNull(status.toQuizStatus()),
+        popularityScore = popularityScore,
+        trendingScore = trendingScore,
+        createdAt = Instant.parse(createdAt),
     )
     return QuizDetail(quiz = quiz, questions = domainQuestions)
 }

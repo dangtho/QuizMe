@@ -34,6 +34,9 @@ import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.domain.usecase.FilterQuizzesByCategoryUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.SearchQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.GetFavoriteQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
@@ -49,10 +52,13 @@ fun ExploreRoute(
     getQuizzes: GetQuizzesUseCase,
     filterByCategory: FilterQuizzesByCategoryUseCase,
     searchQuizzes: SearchQuizzesUseCase,
+    getFavorites: GetFavoriteQuizzesUseCase,
+    addFavorite: AddFavoriteQuizUseCase,
+    removeFavorite: RemoveFavoriteQuizUseCase,
     onQuizClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ExploreViewModel = viewModel(
-        factory = ExploreViewModel.factory(getQuizzes, filterByCategory, searchQuizzes),
+        factory = ExploreViewModel.factory(getQuizzes, filterByCategory, searchQuizzes, getFavorites, addFavorite, removeFavorite),
     ),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -61,6 +67,7 @@ fun ExploreRoute(
         onCategorySelected = viewModel::selectCategory,
         onQueryChange = viewModel::updateQuery,
         onQuizClick = onQuizClick,
+        onToggleFavorite = viewModel::toggleFavorite,
         onRetry = viewModel::retry,
         modifier = modifier,
     )
@@ -72,6 +79,7 @@ fun ExploreScreen(
     onCategorySelected: (QuizCategory?) -> Unit,
     onQueryChange: (String) -> Unit,
     onQuizClick: (String) -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -106,6 +114,7 @@ fun ExploreScreen(
                     onCategorySelected,
                     onQueryChange,
                     onQuizClick,
+                    onToggleFavorite,
                 )
             }
         }
@@ -118,6 +127,7 @@ private fun ExploreContent(
     onCategorySelected: (QuizCategory?) -> Unit,
     onQueryChange: (String) -> Unit,
     onQuizClick: (String) -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
 ) {
     val recommended = state.visibleQuizzes.filter(QuizPreviewUiModel::isFeatured)
     LazyColumn(
@@ -172,14 +182,14 @@ private fun ExploreContent(
                     SectionHeader(title = stringResource(R.string.recommended_quizzes))
                 }
                 items(recommended, key = { "recommended_${it.id}" }) { quiz ->
-                    CatalogQuizCard(quiz, onQuizClick)
+                    CatalogQuizCard(quiz, onQuizClick, onToggleFavorite)
                 }
             }
             item(key = "all_header") {
                 SectionHeader(title = stringResource(R.string.all_quizzes))
             }
             items(state.visibleQuizzes, key = QuizPreviewUiModel::id) { quiz ->
-                CatalogQuizCard(quiz, onQuizClick)
+                CatalogQuizCard(quiz, onQuizClick, onToggleFavorite)
             }
         }
     }
@@ -189,6 +199,7 @@ private fun ExploreContent(
 private fun CatalogQuizCard(
     quiz: QuizPreviewUiModel,
     onQuizClick: (String) -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
 ) {
     QuizPreviewCard(
         emoji = quiz.emoji.asString(),
@@ -198,6 +209,10 @@ private fun CatalogQuizCard(
         metadata = quizMetadata(quiz.questionCount, quiz.estimatedMinutes),
         popularity = null,
         onClick = { onQuizClick(quiz.id) },
+        isFavorite = quiz.isFavorite,
+        onFavoriteClick = { onToggleFavorite(quiz.id, quiz.isFavorite) },
+        addFavoriteDescription = stringResource(R.string.add_to_favorites),
+        removeFavoriteDescription = stringResource(R.string.remove_from_favorites),
     )
 }
 
@@ -215,6 +230,7 @@ private fun ExploreScreenPreview() {
             onCategorySelected = {},
             onQueryChange = {},
             onQuizClick = {},
+            onToggleFavorite = { _, _ -> },
             onRetry = {},
         )
     }

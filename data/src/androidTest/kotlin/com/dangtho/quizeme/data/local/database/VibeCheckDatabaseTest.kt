@@ -6,6 +6,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dangtho.quizeme.data.local.database.entity.FavoriteQuizEntity
 import com.dangtho.quizeme.data.local.database.entity.QuizResultEntity
+import com.dangtho.quizeme.data.local.database.entity.RecentSearchEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -79,6 +80,22 @@ class VibeCheckDatabaseTest {
         dao.removeFavorite("quiz.one")
         assertFalse(dao.isFavorite("quiz.one").first())
         assertEquals(listOf(FavoriteQuizEntity("quiz.two", 2)), dao.getFavorites().first())
+    }
+
+    @Test
+    fun recentSearches_replaceOrderTrimRemoveAndClear() = runTest {
+        val dao = database.recentSearchDao()
+        dao.save(RecentSearchEntity("developer", "Developer", 1))
+        dao.save(RecentSearchEntity("an uong", "Ăn uống", 2))
+        dao.save(RecentSearchEntity("developer", "DEVELOPER", 3))
+        assertEquals(listOf("DEVELOPER", "Ăn uống"), dao.getRecentSearches().first().map { it.displayQuery })
+        dao.trimToSize(1)
+        assertEquals(listOf("developer"), dao.getRecentSearches().first().map { it.normalizedQuery })
+        dao.remove("developer")
+        assertTrue(dao.getRecentSearches().first().isEmpty())
+        dao.save(RecentSearchEntity("anime", "Anime", 4))
+        dao.clear()
+        assertTrue(dao.getRecentSearches().first().isEmpty())
     }
 
     private fun result(id: String, quizId: String, completedAt: Long) = QuizResultEntity(

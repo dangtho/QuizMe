@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.graphics.vector.ImageVector
 
 object VibeIcons {
@@ -30,6 +31,7 @@ object VibeIcons {
     val Favorite: ImageVector = Icons.Rounded.Favorite
     val FavoriteBorder: ImageVector = Icons.Rounded.FavoriteBorder
     val Delete: ImageVector = Icons.Rounded.Delete
+    val Close: ImageVector = Icons.Rounded.Close
     val Search: ImageVector = Icons.Rounded.Search
     val Settings: ImageVector = Icons.Rounded.Settings
     val Retry: ImageVector = Icons.Rounded.Refresh

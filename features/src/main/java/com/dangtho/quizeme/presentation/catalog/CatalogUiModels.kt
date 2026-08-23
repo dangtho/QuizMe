@@ -27,6 +27,9 @@ data class QuizPreviewUiModel(
     val questionCount: Int,
     val estimatedMinutes: Int,
     val isFeatured: Boolean,
+    val popularityScore: Int = 0,
+    val trendingScore: Int = 0,
+    val isFavorite: Boolean = false,
 )
 
 @Immutable
@@ -41,7 +44,7 @@ data class QuizDetailUiModel(
     val tags: List<String>,
 )
 
-fun Quiz.toPreviewUiModel(): QuizPreviewUiModel {
+fun Quiz.toPreviewUiModel(isFavorite: Boolean = false): QuizPreviewUiModel {
     val categoryPresentation = category.toPresentation()
     return QuizPreviewUiModel(
         id = id.value,
@@ -52,6 +55,9 @@ fun Quiz.toPreviewUiModel(): QuizPreviewUiModel {
         questionCount = questionCount,
         estimatedMinutes = estimatedMinutes(),
         isFeatured = status == QuizStatus.Featured,
+        popularityScore = popularityScore,
+        trendingScore = trendingScore,
+        isFavorite = isFavorite,
     )
 }
 
