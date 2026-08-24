@@ -53,6 +53,8 @@ import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.result.ResultSource
@@ -63,6 +65,8 @@ import com.dangtho.quizeme.presentation.quizplayer.component.QuizProgress
 fun QuizPlayerRoute(
     quizId: String,
     getQuizById: GetQuizByIdUseCase,
+    recordQuizCompleted: RecordQuizCompletedUseCase,
+    getSimilarQuizzes: GetSimilarQuizzesUseCase,
     generateResult: GeneratePersonalityResultUseCase,
     saveResult: SaveQuizResultUseCase,
     cacheTransientShareResult: CacheTransientShareResultUseCase,
@@ -74,10 +78,11 @@ fun QuizPlayerRoute(
     onExit: () -> Unit,
     onViewHistory: () -> Unit,
     onShareResult: (String) -> Unit,
+    onRecommendedQuiz: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizPlayerViewModel = viewModel(
-        factory = QuizPlayerViewModel.factory(quizId, getQuizById),
+        factory = QuizPlayerViewModel.factory(quizId, getQuizById, recordQuizCompleted),
     ),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -96,10 +101,12 @@ fun QuizPlayerRoute(
             addFavorite = addFavorite,
             removeFavorite = removeFavorite,
             isFavorite = isFavorite,
+            getSimilarQuizzes = getSimilarQuizzes,
             onBack = onExit,
             onPlayAgain = { onExit() },
             onViewHistory = onViewHistory,
             onShareResult = onShareResult,
+            onRecommendedQuiz = onRecommendedQuiz,
             onShowMessage = onShowMessage,
             modifier = modifier,
         )

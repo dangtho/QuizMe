@@ -22,6 +22,9 @@ import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.model.QuizCatalogResult
+import com.dangtho.quizeme.presentation.catalog.toPreviewUiModel
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.CancellationException
@@ -50,6 +53,7 @@ class ResultViewModel(
     private val addFavorite: AddFavoriteQuizUseCase,
     private val removeFavorite: RemoveFavoriteQuizUseCase,
     private val isFavorite: IsQuizFavoriteUseCase,
+    private val getSimilarQuizzes: GetSimilarQuizzesUseCase,
     private val now: () -> Instant = Instant::now,
     resultIdFactory: () -> ResultId = { ResultId(UUID.randomUUID().toString()) },
 ) : ViewModel() {
@@ -167,7 +171,18 @@ class ResultViewModel(
             shareResultId = shareResultId,
             isFavorite = null,
             isHistorical = historical,
+            recommendations = emptyList(),
         )
+        viewModelScope.launch {
+            val recommendations = when (val similar = getSimilarQuizzes(result.quizId, 4)) {
+                is QuizCatalogResult.Success -> similar.value.map { it.toPreviewUiModel() }
+                is QuizCatalogResult.Failure -> emptyList()
+            }
+            val current = _uiState.value as? ResultUiState.Success ?: return@launch
+            if (current.result.quizId == result.quizId) {
+                _uiState.value = current.copy(recommendations = recommendations)
+            }
+        }
         favoriteJob?.cancel()
         favoriteJob = viewModelScope.launch {
             isFavorite(result.quizId)
@@ -192,6 +207,7 @@ class ResultViewModel(
             addFavorite: AddFavoriteQuizUseCase,
             removeFavorite: RemoveFavoriteQuizUseCase,
             isFavorite: IsQuizFavoriteUseCase,
+            getSimilarQuizzes: GetSimilarQuizzesUseCase,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -206,6 +222,7 @@ class ResultViewModel(
                     addFavorite,
                     removeFavorite,
                     isFavorite,
+                    getSimilarQuizzes,
                 ) as T
             }
         }

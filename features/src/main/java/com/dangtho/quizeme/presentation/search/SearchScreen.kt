@@ -32,10 +32,12 @@ fun SearchRoute(
     removeRecentSearch: RemoveRecentSearchUseCase, clearRecentSearches: ClearRecentSearchesUseCase,
     getFavorites: GetFavoriteQuizzesUseCase, addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase, onBack: () -> Unit,
+    recordSearchInteraction: RecordSearchInteractionUseCase,
     onQuizClick: (String) -> Unit,
     viewModel: SearchViewModel = viewModel(factory = SearchViewModel.factory(
         getQuizzes, searchQuizzes, getRecentSearches, saveRecentSearch, removeRecentSearch,
         clearRecentSearches, getFavorites, addFavorite, removeFavorite,
+        recordSearchInteraction,
     )),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()

@@ -12,6 +12,21 @@
     <string name="recommended_quizzes">Recommended Quizzes</string>
     <string name="all_quizzes">All Quizzes</string>
     <string name="recently_played">Recently Played</string>
+    <string name="recently_viewed">Đã xem gần đây</string>
+    <string name="discovery_continue">Tiếp tục</string>
+    <string name="discovery_for_you">✨ Dành cho bạn</string>
+    <string name="discovery_because_you_liked">Vì bạn thích %1$s</string>
+    <string name="discovery_trending">Đang được yêu thích</string>
+    <string name="discovery_more">Khám phá thêm</string>
+    <string name="reason_favorite_category">Hợp với danh mục bạn thích</string>
+    <string name="reason_recently_completed">Bạn vừa chơi quiz tương tự</string>
+    <string name="reason_recently_viewed">Bạn vừa xem quiz tương tự</string>
+    <string name="reason_similar_category">Cùng danh mục, vibe mới</string>
+    <string name="reason_similar_tag">Có chủ đề gần giống</string>
+    <string name="reason_popular_local">Nổi bật trên thiết bị này</string>
+    <string name="reason_new_content">Quiz mới để khám phá</string>
+    <string name="reason_continue_restart">Chơi lại từ đầu</string>
+    <string name="reason_discover_more">Thử một vibe khác</string>
     <string name="quiz_metadata">%1$s · %2$s</string>
     <plurals name="quiz_question_count">
         <item quantity="one">%d question</item>
@@ -109,6 +124,7 @@
     <string name="quiz_not_found_description">This quiz may have moved or the link is invalid.</string>
     <string name="start_quiz">Start Quiz</string>
     <string name="tag_format">#%1$s</string>
+    <string name="similar_quizzes">Bạn có thể thích</string>
 
     <string name="quiz_player_loading">Getting your questions ready…</string>
     <string name="quiz_player_error">The quiz could not be started. Please try again.</string>
@@ -144,6 +160,7 @@
     <string name="result_not_found">Result not found</string>
     <string name="result_not_found_description">Maybe this result was deleted.</string>
     <string name="delete_result">Delete result</string>
+    <string name="result_try_another">Thử thêm một quiz khác</string>
     <string name="open_result">Open result</string>
     <string name="share_your_vibe">Share your vibe</string>
     <string name="share_result_title">Share your result</string>

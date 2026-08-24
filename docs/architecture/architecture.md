@@ -12,6 +12,8 @@ adds local result-card generation and native Android sharing. Phase 8 adds
 startup coordination, local onboarding preferences, quiz deep links, and
 history-backed retention. Phase 9 replaces the monolithic catalog asset with a
 versioned, manifest-driven, validated content package while preserving the same boundaries.
+Phase 10 adds a pure local recommendation engine, bounded aggregate preference
+signals, and discovery sections without changing module dependencies.
 
 ```text
 Android composition root
@@ -219,6 +221,25 @@ repository. Search and category routes pass stable IDs to the shared Quiz Detail
 
 Recent searches follow `ViewModel → UseCase → RecentSearchRepository →
 LocalDataSource → Room`. They do not share or log user queries.
+
+Phase 10 extends discovery as follows:
+
+```text
+Quiz open / completion / favorite / explicit search
+  ↓ focused Domain use case
+DiscoveryRepository
+  ↓ bounded Preferences DataStore aggregate
+GetDiscoveryHomeUseCase
+  ↓ catalog + favorites + history + signals
+RecommendationEngine
+  ↓ deterministic DiscoverySection / Recommendation IDs and reasons
+HomeViewModel → localized UiState → Compose
+```
+
+The engine is Android-free and contains centralized weights, recency buckets,
+completion penalty, diversity, and deterministic exploration. Quiz Detail and
+Result use the same engine for related content. Search ordering, deep links,
+sharing, Room history, and Room favorites remain independent.
 
 ## Boundaries
 

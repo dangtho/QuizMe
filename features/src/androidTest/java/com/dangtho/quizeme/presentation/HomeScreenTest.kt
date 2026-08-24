@@ -11,6 +11,11 @@ import com.dangtho.quizeme.presentation.catalog.catalogCategories
 import com.dangtho.quizeme.presentation.home.HomeContentUiModel
 import com.dangtho.quizeme.presentation.home.HomeScreen
 import com.dangtho.quizeme.presentation.home.HomeUiState
+import com.dangtho.quizeme.presentation.home.HomeDiscoverySectionUiModel
+import com.dangtho.quizeme.presentation.home.RecommendationQuizUiModel
+import com.dangtho.quizeme.domain.model.DiscoverySectionType
+import com.dangtho.quizeme.core.ui.UiText
+import com.dangtho.quizeme.features.R
 import org.junit.Rule
 import org.junit.Test
 
@@ -27,11 +32,23 @@ class HomeScreenTest {
                         HomeContentUiModel(
                             featuredQuiz = PreviewCatalogData.quiz,
                             categories = catalogCategories(),
-                            trendingQuizzes = listOf(PreviewCatalogData.quiz),
-                            popularQuizzes = listOf(PreviewCatalogData.quiz),
-                            newQuizzes = listOf(PreviewCatalogData.quiz),
-                            favoriteQuizzes = emptyList(),
-                            recentlyPlayedQuizzes = emptyList(),
+                            sections = listOf(
+                                HomeDiscoverySectionUiModel(
+                                    "for_you", DiscoverySectionType.FOR_YOU,
+                                    UiText.Resource(R.string.discovery_for_you),
+                                    items = listOf(
+                                        RecommendationQuizUiModel(
+                                            PreviewCatalogData.quiz,
+                                            UiText.Resource(R.string.reason_discover_more),
+                                        ),
+                                    ),
+                                ),
+                                HomeDiscoverySectionUiModel(
+                                    "trending", DiscoverySectionType.TRENDING,
+                                    UiText.Resource(R.string.discovery_trending),
+                                    items = listOf(RecommendationQuizUiModel(PreviewCatalogData.quiz, null)),
+                                ),
+                            ),
                         ),
                     ),
                     onCategoryClick = {},
@@ -46,7 +63,10 @@ class HomeScreenTest {
         composeRule.onNodeWithText("TODAY’S VIBE").assertExists()
         composeRule.onNodeWithText("Categories").assertExists()
         composeRule.onAllNodes(hasScrollAction())[0]
-            .performScrollToNode(hasText("Trending in VibeCheck"))
-        composeRule.onNodeWithText("Trending in VibeCheck").assertExists()
+            .performScrollToNode(hasText("✨ Dành cho bạn"))
+        composeRule.onNodeWithText("✨ Dành cho bạn").assertExists()
+        composeRule.onAllNodes(hasScrollAction())[0]
+            .performScrollToNode(hasText("Đang được yêu thích"))
+        composeRule.onNodeWithText("Đang được yêu thích").assertExists()
     }
 }

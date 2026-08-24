@@ -48,13 +48,7 @@ fun VibeCheckNavHost(
     ) {
         composable(route = AppRoute.Home) {
             HomeRoute(
-                getQuizzes = container.getQuizzes,
-                getFeatured = container.getFeaturedQuizzes,
-                getTrending = container.getTrendingQuizzes,
-                getPopular = container.getPopularQuizzes,
-                getNew = container.getNewQuizzes,
-                getFavorites = container.getFavoriteQuizzes,
-                getHistory = container.getQuizHistory,
+                getDiscoveryHome = container.getDiscoveryHome,
                 addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz,
                 onQuizClick = onNavigateToQuiz,
@@ -108,9 +102,12 @@ fun VibeCheckNavHost(
                 addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz,
                 isFavorite = container.isQuizFavorite,
+                getSimilarQuizzes = container.getSimilarQuizzes,
+                recordQuizOpened = container.recordQuizOpened,
                 onBack = onBack,
                 onExplore = onNavigateToExplore,
                 onStartQuiz = { onNavigateToQuizPlayer(quizId) },
+                onQuizClick = onNavigateToQuiz,
                 onShowMessage = onShowMessage,
             )
         }
@@ -128,6 +125,8 @@ fun VibeCheckNavHost(
             QuizPlayerRoute(
                 quizId = quizId,
                 getQuizById = container.getQuizById,
+                recordQuizCompleted = container.recordQuizCompleted,
+                getSimilarQuizzes = container.getSimilarQuizzes,
                 generateResult = container.generatePersonalityResult,
                 saveResult = container.saveQuizResult,
                 cacheTransientShareResult = container.cacheTransientShareResult,
@@ -139,6 +138,7 @@ fun VibeCheckNavHost(
                 onExit = onBack,
                 onViewHistory = onNavigateToHistory,
                 onShareResult = onNavigateToShareResult,
+                onRecommendedQuiz = onNavigateToQuiz,
                 onShowMessage = onShowMessage,
             )
         }
@@ -171,6 +171,7 @@ fun VibeCheckNavHost(
                 removeRecentSearch = container.removeRecentSearch, clearRecentSearches = container.clearRecentSearches,
                 getFavorites = container.getFavoriteQuizzes, addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz, onBack = onBack, onQuizClick = onNavigateToQuiz,
+                recordSearchInteraction = container.recordSearchInteraction,
             )
         }
         composable(
@@ -204,10 +205,12 @@ fun VibeCheckNavHost(
                     addFavorite = container.addFavoriteQuiz,
                     removeFavorite = container.removeFavoriteQuiz,
                     isFavorite = container.isQuizFavorite,
+                    getSimilarQuizzes = container.getSimilarQuizzes,
                     onBack = onBack,
                     onPlayAgain = onNavigateToQuiz,
                     onViewHistory = onNavigateToHistory,
                     onShareResult = onNavigateToShareResult,
+                    onRecommendedQuiz = onNavigateToQuiz,
                     onShowMessage = onShowMessage,
                 )
             }

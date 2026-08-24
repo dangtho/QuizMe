@@ -26,6 +26,7 @@ class QuizDetailScreenTest {
                     onRetry = {},
                     onStartQuiz = {},
                     onToggleFavorite = {},
+                    onQuizClick = {},
                 )
             }
         }
@@ -46,6 +47,7 @@ class QuizDetailScreenTest {
                     onRetry = {},
                     onStartQuiz = {},
                     onToggleFavorite = {},
+                    onQuizClick = {},
                 )
             }
         }
@@ -64,10 +66,29 @@ class QuizDetailScreenTest {
                     onRetry = {},
                     onStartQuiz = {},
                     onToggleFavorite = {},
+                    onQuizClick = {},
                 )
             }
         }
         composeRule.onNodeWithText("Quiz này chưa có trên thiết bị.").assertIsDisplayed()
         composeRule.onNodeWithText("Explore Quizzes").assertIsDisplayed()
+    }
+
+    @Test
+    fun quizDetail_showsSimilarQuizSection() {
+        composeRule.setContent {
+            VibeCheckTheme {
+                QuizDetailScreen(
+                    uiState = QuizDetailUiState.Content(
+                        PreviewCatalogData.detail,
+                        similarQuizzes = listOf(PreviewCatalogData.quiz.copy(id = "similar.quiz")),
+                    ),
+                    entryPoint = QuizEntryPoint.NORMAL,
+                    onBack = {}, onExplore = {}, onRetry = {}, onStartQuiz = {},
+                    onToggleFavorite = {}, onQuizClick = {},
+                )
+            }
+        }
+        composeRule.onNodeWithText("Bạn có thể thích").assertExists()
     }
 }

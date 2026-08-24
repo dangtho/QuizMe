@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -40,12 +43,16 @@ import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizOpenedUseCase
 import com.dangtho.quizeme.domain.model.QuizEntryPoint
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizDetailUiModel
 import com.dangtho.quizeme.presentation.catalog.component.quizMetadata
 import com.dangtho.quizeme.presentation.common.FavoriteButton
+import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
+import com.dangtho.quizeme.presentation.home.component.QuizPreviewCard
 
 @Composable
 fun QuizDetailRoute(
@@ -55,9 +62,12 @@ fun QuizDetailRoute(
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
     isFavorite: IsQuizFavoriteUseCase,
+    getSimilarQuizzes: GetSimilarQuizzesUseCase,
+    recordQuizOpened: RecordQuizOpenedUseCase,
     onBack: () -> Unit,
     onExplore: () -> Unit,
     onStartQuiz: () -> Unit,
+    onQuizClick: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizDetailViewModel = viewModel(
@@ -67,6 +77,8 @@ fun QuizDetailRoute(
             addFavorite,
             removeFavorite,
             isFavorite,
+            getSimilarQuizzes,
+            recordQuizOpened,
         ),
     ),
 ) {
@@ -83,6 +95,7 @@ fun QuizDetailRoute(
         onRetry = viewModel::retry,
         onStartQuiz = onStartQuiz,
         onToggleFavorite = viewModel::toggleFavorite,
+        onQuizClick = onQuizClick,
         modifier = modifier,
     )
 }
@@ -96,6 +109,7 @@ fun QuizDetailScreen(
     onRetry: () -> Unit,
     onStartQuiz: () -> Unit,
     onToggleFavorite: () -> Unit,
+    onQuizClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -144,6 +158,8 @@ fun QuizDetailScreen(
                         isShared = entryPoint == QuizEntryPoint.DEEP_LINK,
                         onStartQuiz = onStartQuiz,
                         onToggleFavorite = onToggleFavorite,
+                        similarQuizzes = state.similarQuizzes,
+                        onQuizClick = onQuizClick,
                     )
                 }
             }
@@ -158,6 +174,8 @@ private fun QuizDetailContent(
     isShared: Boolean,
     onStartQuiz: () -> Unit,
     onToggleFavorite: () -> Unit,
+    similarQuizzes: List<QuizPreviewUiModel>,
+    onQuizClick: (String) -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -234,6 +252,24 @@ private fun QuizDetailContent(
             leadingIcon = VibeIcons.Play,
             modifier = Modifier.fillMaxWidth(),
         )
+        if (similarQuizzes.isNotEmpty()) {
+            Text(text = stringResource(R.string.similar_quizzes), style = MaterialTheme.typography.headlineSmall)
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(VibeSpacing.md)) {
+                items(similarQuizzes, key = { it.id }) { item ->
+                    QuizPreviewCard(
+                        emoji = item.emoji.asString(),
+                        category = item.category.asString(),
+                        title = item.title,
+                        description = item.description,
+                        metadata = quizMetadata(item.questionCount, item.estimatedMinutes),
+                        popularity = null,
+                        reason = stringResource(R.string.reason_similar_category),
+                        onClick = { onQuizClick(item.id) },
+                        modifier = Modifier.width(300.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -249,6 +285,7 @@ private fun QuizDetailPreview() {
             onRetry = {},
             onStartQuiz = {},
             onToggleFavorite = {},
+            onQuizClick = {},
         )
     }
 }

@@ -32,8 +32,9 @@ import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.core.ui.asString
 import com.dangtho.quizeme.domain.model.QuizCategory
-import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
-import com.dangtho.quizeme.domain.usecase.*
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.GetDiscoveryHomeUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
@@ -46,23 +47,14 @@ import com.dangtho.quizeme.presentation.home.component.SectionHeader
 
 @Composable
 fun HomeRoute(
-    getQuizzes: GetQuizzesUseCase,
-    getFeatured: GetFeaturedQuizzesUseCase,
-    getTrending: GetTrendingQuizzesUseCase,
-    getPopular: GetPopularQuizzesUseCase,
-    getNew: GetNewQuizzesUseCase,
-    getFavorites: GetFavoriteQuizzesUseCase,
-    getHistory: GetQuizHistoryUseCase,
+    getDiscoveryHome: GetDiscoveryHomeUseCase,
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
     onQuizClick: (String) -> Unit,
     onCategoryClick: (QuizCategory) -> Unit,
     onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(
-        getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites, getHistory,
-        addFavorite, removeFavorite,
-    )),
+    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(getDiscoveryHome, addFavorite, removeFavorite)),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
@@ -136,11 +128,6 @@ private fun HomeContent(
     onToggleFavorite: (String, Boolean) -> Unit,
 ) {
     val featured = content.featuredQuiz
-    val trendingTitle = stringResource(R.string.trending_quizzes)
-    val popularTitle = stringResource(R.string.popular_quizzes)
-    val newTitle = stringResource(R.string.new_quizzes)
-    val favoritesTitle = stringResource(R.string.your_favorites)
-    val recentlyPlayedTitle = stringResource(R.string.recently_played)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = VibeSpacing.xl, bottom = VibeSpacing.xxl),
@@ -177,6 +164,30 @@ private fun HomeContent(
                 onClick = { onQuizClick(featured.id) },
             )
         }
+        content.sections.forEach { section ->
+            item(key = "${section.id}_header") {
+                val title = section.anchorCategory?.let { category ->
+                    stringResource(R.string.discovery_because_you_liked, category.asString())
+                } ?: section.title.asString()
+                SectionHeader(title = title)
+            }
+            item(key = "${section.id}_items") {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(VibeSpacing.md),
+                ) {
+                    items(section.items, key = { "${section.id}_${it.quiz.id}" }) { item ->
+                        DiscoveryQuizCard(
+                            quiz = item.quiz,
+                            reason = item.reason?.asString(),
+                            onQuizClick = onQuizClick,
+                            onToggleFavorite = onToggleFavorite,
+                            modifier = Modifier.widthIn(min = 280.dp, max = 320.dp),
+                        )
+                    }
+                }
+            }
+        }
         item(key = "categories_header") {
             SectionHeader(title = stringResource(R.string.categories))
         }
@@ -195,28 +206,23 @@ private fun HomeContent(
                 }
             }
         }
-        fun section(key: String, title: String, quizzes: List<QuizPreviewUiModel>) {
-            item(key = "${key}_header") { SectionHeader(title = title) }
-            items(quizzes, key = { "${key}_${it.id}" }) { quiz -> DiscoveryQuizCard(quiz, onQuizClick, onToggleFavorite) }
-        }
-        if (content.recentlyPlayedQuizzes.isNotEmpty()) {
-            section("recent", recentlyPlayedTitle, content.recentlyPlayedQuizzes)
-        }
-        section("trending", trendingTitle, content.trendingQuizzes)
-        section("popular", popularTitle, content.popularQuizzes)
-        section("new", newTitle, content.newQuizzes)
-        if (content.favoriteQuizzes.isNotEmpty()) {
-            section("favorites", favoritesTitle, content.favoriteQuizzes)
-        }
     }
 }
 
 @Composable
-private fun DiscoveryQuizCard(quiz: QuizPreviewUiModel, onQuizClick: (String) -> Unit, onToggleFavorite: (String, Boolean) -> Unit) {
+private fun DiscoveryQuizCard(
+    quiz: QuizPreviewUiModel,
+    reason: String?,
+    onQuizClick: (String) -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     QuizPreviewCard(
         quiz.emoji.asString(), quiz.category.asString(), quiz.title, quiz.description,
         quizMetadata(quiz.questionCount, quiz.estimatedMinutes), null, { onQuizClick(quiz.id) },
         isFavorite = quiz.isFavorite, onFavoriteClick = { onToggleFavorite(quiz.id, quiz.isFavorite) },
+        modifier = modifier,
+        reason = reason,
         addFavoriteDescription = stringResource(R.string.add_to_favorites),
         removeFavoriteDescription = stringResource(R.string.remove_from_favorites),
     )
@@ -231,11 +237,7 @@ private fun HomeScreenPreview() {
                 HomeContentUiModel(
                     featuredQuiz = PreviewCatalogData.quiz,
                     categories = catalogCategories(),
-                    trendingQuizzes = listOf(PreviewCatalogData.quiz),
-                    popularQuizzes = listOf(PreviewCatalogData.quiz),
-                    newQuizzes = listOf(PreviewCatalogData.quiz),
-                    favoriteQuizzes = emptyList(),
-                    recentlyPlayedQuizzes = emptyList(),
+                    sections = emptyList(),
                 ),
             ),
             onCategoryClick = {},

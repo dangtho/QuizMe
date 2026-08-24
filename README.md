@@ -5,7 +5,18 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 9 — Content Expansion + CMS-ready Architecture is implemented:
+Phase 10 — Advanced Discovery + Personalized Recommendation is implemented:
+
+- Personalized Home sections built from pure Domain `DiscoverySection` models
+- Deterministic `RecommendationEngine` with centralized, documented weights
+- Local category affinity from bounded opens, completions, favorites, and explicit searches
+- Recency buckets, completed-item penalty, category diversity, and 20% exploration
+- “✨ Dành cho bạn” after two meaningful interactions, with new-user fallbacks before that threshold
+- Explainable “Vì bạn thích…”, Continue/restart, Recently Viewed/Played, local Trending, New, and Favorites sections
+- Similar quiz cards on Quiz Detail and Result using category plus shared tags
+- Preferences DataStore persistence for at most 50 aggregate signals; no event log or cloud sync
+- Search relevance, deep links, sharing, Room favorites, and immutable history remain independent
+- Fully offline operation with hidden/deleted content filtering and non-blocking recommendation failures
 
 - Manifest-driven Vietnamese content under `data/src/main/assets/content/vi/`
 - 20 quizzes across 10 categories, with 145 questions
@@ -56,7 +67,8 @@ Phase 9 — Content Expansion + CMS-ready Architecture is implemented:
 - Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
 Verified HTTPS App Links, backend/CMS delivery, cloud sync, analytics,
-authentication, notifications, and Phase 10 recommendations remain intentionally deferred.
+authentication, notifications, AI/ML, global popularity, and Phase 11
+gamification remain intentionally deferred.
 
 ## Architecture
 
@@ -90,6 +102,11 @@ Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
 ```text
+Local signals + Catalog + History/Favorites → RecommendationEngine
+→ DiscoverySection → Home/Detail/Result
+```
+
+```text
 :app      -> :features, :data, :core
 :features -> :domain, :core
 :data     -> :domain
@@ -101,7 +118,8 @@ Domain has no Android, Compose, resource, JSON DTO, or persistence dependency.
 See `docs/architecture/architecture.md`, `docs/content.md`, `docs/content-authoring.md`,
 `docs/content-schema.md`, `docs/content-validation.md`, `docs/quiz-flow.md`,
 `docs/sharing.md`, `docs/deep-links.md`, `docs/onboarding.md`, and
-`docs/viral-loop.md` for details.
+`docs/viral-loop.md`, `docs/recommendation.md`, and
+`docs/discovery-architecture.md` for details.
 
 ## Local catalog
 

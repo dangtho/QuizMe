@@ -11,6 +11,10 @@ import com.dangtho.quizeme.testing.FakeFavoriteRepository
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizOpenedUseCase
+import com.dangtho.quizeme.domain.engine.RecommendationEngine
+import com.dangtho.quizeme.testing.FakeDiscoveryRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -26,18 +30,25 @@ class QuizDetailViewModelTest {
     @Test
     fun validQuiz_exposesDetailContent() = runTest(dispatcherRule.dispatcher) {
         val repository = FakeQuizRepository(
+            quizzesResult = QuizCatalogResult.Success(listOf(quizDetailFixture().quiz)),
             detailResult = QuizCatalogResult.Success(quizDetailFixture()),
         )
+        val discovery = FakeDiscoveryRepository()
         val viewModel = QuizDetailViewModel(
             "quiz.developer.001",
             GetQuizByIdUseCase(repository),
             AddFavoriteQuizUseCase(FakeFavoriteRepository()),
             RemoveFavoriteQuizUseCase(FakeFavoriteRepository()),
             IsQuizFavoriteUseCase(FakeFavoriteRepository()),
+            GetSimilarQuizzesUseCase(repository, RecommendationEngine()),
+            RecordQuizOpenedUseCase(discovery),
         )
         testScheduler.advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value is QuizDetailUiState.Content)
+        viewModel.retry()
+        testScheduler.advanceUntilIdle()
+        assertEquals(1, discovery.signals.value.single().openedCount)
     }
 
     @Test
@@ -53,6 +64,8 @@ class QuizDetailViewModelTest {
             AddFavoriteQuizUseCase(favorites),
             RemoveFavoriteQuizUseCase(favorites),
             IsQuizFavoriteUseCase(favorites),
+            GetSimilarQuizzesUseCase(repository, RecommendationEngine()),
+            RecordQuizOpenedUseCase(FakeDiscoveryRepository()),
         )
         testScheduler.advanceUntilIdle()
 
@@ -62,12 +75,15 @@ class QuizDetailViewModelTest {
     @Test
     fun blankNavigationArgument_exposesNotFoundWithoutCallingDomain() =
         runTest(dispatcherRule.dispatcher) {
+            val repository = FakeQuizRepository()
             val viewModel = QuizDetailViewModel(
                 " ",
-                GetQuizByIdUseCase(FakeQuizRepository()),
+                GetQuizByIdUseCase(repository),
                 AddFavoriteQuizUseCase(FakeFavoriteRepository()),
                 RemoveFavoriteQuizUseCase(FakeFavoriteRepository()),
                 IsQuizFavoriteUseCase(FakeFavoriteRepository()),
+                GetSimilarQuizzesUseCase(repository, RecommendationEngine()),
+                RecordQuizOpenedUseCase(FakeDiscoveryRepository()),
             )
             testScheduler.advanceUntilIdle()
 

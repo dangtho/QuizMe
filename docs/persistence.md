@@ -10,6 +10,12 @@ Phase 8 additionally stores one non-sensitive `has_completed_onboarding` Boolean
 in Preferences DataStore. It is separate from Room because it is simple app
 configuration, and it is never accessed directly from a Composable.
 
+Phase 10 stores at most 50 aggregated discovery signals in a separate
+Preferences DataStore snapshot. Each stable quiz ID has bounded open,
+completion, and search counts; current favorite state; and interaction
+timestamps. It is not an event log and contains no answers, result profiles,
+queries, contacts, location, or device fingerprint.
+
 ## Runtime boundary
 
 ```text

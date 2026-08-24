@@ -4,6 +4,8 @@ import com.dangtho.quizeme.domain.model.QuizCatalogError
 import com.dangtho.quizeme.domain.model.QuizCatalogResult
 import com.dangtho.quizeme.domain.model.QuizId
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
+import com.dangtho.quizeme.testing.FakeDiscoveryRepository
 import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizDetailFixture
@@ -187,6 +189,7 @@ class QuizPlayerViewModelTest {
     ): QuizPlayerViewModel = QuizPlayerViewModel(
         quizId = id,
         getQuizById = GetQuizByIdUseCase(repository),
+        recordQuizCompleted = RecordQuizCompletedUseCase(FakeDiscoveryRepository()),
         now = { fixedTime },
     )
 

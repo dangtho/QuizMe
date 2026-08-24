@@ -12,6 +12,8 @@ import com.dangtho.quizeme.domain.usecase.DeleteQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.GeneratePersonalityResultUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.engine.RecommendationEngine
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
@@ -145,6 +147,7 @@ class ResultViewModelTest {
         addFavorite = AddFavoriteQuizUseCase(favoriteRepository),
         removeFavorite = RemoveFavoriteQuizUseCase(favoriteRepository),
         isFavorite = IsQuizFavoriteUseCase(favoriteRepository),
+        getSimilarQuizzes = GetSimilarQuizzesUseCase(quizRepository, RecommendationEngine()),
         resultIdFactory = { ResultId("result-fixed") },
     )
 
@@ -165,6 +168,7 @@ class ResultViewModelTest {
         addFavorite = AddFavoriteQuizUseCase(favoriteRepository),
         removeFavorite = RemoveFavoriteQuizUseCase(favoriteRepository),
         isFavorite = IsQuizFavoriteUseCase(favoriteRepository),
+        getSimilarQuizzes = GetSimilarQuizzesUseCase(quizRepository, RecommendationEngine()),
         resultIdFactory = { ResultId("unused") },
     )
 

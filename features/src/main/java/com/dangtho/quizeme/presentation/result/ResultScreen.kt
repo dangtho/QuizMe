@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -40,6 +43,7 @@ import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.common.FavoriteButton
 import com.dangtho.quizeme.presentation.result.component.DimensionScoreCard
@@ -48,6 +52,9 @@ import com.dangtho.quizeme.presentation.result.component.ResultActionButtons
 import com.dangtho.quizeme.presentation.result.component.ResultHeader
 import com.dangtho.quizeme.presentation.result.component.StrengthList
 import com.dangtho.quizeme.presentation.result.component.WeaknessList
+import com.dangtho.quizeme.presentation.home.component.QuizPreviewCard
+import com.dangtho.quizeme.presentation.catalog.component.quizMetadata
+import com.dangtho.quizeme.core.ui.asString
 
 @Composable
 fun ResultRoute(
@@ -60,10 +67,12 @@ fun ResultRoute(
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
     isFavorite: IsQuizFavoriteUseCase,
+    getSimilarQuizzes: GetSimilarQuizzesUseCase,
     onBack: () -> Unit,
     onPlayAgain: (String) -> Unit,
     onViewHistory: () -> Unit,
     onShareResult: (String) -> Unit,
+    onRecommendedQuiz: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ResultViewModel = viewModel(
@@ -77,6 +86,7 @@ fun ResultRoute(
             addFavorite,
             removeFavorite,
             isFavorite,
+            getSimilarQuizzes,
         ),
     ),
 ) {
@@ -109,6 +119,7 @@ fun ResultRoute(
         },
         onToggleFavorite = viewModel::toggleFavorite,
         onDelete = viewModel::delete,
+        onRecommendedQuiz = onRecommendedQuiz,
         modifier = modifier,
     )
 }
@@ -123,6 +134,7 @@ fun ResultScreen(
     onShare: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
+    onRecommendedQuiz: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(
@@ -167,6 +179,7 @@ fun ResultScreen(
                         onShare = onShare,
                         onToggleFavorite = onToggleFavorite,
                         onDelete = onDelete,
+                        onRecommendedQuiz = onRecommendedQuiz,
                     )
                 }
             }
@@ -182,6 +195,7 @@ private fun ResultContent(
     onShare: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
+    onRecommendedQuiz: (String) -> Unit,
 ) {
     val result = state.result
     Column(
@@ -240,6 +254,27 @@ private fun ResultContent(
             onPlayAgain = onPlayAgain,
             onViewHistory = onViewHistory,
         )
+        if (state.recommendations.isNotEmpty()) {
+            androidx.compose.material3.Text(
+                text = stringResource(R.string.result_try_another),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(VibeSpacing.md)) {
+                items(state.recommendations, key = { it.id }) { quiz ->
+                    QuizPreviewCard(
+                        emoji = quiz.emoji.asString(),
+                        category = quiz.category.asString(),
+                        title = quiz.title,
+                        description = quiz.description,
+                        metadata = quizMetadata(quiz.questionCount, quiz.estimatedMinutes),
+                        popularity = null,
+                        reason = stringResource(R.string.reason_similar_category),
+                        onClick = { onRecommendedQuiz(quiz.id) },
+                        modifier = Modifier.width(300.dp),
+                    )
+                }
+            }
+        }
         if (state.isHistorical) {
             com.dangtho.quizeme.core.designsystem.component.VibeTextButton(
                 text = stringResource(R.string.delete_result),

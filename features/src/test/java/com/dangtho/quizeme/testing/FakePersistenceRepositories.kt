@@ -16,6 +16,9 @@ import com.dangtho.quizeme.domain.model.HistoricalProfileSnapshot
 import com.dangtho.quizeme.domain.model.PersonalityDimensionId
 import com.dangtho.quizeme.domain.model.PersonalityProfileId
 import java.time.Instant
+import com.dangtho.quizeme.domain.model.QuizCategory
+import com.dangtho.quizeme.domain.model.UserDiscoverySignal
+import com.dangtho.quizeme.domain.repository.DiscoveryRepository
 
 fun historyFixture(
     resultId: String = "result-1",
@@ -107,4 +110,38 @@ class FakeTransientShareResultRepository : TransientShareResultRepository {
     }
 
     override suspend fun get(resultId: ResultId): QuizResultHistory? = results[resultId]
+}
+
+class FakeDiscoveryRepository(
+    initialSignals: List<UserDiscoverySignal> = emptyList(),
+) : DiscoveryRepository {
+    val signals = MutableStateFlow(initialSignals)
+
+    override fun observeSignals(): Flow<List<UserDiscoverySignal>> = signals
+
+    override suspend fun recordQuizOpened(quizId: QuizId, category: QuizCategory, at: Instant) {
+        update(quizId, category) { it.copy(openedCount = it.openedCount + 1, lastOpenedAt = at) }
+    }
+
+    override suspend fun recordQuizCompleted(quizId: QuizId, category: QuizCategory, at: Instant) {
+        update(quizId, category) { it.copy(completedCount = it.completedCount + 1, lastCompletedAt = at) }
+    }
+
+    override suspend fun setFavorite(quizId: QuizId, category: QuizCategory, favorite: Boolean, at: Instant) {
+        update(quizId, category) { it.copy(isFavorite = favorite, favoriteChangedAt = at) }
+    }
+
+    override suspend fun recordSearchInteraction(quizId: QuizId, category: QuizCategory, at: Instant) {
+        update(quizId, category) { it.copy(searchCount = it.searchCount + 1, lastSearchedAt = at) }
+    }
+
+    private fun update(
+        id: QuizId,
+        category: QuizCategory,
+        transform: (UserDiscoverySignal) -> UserDiscoverySignal,
+    ) {
+        val current = signals.value.associateBy(UserDiscoverySignal::quizId).toMutableMap()
+        current[id] = transform(current[id] ?: UserDiscoverySignal(id, category))
+        signals.value = current.values.toList()
+    }
 }

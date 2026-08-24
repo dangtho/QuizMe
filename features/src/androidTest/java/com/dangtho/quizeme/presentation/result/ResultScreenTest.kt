@@ -14,6 +14,7 @@ import com.dangtho.quizeme.domain.model.PersonalityProfile
 import com.dangtho.quizeme.domain.model.PersonalityProfileId
 import com.dangtho.quizeme.domain.model.PersonalityResult
 import com.dangtho.quizeme.domain.model.QuizId
+import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import java.time.Instant
 import org.junit.Rule
 import org.junit.Test
@@ -35,6 +36,7 @@ class ResultScreenTest {
                     onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
+                    onRecommendedQuiz = {},
                 )
             }
         }
@@ -45,6 +47,7 @@ class ResultScreenTest {
         composeRule.onNodeWithText("Play Again").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Share your vibe").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("View History").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Thử thêm một quiz khác").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -60,6 +63,7 @@ class ResultScreenTest {
                     onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
+                    onRecommendedQuiz = {},
                 )
             }
         }
@@ -80,6 +84,7 @@ class ResultScreenTest {
                     onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
+                    onRecommendedQuiz = {},
                 )
             }
         }
@@ -110,5 +115,6 @@ class ResultScreenTest {
         shareResultId = com.dangtho.quizeme.domain.model.ResultId("share-result"),
         isFavorite = false,
         isHistorical = false,
+        recommendations = listOf(PreviewCatalogData.quiz),
     )
 }

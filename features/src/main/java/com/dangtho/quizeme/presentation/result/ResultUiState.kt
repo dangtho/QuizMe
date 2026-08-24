@@ -3,6 +3,7 @@ package com.dangtho.quizeme.presentation.result
 import androidx.compose.runtime.Immutable
 import com.dangtho.quizeme.domain.model.PersonalityResult
 import com.dangtho.quizeme.domain.model.ResultId
+import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
 
 sealed interface ResultUiState {
     data object Loading : ResultUiState
@@ -15,6 +16,7 @@ sealed interface ResultUiState {
         val shareResultId: ResultId,
         val isFavorite: Boolean?,
         val isHistorical: Boolean,
+        val recommendations: List<QuizPreviewUiModel> = emptyList(),
     ) : ResultUiState
 
     data object Error : ResultUiState

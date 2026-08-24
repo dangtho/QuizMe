@@ -6,6 +6,7 @@ import com.dangtho.quizeme.data.local.ManifestContentLoader
 import com.dangtho.quizeme.data.repository.QuizRepositoryImpl
 import com.dangtho.quizeme.data.repository.InMemoryShareResultRepository
 import com.dangtho.quizeme.data.preferences.DataStoreOnboardingRepository
+import com.dangtho.quizeme.data.preferences.DataStoreDiscoveryRepository
 import com.dangtho.quizeme.data.local.database.VibeCheckLocalPersistence
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.ClearQuizHistoryUseCase
@@ -48,6 +49,13 @@ import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardGenerator
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSaver
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSharer
 import com.dangtho.quizeme.features.R
+import com.dangtho.quizeme.domain.engine.RecommendationEngine
+import com.dangtho.quizeme.domain.usecase.GetDiscoveryHomeUseCase
+import com.dangtho.quizeme.domain.usecase.GetRecommendationsUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizOpenedUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
+import com.dangtho.quizeme.domain.usecase.RecordSearchInteractionUseCase
 
 class VibeCheckContainer(context: Context) {
     private val quizRepository = QuizRepositoryImpl(
@@ -61,6 +69,8 @@ class VibeCheckContainer(context: Context) {
     private val recentSearchRepository = persistence.recentSearches
     private val transientShareResultRepository = InMemoryShareResultRepository()
     private val onboardingRepository = DataStoreOnboardingRepository(context)
+    private val discoveryRepository = DataStoreDiscoveryRepository(context)
+    private val recommendationEngine = RecommendationEngine()
     val deepLinkParser = DeepLinkParser()
     val deepLinkBuilder = DeepLinkBuilder()
 
@@ -80,8 +90,8 @@ class VibeCheckContainer(context: Context) {
     val clearQuizHistory = ClearQuizHistoryUseCase(resultRepository)
     val getResultCount = GetResultCountUseCase(resultRepository)
     val getPlayedQuizCount = GetPlayedQuizCountUseCase(resultRepository)
-    val addFavoriteQuiz = AddFavoriteQuizUseCase(favoriteRepository)
-    val removeFavoriteQuiz = RemoveFavoriteQuizUseCase(favoriteRepository)
+    val addFavoriteQuiz = AddFavoriteQuizUseCase(favoriteRepository, discoveryRepository, quizRepository)
+    val removeFavoriteQuiz = RemoveFavoriteQuizUseCase(favoriteRepository, discoveryRepository, quizRepository)
     val isQuizFavorite = IsQuizFavoriteUseCase(favoriteRepository)
     val getFavoriteQuizzes = GetFavoriteQuizzesUseCase(favoriteRepository)
     val getFavoriteCount = GetFavoriteCountUseCase(favoriteRepository)
@@ -91,6 +101,16 @@ class VibeCheckContainer(context: Context) {
     val clearRecentSearches = ClearRecentSearchesUseCase(recentSearchRepository)
     val observeOnboardingCompleted = ObserveOnboardingCompletedUseCase(onboardingRepository)
     val completeOnboarding = CompleteOnboardingUseCase(onboardingRepository)
+    val getDiscoveryHome = GetDiscoveryHomeUseCase(
+        quizRepository, discoveryRepository, favoriteRepository, resultRepository, recommendationEngine,
+    )
+    val getRecommendations = GetRecommendationsUseCase(
+        quizRepository, discoveryRepository, favoriteRepository, recommendationEngine,
+    )
+    val getSimilarQuizzes = GetSimilarQuizzesUseCase(quizRepository, recommendationEngine)
+    val recordQuizOpened = RecordQuizOpenedUseCase(discoveryRepository)
+    val recordQuizCompleted = RecordQuizCompletedUseCase(discoveryRepository)
+    val recordSearchInteraction = RecordSearchInteractionUseCase(discoveryRepository)
     val cacheTransientShareResult = CacheTransientShareResultUseCase(transientShareResultRepository)
     val getShareableResultById = GetShareableResultByIdUseCase(
         resultRepository,

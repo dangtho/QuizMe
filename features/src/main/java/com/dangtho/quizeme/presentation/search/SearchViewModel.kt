@@ -29,6 +29,7 @@ class SearchViewModel(
     private val getFavorites: GetFavoriteQuizzesUseCase,
     private val addFavorite: AddFavoriteQuizUseCase,
     private val removeFavorite: RemoveFavoriteQuizUseCase,
+    private val recordSearchInteraction: RecordSearchInteractionUseCase,
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query = _query.asStateFlow()
@@ -46,7 +47,15 @@ class SearchViewModel(
     fun selectCategory(value: QuizCategory?) { category.value = value }
     fun selectSort(value: QuizSort) { sort.value = value }
     fun retry() = load()
-    fun submitSearch() { viewModelScope.launch { saveRecentSearch(_query.value) } }
+    fun submitSearch() {
+        viewModelScope.launch {
+            val submittedQuery = _query.value
+            saveRecentSearch(submittedQuery)
+            if (submittedQuery.isBlank() && category.value == null) return@launch
+            val topMatch = searchQuizzes(catalog, submittedQuery, QuizFilter(category.value), QuizSort.Relevance).firstOrNull()
+            if (topMatch != null) recordSearchInteraction(topMatch)
+        }
+    }
     fun useRecent(value: String) { _query.value = value; submitSearch() }
     fun removeRecent(value: String) { viewModelScope.launch { removeRecentSearch(value) } }
     fun clearRecent() { viewModelScope.launch { clearRecentSearches() } }
@@ -93,11 +102,13 @@ class SearchViewModel(
             removeRecentSearch: RemoveRecentSearchUseCase, clearRecentSearches: ClearRecentSearchesUseCase,
             getFavorites: GetFavoriteQuizzesUseCase, addFavorite: AddFavoriteQuizUseCase,
             removeFavorite: RemoveFavoriteQuizUseCase,
+            recordSearchInteraction: RecordSearchInteractionUseCase,
         ) = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T = SearchViewModel(
                 getQuizzes, searchQuizzes, getRecentSearches, saveRecentSearch,
                 removeRecentSearch, clearRecentSearches, getFavorites, addFavorite, removeFavorite,
+                recordSearchInteraction,
             ) as T
         }
     }

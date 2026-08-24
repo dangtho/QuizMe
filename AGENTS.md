@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 9 — Content Expansion and CMS-ready Architecture.
+The current implementation is Phase 10 — Advanced Discovery and Personalized Recommendation.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -245,3 +245,26 @@ Use `.codex/workflows/feature.md` for features and
 - `schemaVersion` describes JSON compatibility; `contentVersion` describes the editorial release. Never conflate them.
 - Content icon, image, and theme values are stable semantic IDs resolved by presentation; content cannot inject Android resource names or arbitrary colors.
 - Do not implement a backend CMS, remote content delivery, cloud cache, authentication, or remote configuration in Phase 9.
+
+## Recommendation rules
+
+- Recommendation scoring, category affinity, recency, diversity, exploration, and filtering belong in Domain; UI never calculates scores.
+- `RecommendationEngine` remains deterministic, Android-free, framework-free, and directly unit-testable.
+- Do not add AI, machine learning, a network recommendation service, remote analytics, or global popularity claims without an explicit future requirement.
+- Search relevance is authoritative and must never be overridden by personalization.
+- Every personalized item carries an explainable reason; internal numeric scores never appear in UI.
+- Discovery data is privacy-friendly, local, aggregate, bounded, and contains no sensitive personal information.
+- Room History and Favorites remain their existing sources of truth; do not create duplicate history or favorite storage.
+- Deep-link routing and share-link generation remain independent from recommendations and always target the exact stable quiz ID.
+- Recommendation or signal-write failures must not break Home, Quiz Detail, quiz completion, Result, search, favorites, sharing, or deep links.
+- New users receive useful Featured, Trending, New, Categories, and Explore fallbacks without a false personalized label.
+- Apply deterministic category diversity and exploration to avoid recommendation echo chambers.
+- New published content participates automatically through repository output; never hard-code quiz-specific recommendations.
+- Hidden, archived, deleted, missing, and invalid content never appears in active recommendations.
+- Record meaningful navigation and completion events once, never from Compose recomposition.
+- Persist aggregate signals rather than an ever-growing event log, and bound retained quiz IDs.
+- Use stable quiz IDs for every signal and recommendation.
+- Use entertainment wording such as “For You” or “Bạn có thể thích”; never claim psychological understanding.
+- Local Trending describes bundled/local prominence, not real-time or global user activity.
+- Do not collect contacts, location, messages, device fingerprints, social graph, or precise financial information.
+- Do not implement Phase 11 gamification without an explicit request.

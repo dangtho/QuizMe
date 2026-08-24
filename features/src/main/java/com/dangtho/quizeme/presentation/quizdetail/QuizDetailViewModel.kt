@@ -13,8 +13,11 @@ import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizOpenedUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.toUiModel
+import com.dangtho.quizeme.presentation.catalog.toPreviewUiModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -32,12 +35,15 @@ class QuizDetailViewModel(
     private val addFavorite: AddFavoriteQuizUseCase,
     private val removeFavorite: RemoveFavoriteQuizUseCase,
     private val isFavorite: IsQuizFavoriteUseCase,
+    private val getSimilarQuizzes: GetSimilarQuizzesUseCase,
+    private val recordQuizOpened: RecordQuizOpenedUseCase,
     private val now: () -> Instant = Instant::now,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<QuizDetailUiState>(QuizDetailUiState.Loading)
     val uiState: StateFlow<QuizDetailUiState> = _uiState.asStateFlow()
     private var loadJob: Job? = null
     private var favoriteJob: Job? = null
+    private var hasRecordedOpen = false
     private val effectChannel = Channel<QuizDetailEffect>(Channel.BUFFERED)
     val effects: Flow<QuizDetailEffect> = effectChannel.receiveAsFlow()
 
@@ -74,7 +80,15 @@ class QuizDetailViewModel(
             _uiState.value = when (val result = getQuizById(QuizId(quizId))) {
                 is QuizCatalogResult.Success -> {
                     observeFavorite(result.value.quiz.id)
-                    QuizDetailUiState.Content(result.value.toUiModel())
+                    if (!hasRecordedOpen) {
+                        recordQuizOpened(result.value.quiz, now())
+                        hasRecordedOpen = true
+                    }
+                    val similar = when (val recommendations = getSimilarQuizzes(result.value.quiz.id)) {
+                        is QuizCatalogResult.Success -> recommendations.value.map { it.toPreviewUiModel() }
+                        is QuizCatalogResult.Failure -> emptyList()
+                    }
+                    QuizDetailUiState.Content(result.value.toUiModel(), similarQuizzes = similar)
                 }
                 is QuizCatalogResult.Failure -> when (result.error) {
                     is QuizCatalogError.QuizNotFound -> QuizDetailUiState.NotFound
@@ -104,6 +118,8 @@ class QuizDetailViewModel(
             addFavorite: AddFavoriteQuizUseCase,
             removeFavorite: RemoveFavoriteQuizUseCase,
             isFavorite: IsQuizFavoriteUseCase,
+            getSimilarQuizzes: GetSimilarQuizzesUseCase,
+            recordQuizOpened: RecordQuizOpenedUseCase,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -114,6 +130,8 @@ class QuizDetailViewModel(
                     addFavorite,
                     removeFavorite,
                     isFavorite,
+                    getSimilarQuizzes,
+                    recordQuizOpened,
                 ) as T
             }
         }

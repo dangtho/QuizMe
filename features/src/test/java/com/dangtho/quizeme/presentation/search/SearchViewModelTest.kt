@@ -19,11 +19,13 @@ class SearchViewModelTest {
     @Test fun idleSearchSuccessEmptyAndRecentSearchAreReactive() = runTest(dispatcherRule.dispatcher) {
         val recent = FakeRecentRepository()
         val favorites = FakeFavoriteRepository()
+        val discovery = FakeDiscoveryRepository()
         val viewModel = SearchViewModel(
             GetQuizzesUseCase(FakeQuizRepository(QuizCatalogResult.Success(listOf(quizFixture())))),
             SearchQuizzesUseCase(), GetRecentSearchesUseCase(recent), SaveRecentSearchUseCase(recent),
             RemoveRecentSearchUseCase(recent), ClearRecentSearchesUseCase(recent),
             GetFavoriteQuizzesUseCase(favorites), AddFavoriteQuizUseCase(favorites), RemoveFavoriteQuizUseCase(favorites),
+            RecordSearchInteractionUseCase(discovery),
         )
         testScheduler.advanceUntilIdle()
         assertTrue(viewModel.uiState.value is SearchUiState.Idle)
@@ -32,6 +34,7 @@ class SearchViewModelTest {
         assertEquals("quiz.developer.001", (viewModel.uiState.value as SearchUiState.Success).results.single().id)
         viewModel.submitSearch(); testScheduler.advanceUntilIdle()
         assertEquals("developer", recent.values.value.single().normalizedQuery)
+        assertEquals(1, discovery.signals.value.single().searchCount)
         viewModel.updateQuery("missing"); testScheduler.advanceTimeBy(301); testScheduler.runCurrent()
         assertTrue(viewModel.uiState.value is SearchUiState.Empty)
     }
