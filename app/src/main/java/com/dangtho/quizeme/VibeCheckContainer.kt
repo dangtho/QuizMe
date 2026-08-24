@@ -4,6 +4,7 @@ import android.content.Context
 import com.dangtho.quizeme.data.local.AssetQuizContentReader
 import com.dangtho.quizeme.data.local.JsonQuizLocalDataSource
 import com.dangtho.quizeme.data.repository.QuizRepositoryImpl
+import com.dangtho.quizeme.data.repository.InMemoryShareResultRepository
 import com.dangtho.quizeme.data.local.database.VibeCheckLocalPersistence
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.ClearQuizHistoryUseCase
@@ -30,6 +31,18 @@ import com.dangtho.quizeme.domain.usecase.GetRecentSearchesUseCase
 import com.dangtho.quizeme.domain.usecase.SaveRecentSearchUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveRecentSearchUseCase
 import com.dangtho.quizeme.domain.usecase.ClearRecentSearchesUseCase
+import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
+import com.dangtho.quizeme.domain.usecase.GetShareableResultByIdUseCase
+import com.dangtho.quizeme.domain.usecase.ShareCardCopy
+import com.dangtho.quizeme.domain.usecase.ShareCardDataMapper
+import com.dangtho.quizeme.domain.usecase.ShareLinkProvider
+import com.dangtho.quizeme.domain.usecase.ShareTextGenerator
+import com.dangtho.quizeme.domain.usecase.ShareTextTemplate
+import com.dangtho.quizeme.presentation.share.ShareCardUiModelMapper
+import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardGenerator
+import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSaver
+import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSharer
+import com.dangtho.quizeme.features.R
 
 class VibeCheckContainer(context: Context) {
     private val quizRepository = QuizRepositoryImpl(
@@ -41,6 +54,7 @@ class VibeCheckContainer(context: Context) {
     private val resultRepository = persistence.quizResults
     private val favoriteRepository = persistence.favorites
     private val recentSearchRepository = persistence.recentSearches
+    private val transientShareResultRepository = InMemoryShareResultRepository()
 
     val getQuizzes = GetQuizzesUseCase(quizRepository)
     val getQuizById = GetQuizByIdUseCase(quizRepository)
@@ -67,4 +81,35 @@ class VibeCheckContainer(context: Context) {
     val saveRecentSearch = SaveRecentSearchUseCase(recentSearchRepository)
     val removeRecentSearch = RemoveRecentSearchUseCase(recentSearchRepository)
     val clearRecentSearches = ClearRecentSearchesUseCase(recentSearchRepository)
+    val cacheTransientShareResult = CacheTransientShareResultUseCase(transientShareResultRepository)
+    val getShareableResultById = GetShareableResultByIdUseCase(
+        resultRepository,
+        transientShareResultRepository,
+    )
+    val shareCardDataMapper = ShareCardDataMapper(
+        copy = ShareCardCopy(
+            branding = context.getString(R.string.share_branding),
+            callToAction = context.getString(R.string.share_card_cta),
+        ),
+        linkProvider = ShareLinkProvider { null },
+    )
+    val shareTextGenerator = ShareTextGenerator(
+        ShareTextTemplate(
+            introTemplate = context.getString(R.string.share_text_intro_template),
+            matchTemplate = context.getString(R.string.share_text_match_template),
+            callToAction = context.getString(R.string.share_text_cta),
+            fallbackEmoji = context.getString(R.string.emoji_sparkles),
+        ),
+    )
+    val shareCardUiModelMapper = ShareCardUiModelMapper(
+        fallbackEmoji = context.getString(R.string.emoji_sparkles),
+        matchTemplate = context.getString(R.string.share_card_match_template),
+        percentageTemplate = context.getString(R.string.share_card_percentage_template),
+    )
+    val shareCardGenerator = AndroidShareCardGenerator(context, shareCardUiModelMapper)
+    val shareCardSharer = AndroidShareCardSharer(
+        context,
+        chooserTitle = context.getString(R.string.share_chooser_title),
+    )
+    val shareCardSaver = AndroidShareCardSaver(context)
 }

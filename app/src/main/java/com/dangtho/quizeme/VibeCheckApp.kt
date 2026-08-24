@@ -39,6 +39,7 @@ fun VibeCheckApp(
                 onNavigateToSearch = appState::navigateToSearch,
                 onNavigateToCategory = appState::navigateToCategory,
                 onNavigateToResult = appState::navigateToResult,
+                onNavigateToShareResult = appState::navigateToShareResult,
                 onBack = appState.navController::popBackStack,
                 onShowMessage = { message ->
                     coroutineScope.launch {

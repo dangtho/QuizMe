@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 6 — Search, Discovery, and Quiz Catalog Experience.
+The current implementation is Phase 7 — Viral Sharing and Result Card Generator.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -208,3 +208,15 @@ Use `.codex/workflows/feature.md` for features and
 - Favorites remain repository/Room-backed across Home, Search, Category, Detail, and Favorites.
 - Discovery and recent searches work fully offline.
 - Featured, Popular, Trending, and New are content metadata; never hard-code quiz IDs or imply real analytics.
+
+## Sharing rules
+
+- Never access Android `Context` from Domain.
+- `ShareCardGenerator` must remain behind an abstraction; UI contains no image generation logic.
+- Share files use a narrowly configured `FileProvider`; never expose `file://` URIs.
+- Sharing and saving happen only after explicit user actions. Never upload results automatically.
+- Generated cards are deterministic and use immutable result snapshots.
+- Historical results always use persisted snapshots and never rerun scoring.
+- Share content must remain entertainment-only and make no medical or clinical claims.
+- The native Android Share Sheet is the default sharing mechanism.
+- Do not add platform-specific social SDKs without an explicit future requirement.

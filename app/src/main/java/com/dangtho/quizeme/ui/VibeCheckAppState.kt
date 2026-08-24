@@ -52,6 +52,10 @@ class VibeCheckAppState(
         navController.navigate(AppRoute.Result.create(resultId)) { launchSingleTop = true }
     }
 
+    fun navigateToShareResult(resultId: String) {
+        navController.navigate(AppRoute.ShareResult.create(resultId)) { launchSingleTop = true }
+    }
+
     suspend fun showSnackbar(message: String) {
         snackbarHostState.showSnackbar(message)
     }

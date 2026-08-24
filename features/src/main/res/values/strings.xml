@@ -137,6 +137,28 @@
     <string name="result_not_found_description">Maybe this result was deleted.</string>
     <string name="delete_result">Delete result</string>
     <string name="open_result">Open result</string>
+    <string name="share_your_vibe">Share your vibe</string>
+    <string name="share_result_title">Share your result</string>
+    <string name="share_card_heading">Your share card</string>
+    <string name="share_generating">Generating your share card…</string>
+    <string name="share_generation_failed_title">Couldn’t generate your card</string>
+    <string name="share_generation_failed_message">Please try again in a moment.</string>
+    <string name="share_action">Share</string>
+    <string name="share_save_image">Save Image</string>
+    <string name="share_sharing">Opening share options</string>
+    <string name="share_saving">Saving image</string>
+    <string name="share_failed">Could not share your result.</string>
+    <string name="share_save_failed">Could not save image.</string>
+    <string name="share_image_saved">Image saved</string>
+    <string name="share_preview_description">Share card for %1$s, %2$s</string>
+    <string name="share_branding" translatable="false">VibeCheck</string>
+    <string name="share_card_cta">Bạn thử xem mình là kiểu nào 😂</string>
+    <string name="share_card_match_template">{matchPercentage}% MATCH</string>
+    <string name="share_card_percentage_template">{percentage}%</string>
+    <string name="share_text_intro_template">{emoji} Tôi vừa làm quiz “{quizTitle}” trên VibeCheck và nhận được:</string>
+    <string name="share_text_match_template">{matchPercentage}% match!</string>
+    <string name="share_text_cta">Bạn thử xem mình thuộc kiểu nào nhé 😆</string>
+    <string name="share_chooser_title">Share your VibeCheck result</string>
 
     <string name="history_title">History</string>
     <string name="history_loading">Loading your results…</string>

@@ -52,6 +52,7 @@ import com.dangtho.quizeme.domain.usecase.DeleteQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.result.ResultSource
@@ -64,6 +65,7 @@ fun QuizPlayerRoute(
     getQuizById: GetQuizByIdUseCase,
     generateResult: GeneratePersonalityResultUseCase,
     saveResult: SaveQuizResultUseCase,
+    cacheTransientShareResult: CacheTransientShareResultUseCase,
     getResultById: GetQuizResultByIdUseCase,
     deleteResult: DeleteQuizResultUseCase,
     addFavorite: AddFavoriteQuizUseCase,
@@ -71,6 +73,7 @@ fun QuizPlayerRoute(
     isFavorite: IsQuizFavoriteUseCase,
     onExit: () -> Unit,
     onViewHistory: () -> Unit,
+    onShareResult: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: QuizPlayerViewModel = viewModel(
@@ -87,6 +90,7 @@ fun QuizPlayerRoute(
             source = ResultSource.New(completed.completion, completed.quizTitle),
             generateResult = generateResult,
             saveResult = saveResult,
+            cacheTransientShareResult = cacheTransientShareResult,
             getResultById = getResultById,
             deleteResult = deleteResult,
             addFavorite = addFavorite,
@@ -95,6 +99,7 @@ fun QuizPlayerRoute(
             onBack = onExit,
             onPlayAgain = { onExit() },
             onViewHistory = onViewHistory,
+            onShareResult = onShareResult,
             onShowMessage = onShowMessage,
             modifier = modifier,
         )

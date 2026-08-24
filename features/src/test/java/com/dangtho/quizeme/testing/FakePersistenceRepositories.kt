@@ -7,6 +7,7 @@ import com.dangtho.quizeme.domain.model.QuizResultHistory
 import com.dangtho.quizeme.domain.model.ResultId
 import com.dangtho.quizeme.domain.repository.FavoriteRepository
 import com.dangtho.quizeme.domain.repository.QuizResultRepository
+import com.dangtho.quizeme.domain.repository.TransientShareResultRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -96,4 +97,14 @@ class FakeFavoriteRepository(
         favorites.map { values -> values.any { it.quizId == quizId } }
     override fun getFavorites(): Flow<List<FavoriteQuiz>> = favorites
     override fun getFavoriteCount(): Flow<Int> = favorites.map { it.size }
+}
+
+class FakeTransientShareResultRepository : TransientShareResultRepository {
+    val results = mutableMapOf<ResultId, QuizResultHistory>()
+
+    override suspend fun put(result: QuizResultHistory) {
+        results[result.resultId] = result
+    }
+
+    override suspend fun get(resultId: ResultId): QuizResultHistory? = results[resultId]
 }

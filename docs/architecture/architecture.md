@@ -7,8 +7,9 @@ Phase 0 established physical Gradle boundaries, Phase 1 added the application
 shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
 generic in-memory Quiz Player, Phase 4 added pure scoring and result engines,
 and Phase 5 adds Room-backed Result History and Favorites without changing
-dependency direction.
-Phase 6 adds offline Search and Discovery while preserving the same boundaries.
+dependency direction. Phase 6 adds offline Search and Discovery, and Phase 7
+adds local result-card generation and native Android sharing while preserving
+the same boundaries.
 
 ```text
 Android composition root
@@ -215,10 +216,41 @@ LocalDataSource → Room`. They do not share or log user queries.
 - Data maps source representations into domain models.
 - Exceptions become explicit error states; they are never silently swallowed.
 
+## Result sharing flow
+
+```text
+Result / Historical Result
+  ↓ stable resultId
+ShareResult
+  ↓ immutable QuizResultHistory snapshot
+ShareCardData + ShareTextGenerator
+  ↓
+ShareCardGenerator abstraction
+  ↓ Android 1080 × 1350 PNG renderer
+cache/share_images/
+  ↓ FileProvider content:// URI
+  ├── Share Preview
+  ├── Native Android Share Sheet
+  └── MediaStore Pictures/VibeCheck
+```
+
+The domain share model contains no Bitmap, URI, Context, resource, or Compose
+type. Presentation limits the card to the five highest dimension percentages
+with stable source-order ties; the underlying result remains unchanged. Newly
+generated snapshots that fail Room persistence are retained in a bounded
+in-memory fallback so their stable result reference remains shareable during
+the current process. Historical sharing always resolves the stored snapshot
+and never reruns scoring.
+
+Android generation, FileProvider URI creation, native sharing, and MediaStore
+saving are behind presentation-facing abstractions. The generated card uses a
+fixed VibeCheck light palette, so its appearance does not change with system
+theme; Share Preview itself continues to follow Light, Dark, or System mode.
+
 ## Decisions deferred
 
-Dependency-injection framework, HTTP client, backend/cloud sync, sharing, and
-authentication remain deferred. Room is the approved Phase 5 local database.
+Dependency-injection framework, HTTP client, backend/cloud sync, production
+deep links, and authentication remain deferred. Room is the approved Phase 5 local database.
 Kotlinx Serialization serves catalog JSON and internal snapshot columns without
 introducing another serializer.
 

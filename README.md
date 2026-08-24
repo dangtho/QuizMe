@@ -5,7 +5,7 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 6 — Search, Discovery, and Quiz Catalog Experience is implemented:
+Phase 7 — Viral Sharing + Result Card Generator is implemented:
 
 - Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
 - 12 quizzes, 6 categories, and 65 questions
@@ -23,7 +23,14 @@ Phase 6 — Search, Discovery, and Quiz Catalog Experience is implemented:
 - Content-defined ranges, rules, profiles, weighted matching, tie-breaking, and fallback
 - Five reusable vibe dimensions and six positive entertainment profiles
 - Accessible Result Screen with match percentage, dynamic dimension breakdown,
-  strengths, weaknesses, Play Again, and a controlled sharing placeholder
+  strengths, weaknesses, Play Again, and Share your vibe
+- Dedicated Share Preview for new and historical result snapshots
+- Deterministic 1080 × 1350 PNG cards with VibeCheck branding, result identity,
+  match percentage, top-five dimensions, description, and CTA
+- Dynamic entertainment-focused share text
+- Secure FileProvider `content://` delivery through Android's native share sheet
+- MediaStore Save Image support in `Pictures/VibeCheck`
+- Replaceable share-link provider prepared for a future `vibecheck://quiz/{quizId}` format
 - Session state survives normal configuration changes through its ViewModel
 - Loading, empty, error, retry, and invalid-ID handling
 - Room database version 2 with exported schemas and an explicit 1→2 migration
@@ -39,8 +46,8 @@ Phase 6 — Search, Discovery, and Quiz Catalog Experience is implemented:
 - Content-driven Featured, Trending, Popular, New, Categories, and Favorites discovery
 - Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
-Real sharing, backend/cloud sync, analytics, authentication, and Phase 7 sharing
-work remain intentionally deferred.
+Production deep links, backend/cloud sync, analytics, authentication, and Phase 8
+viral-loop/onboarding work remain intentionally deferred.
 
 ## Architecture
 
@@ -61,6 +68,10 @@ PersonalityResult → SaveQuizResultUseCase → Repository → LocalDataSource �
 ```
 
 ```text
+ResultId → ShareCardData → ShareCardGenerator → PNG → FileProvider → Share Sheet
+```
+
+```text
 Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
@@ -73,8 +84,8 @@ Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
 Domain has no Android, Compose, resource, JSON DTO, or persistence dependency.
-See `docs/architecture/architecture.md`, `docs/content.md`, and
-`docs/quiz-flow.md` for details.
+See `docs/architecture/architecture.md`, `docs/content.md`, `docs/quiz-flow.md`,
+and `docs/sharing.md` for details.
 
 ## Local catalog
 

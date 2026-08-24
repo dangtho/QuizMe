@@ -28,6 +28,13 @@ object AppRoute {
         fun create(resultId: String): String = "result/${Uri.encode(resultId)}"
     }
 
+    object ShareResult {
+        const val ResultIdArgument = "resultId"
+        const val Pattern = "result/{$ResultIdArgument}/share"
+
+        fun create(resultId: String): String = "result/${Uri.encode(resultId)}/share"
+    }
+
     const val History = "history"
     const val Favorites = "favorites"
     const val Search = "search"

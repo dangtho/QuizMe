@@ -21,6 +21,7 @@ import com.dangtho.quizeme.domain.model.ResultId
 import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.presentation.search.SearchRoute
 import com.dangtho.quizeme.presentation.category.CategoryQuizRoute
+import com.dangtho.quizeme.presentation.share.ShareResultRoute
 
 @Composable
 fun VibeCheckNavHost(
@@ -34,6 +35,7 @@ fun VibeCheckNavHost(
     onNavigateToSearch: () -> Unit,
     onNavigateToCategory: (String) -> Unit,
     onNavigateToResult: (String) -> Unit,
+    onNavigateToShareResult: (String) -> Unit,
     onBack: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -116,6 +118,7 @@ fun VibeCheckNavHost(
                 getQuizById = container.getQuizById,
                 generateResult = container.generatePersonalityResult,
                 saveResult = container.saveQuizResult,
+                cacheTransientShareResult = container.cacheTransientShareResult,
                 getResultById = container.getQuizResultById,
                 deleteResult = container.deleteQuizResult,
                 addFavorite = container.addFavoriteQuiz,
@@ -123,6 +126,7 @@ fun VibeCheckNavHost(
                 isFavorite = container.isQuizFavorite,
                 onExit = onBack,
                 onViewHistory = onNavigateToHistory,
+                onShareResult = onNavigateToShareResult,
                 onShowMessage = onShowMessage,
             )
         }
@@ -182,6 +186,7 @@ fun VibeCheckNavHost(
                     source = ResultSource.Historical(ResultId(resultId)),
                     generateResult = container.generatePersonalityResult,
                     saveResult = container.saveQuizResult,
+                    cacheTransientShareResult = container.cacheTransientShareResult,
                     getResultById = container.getQuizResultById,
                     deleteResult = container.deleteQuizResult,
                     addFavorite = container.addFavoriteQuiz,
@@ -190,6 +195,31 @@ fun VibeCheckNavHost(
                     onBack = onBack,
                     onPlayAgain = onNavigateToQuiz,
                     onViewHistory = onNavigateToHistory,
+                    onShareResult = onNavigateToShareResult,
+                    onShowMessage = onShowMessage,
+                )
+            }
+        }
+        composable(
+            route = AppRoute.ShareResult.Pattern,
+            arguments = listOf(
+                navArgument(AppRoute.ShareResult.ResultIdArgument) { type = NavType.StringType },
+            ),
+        ) { backStackEntry ->
+            val resultId = backStackEntry.arguments
+                ?.getString(AppRoute.ShareResult.ResultIdArgument)
+                .orEmpty()
+            if (resultId.isNotBlank()) {
+                ShareResultRoute(
+                    resultId = ResultId(resultId),
+                    getResult = container.getShareableResultById,
+                    dataMapper = container.shareCardDataMapper,
+                    uiMapper = container.shareCardUiModelMapper,
+                    textGenerator = container.shareTextGenerator,
+                    cardGenerator = container.shareCardGenerator,
+                    cardSharer = container.shareCardSharer,
+                    cardSaver = container.shareCardSaver,
+                    onBack = onBack,
                     onShowMessage = onShowMessage,
                 )
             }

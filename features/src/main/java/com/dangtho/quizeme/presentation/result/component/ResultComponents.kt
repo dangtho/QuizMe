@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.dangtho.quizeme.core.designsystem.component.PrimaryButton
 import com.dangtho.quizeme.core.designsystem.component.SecondaryButton
+import com.dangtho.quizeme.core.designsystem.component.VibeTextButton
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.domain.model.DimensionScore
 import com.dangtho.quizeme.domain.model.PersonalityProfile
@@ -176,8 +177,10 @@ private fun ProfileList(title: String, items: List<String>, marker: String, modi
 
 @Composable
 fun ResultActionButtons(
+    shareLabel: String,
     playAgainLabel: String,
     historyLabel: String,
+    onShare: () -> Unit,
     onPlayAgain: () -> Unit,
     onViewHistory: () -> Unit,
     modifier: Modifier = Modifier,
@@ -187,11 +190,16 @@ fun ResultActionButtons(
         verticalArrangement = Arrangement.spacedBy(VibeSpacing.md),
     ) {
         PrimaryButton(
+            text = shareLabel,
+            onClick = onShare,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        SecondaryButton(
             text = playAgainLabel,
             onClick = onPlayAgain,
             modifier = Modifier.fillMaxWidth(),
         )
-        SecondaryButton(
+        VibeTextButton(
             text = historyLabel,
             onClick = onViewHistory,
             modifier = Modifier.fillMaxWidth(),

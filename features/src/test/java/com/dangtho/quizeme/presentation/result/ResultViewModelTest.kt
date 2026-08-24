@@ -14,9 +14,11 @@ import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
+import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import com.dangtho.quizeme.testing.FakeFavoriteRepository
 import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.FakeQuizResultRepository
+import com.dangtho.quizeme.testing.FakeTransientShareResultRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizDetailFixture
 import com.dangtho.quizeme.testing.quizScoringFixture
@@ -52,6 +54,7 @@ class ResultViewModelTest {
 
             val success = viewModel.uiState.value as ResultUiState.Success
             assertEquals(ResultId("result-fixed"), success.resultId)
+            assertEquals(ResultId("result-fixed"), success.shareResultId)
             assertEquals("Quiz title", success.quizTitle)
             assertFalse(success.isFavorite!!)
             assertEquals(1, results.results.value.size)
@@ -69,12 +72,17 @@ class ResultViewModelTest {
             scoringResult = QuizCatalogResult.Success(quizScoringFixture(detail)),
         )
         val results = FakeQuizResultRepository(writeResult = PersistenceOperationResult.Failure)
-        val viewModel = viewModel(detail, quizRepository, results, FakeFavoriteRepository())
+        val transient = FakeTransientShareResultRepository()
+        val viewModel = viewModel(
+            detail, quizRepository, results, FakeFavoriteRepository(), transient,
+        )
 
         testScheduler.advanceUntilIdle()
 
         val success = viewModel.uiState.value as ResultUiState.Success
         assertNull(success.resultId)
+        assertEquals(ResultId("result-fixed"), success.shareResultId)
+        assertEquals("Quiz title", transient.results[success.shareResultId]?.quizTitle)
         assertEquals(ResultEffect.SaveFailed, viewModel.effects.first())
     }
 
@@ -126,10 +134,12 @@ class ResultViewModelTest {
         quizRepository: FakeQuizRepository,
         resultRepository: FakeQuizResultRepository,
         favoriteRepository: FakeFavoriteRepository,
+        transientRepository: FakeTransientShareResultRepository = FakeTransientShareResultRepository(),
     ) = ResultViewModel(
         source = ResultSource.New(completion(detail), "Quiz title"),
         generateResult = GeneratePersonalityResultUseCase(quizRepository),
         saveResult = SaveQuizResultUseCase(resultRepository),
+        cacheTransientShareResult = CacheTransientShareResultUseCase(transientRepository),
         getResultById = GetQuizResultByIdUseCase(resultRepository),
         deleteResult = DeleteQuizResultUseCase(resultRepository),
         addFavorite = AddFavoriteQuizUseCase(favoriteRepository),
@@ -147,6 +157,9 @@ class ResultViewModelTest {
         source = ResultSource.Historical(resultId),
         generateResult = GeneratePersonalityResultUseCase(quizRepository),
         saveResult = SaveQuizResultUseCase(resultRepository),
+        cacheTransientShareResult = CacheTransientShareResultUseCase(
+            FakeTransientShareResultRepository(),
+        ),
         getResultById = GetQuizResultByIdUseCase(resultRepository),
         deleteResult = DeleteQuizResultUseCase(resultRepository),
         addFavorite = AddFavoriteQuizUseCase(favoriteRepository),

@@ -12,6 +12,7 @@ sealed interface ResultUiState {
         val result: PersonalityResult,
         val quizTitle: String,
         val resultId: ResultId?,
+        val shareResultId: ResultId,
         val isFavorite: Boolean?,
         val isHistorical: Boolean,
     ) : ResultUiState

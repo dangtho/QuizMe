@@ -85,6 +85,15 @@ class VibeCheckNavigationTest {
 
         composeRule.onNodeWithText("MÁY QUÉT TÒ MÒ").assertIsDisplayed()
         composeRule.onNodeWithText("Your Vibe").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Share your vibe").performScrollTo().performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Your share card").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithText("Your share card").assertIsDisplayed()
+        composeRule.onNodeWithText("Share").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Save Image").performScrollTo().assertIsDisplayed()
+        pressBack()
+        composeRule.onNodeWithText("MÁY QUÉT TÒ MÒ").performScrollTo().assertIsDisplayed()
         composeRule.activityRule.scenario.recreate()
         composeRule.onNodeWithText("View History").performScrollTo().performClick()
         composeRule.onNodeWithText("Today").assertIsDisplayed()

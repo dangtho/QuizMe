@@ -21,6 +21,7 @@ import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
+import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.CancellationException
@@ -43,6 +44,7 @@ class ResultViewModel(
     private val source: ResultSource,
     private val generateResult: GeneratePersonalityResultUseCase,
     private val saveResult: SaveQuizResultUseCase,
+    private val cacheTransientShareResult: CacheTransientShareResultUseCase,
     private val getResultById: GetQuizResultByIdUseCase,
     private val deleteResult: DeleteQuizResultUseCase,
     private val addFavorite: AddFavoriteQuizUseCase,
@@ -116,6 +118,7 @@ class ResultViewModel(
                 val persistedId = when (saved) {
                     is SaveQuizResultResult.Saved -> saved.history.resultId
                     is SaveQuizResultResult.NotSaved -> {
+                        cacheTransientShareResult(saved.history)
                         effectChannel.send(ResultEffect.SaveFailed)
                         null
                     }
@@ -124,6 +127,7 @@ class ResultViewModel(
                     result = generated.value,
                     quizTitle = source.quizTitle,
                     resultId = persistedId,
+                    shareResultId = saved.history.resultId,
                     historical = false,
                 )
             }
@@ -142,6 +146,7 @@ class ResultViewModel(
                         result = history.toPersonalityResult(),
                         quizTitle = history.quizTitle,
                         resultId = history.resultId,
+                        shareResultId = history.resultId,
                         historical = true,
                     )
                 }
@@ -152,12 +157,14 @@ class ResultViewModel(
         result: PersonalityResult,
         quizTitle: String,
         resultId: ResultId?,
+        shareResultId: ResultId,
         historical: Boolean,
     ) {
         _uiState.value = ResultUiState.Success(
             result = result,
             quizTitle = quizTitle,
             resultId = resultId,
+            shareResultId = shareResultId,
             isFavorite = null,
             isHistorical = historical,
         )
@@ -179,6 +186,7 @@ class ResultViewModel(
             source: ResultSource,
             generateResult: GeneratePersonalityResultUseCase,
             saveResult: SaveQuizResultUseCase,
+            cacheTransientShareResult: CacheTransientShareResultUseCase,
             getResultById: GetQuizResultByIdUseCase,
             deleteResult: DeleteQuizResultUseCase,
             addFavorite: AddFavoriteQuizUseCase,
@@ -192,6 +200,7 @@ class ResultViewModel(
                     source,
                     generateResult,
                     saveResult,
+                    cacheTransientShareResult,
                     getResultById,
                     deleteResult,
                     addFavorite,

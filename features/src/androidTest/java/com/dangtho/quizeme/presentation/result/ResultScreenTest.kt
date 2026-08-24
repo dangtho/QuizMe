@@ -32,6 +32,7 @@ class ResultScreenTest {
                     onRetry = {},
                     onPlayAgain = {},
                     onViewHistory = {},
+                    onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
                 )
@@ -42,6 +43,7 @@ class ResultScreenTest {
         composeRule.onNodeWithContentDescription("Kết nối, 82 percent")
             .performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Play Again").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Share your vibe").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("View History").performScrollTo().assertIsDisplayed()
     }
 
@@ -55,6 +57,7 @@ class ResultScreenTest {
                     onRetry = {},
                     onPlayAgain = {},
                     onViewHistory = {},
+                    onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
                 )
@@ -74,6 +77,7 @@ class ResultScreenTest {
                     onRetry = {},
                     onPlayAgain = {},
                     onViewHistory = {},
+                    onShare = {},
                     onToggleFavorite = {},
                     onDelete = {},
                 )
@@ -103,6 +107,7 @@ class ResultScreenTest {
         result = result(),
         quizTitle = "Test quiz",
         resultId = null,
+        shareResultId = com.dangtho.quizeme.domain.model.ResultId("share-result"),
         isFavorite = false,
         isHistorical = false,
     )

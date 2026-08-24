@@ -39,6 +39,7 @@ import com.dangtho.quizeme.domain.usecase.GetQuizResultByIdUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
+import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.common.FavoriteButton
 import com.dangtho.quizeme.presentation.result.component.DimensionScoreCard
@@ -53,6 +54,7 @@ fun ResultRoute(
     source: ResultSource,
     generateResult: GeneratePersonalityResultUseCase,
     saveResult: SaveQuizResultUseCase,
+    cacheTransientShareResult: CacheTransientShareResultUseCase,
     getResultById: GetQuizResultByIdUseCase,
     deleteResult: DeleteQuizResultUseCase,
     addFavorite: AddFavoriteQuizUseCase,
@@ -61,6 +63,7 @@ fun ResultRoute(
     onBack: () -> Unit,
     onPlayAgain: (String) -> Unit,
     onViewHistory: () -> Unit,
+    onShareResult: (String) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ResultViewModel = viewModel(
@@ -68,6 +71,7 @@ fun ResultRoute(
             source,
             generateResult,
             saveResult,
+            cacheTransientShareResult,
             getResultById,
             deleteResult,
             addFavorite,
@@ -99,6 +103,10 @@ fun ResultRoute(
             if (success != null) onPlayAgain(success.result.quizId.value)
         },
         onViewHistory = onViewHistory,
+        onShare = {
+            val success = state as? ResultUiState.Success
+            if (success != null) onShareResult(success.shareResultId.value)
+        },
         onToggleFavorite = viewModel::toggleFavorite,
         onDelete = viewModel::delete,
         modifier = modifier,
@@ -112,6 +120,7 @@ fun ResultScreen(
     onRetry: () -> Unit,
     onPlayAgain: () -> Unit,
     onViewHistory: () -> Unit,
+    onShare: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
@@ -155,6 +164,7 @@ fun ResultScreen(
                         state = state,
                         onPlayAgain = onPlayAgain,
                         onViewHistory = onViewHistory,
+                        onShare = onShare,
                         onToggleFavorite = onToggleFavorite,
                         onDelete = onDelete,
                     )
@@ -169,6 +179,7 @@ private fun ResultContent(
     state: ResultUiState.Success,
     onPlayAgain: () -> Unit,
     onViewHistory: () -> Unit,
+    onShare: () -> Unit,
     onToggleFavorite: () -> Unit,
     onDelete: () -> Unit,
 ) {
@@ -222,8 +233,10 @@ private fun ResultContent(
             items = result.profile.weaknesses,
         )
         ResultActionButtons(
+            shareLabel = stringResource(R.string.share_your_vibe),
             playAgainLabel = stringResource(R.string.play_again),
             historyLabel = stringResource(R.string.view_history),
+            onShare = onShare,
             onPlayAgain = onPlayAgain,
             onViewHistory = onViewHistory,
         )
