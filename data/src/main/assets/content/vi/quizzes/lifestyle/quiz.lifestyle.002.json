@@ -1,0 +1,843 @@
+{
+  "id": "quiz.lifestyle.002",
+  "title": "Bạn tối ưu cuộc sống theo hệ nào?",
+  "description": "Khám phá cách bạn biến những việc nhỏ mỗi ngày thành nhịp sống dễ chịu.",
+  "categoryId": "lifestyle",
+  "thumbnailKey": "lifestyle_optimize",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "tối ưu",
+    "thói quen",
+    "đời sống"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 14,
+  "featured": false,
+  "themeId": "playful",
+  "popularityScore": 69,
+  "trendingScore": 64,
+  "createdAt": "2026-08-14T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.lifestyle.002.q01",
+      "text": "Danh sách việc cần làm dài bất ngờ, bạn bắt đầu từ đâu?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q01.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q01.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q01.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q01.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q02",
+      "text": "Bạn phát hiện một ứng dụng giúp tiết kiệm thời gian, bạn làm gì?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q02.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q02.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q02.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q02.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q03",
+      "text": "Góc bàn làm việc hơi lộn xộn, phản ứng đầu tiên là gì?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q03.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q03.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q03.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q03.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q04",
+      "text": "Một việc lặp lại mỗi ngày khiến bạn chán, bạn xử lý sao?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q04.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q04.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q04.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q04.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q05",
+      "text": "Bạn chuẩn bị đồ cho sáng hôm sau theo kiểu nào?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q05.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q05.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q05.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q05.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q06",
+      "text": "Khi phải chờ lâu, bạn tận dụng thời gian ra sao?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q06.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q06.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q06.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q06.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q07",
+      "text": "Một mẹo sống mới đang được mọi người thử, bạn nghĩ gì?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q07.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q07.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q07.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q07.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q08",
+      "text": "Bạn chọn công cụ cho một việc đơn giản như thế nào?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q08.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q08.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q08.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q08.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q09",
+      "text": "Kế hoạch hôm nay bị chen ngang, bạn sắp xếp lại ra sao?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q09.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q09.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q09.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q09.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.002.q10",
+      "text": "Cuối ngày, điều gì khiến bạn thấy hôm nay thật ổn?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.lifestyle.002.q10.a1",
+          "text": "Tạo quy trình rõ ràng",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q10.a2",
+          "text": "Chia sẻ việc với mọi người",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q10.a3",
+          "text": "Đổi cách làm để xem có gì hay",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.002.q10.a4",
+          "text": "Làm vừa đủ và giữ năng lượng",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

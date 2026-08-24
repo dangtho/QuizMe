@@ -34,9 +34,13 @@ value class ThumbnailKey(val value: String) {
 enum class QuizCategory {
     Personality,
     Love,
+    Lifestyle,
+    Food,
     Developer,
+    Anime,
     Survival,
     Money,
+    Social,
     Funny,
 }
 

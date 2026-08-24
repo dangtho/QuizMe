@@ -1,0 +1,313 @@
+{
+  "id": "quiz.personality.002",
+  "title": "Pin xã hội của bạn dùng được bao lâu?",
+  "description": "Một buổi tụ tập là sạc đầy năng lượng hay mở chế độ tiết kiệm pin?",
+  "thumbnailKey": "personality-social-battery",
+  "estimatedTimeSeconds": 75,
+  "tags": [
+    "personality",
+    "social",
+    "introvert"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 72,
+  "trendingScore": 81,
+  "createdAt": "2026-08-18T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.personality.002.q01",
+      "text": "Bạn đến một bữa tiệc toàn người lạ?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.personality.002.q01.a",
+          "text": "Chủ động làm quen vài người",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.002.q01.b",
+          "text": "Bám theo người mình quen",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.002.q01.c",
+          "text": "Tìm góc có đồ ăn ngon",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.002.q02",
+      "text": "Sau một ngày họp và nói chuyện liên tục?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.personality.002.q02.a",
+          "text": "Vẫn muốn đi cà phê tiếp",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.002.q02.b",
+          "text": "Cần yên tĩnh một lúc",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.002.q02.c",
+          "text": "Tắt thông báo và biến mất",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.002.q03",
+      "text": "Điện thoại reo từ số lạ?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.personality.002.q03.a",
+          "text": "Nghe ngay",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.002.q03.b",
+          "text": "Đợi họ nhắn tin",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.002.q03.c",
+          "text": "Tra số trước rồi mới tính",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.002.q04",
+      "text": "Trong nhóm bạn, bạn thường là người…",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.personality.002.q04.a",
+          "text": "Khởi xướng cuộc vui",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.002.q04.b",
+          "text": "Nghe chuyện và thả câu đúng lúc",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.002.q04.c",
+          "text": "Chụp ảnh rồi lặng lẽ quan sát",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.002.q05",
+      "text": "Kế hoạch tối nay bị hủy?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.personality.002.q05.a",
+          "text": "Rủ người khác đi tiếp",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.002.q05.b",
+          "text": "Hơi tiếc nhưng cũng nhẹ người",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.002.q05.c",
+          "text": "Đây chính là món quà",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "personality",
+  "featured": false,
+  "contentVersion": "1.0.0",
+  "displayOrder": 2,
+  "themeId": "playful"
+}

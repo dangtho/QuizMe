@@ -32,7 +32,7 @@ class HomeViewModelTest {
 
         val state = viewModel.uiState.value as HomeUiState.Content
         assertEquals("quiz.developer.001", state.content.featuredQuiz.id)
-        assertEquals(6, state.content.categories.size)
+        assertEquals(10, state.content.categories.size)
         assertEquals(
             listOf("quiz.developer.001"),
             state.content.recentlyPlayedQuizzes.map { it.id },

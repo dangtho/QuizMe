@@ -5,11 +5,14 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 8 — Deep Links + Viral Loop + Onboarding + Retention is implemented:
+Phase 9 — Content Expansion + CMS-ready Architecture is implemented:
 
-- Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
-- 12 quizzes, 6 categories, and 65 questions
-- Strict parsing, content validation, DTO-to-domain mapping, and typed errors
+- Manifest-driven Vietnamese content under `data/src/main/assets/content/vi/`
+- 20 quizzes across 10 categories, with 145 questions
+- Separate schema and content versions (`schemaVersion = 1`, `contentVersion = 1.1.0`)
+- Strict multi-file loading, structured validation errors, duplicate detection,
+  score-coverage checks, DTO-to-domain mapping, and typed runtime failures
+- Machine-readable authoring schema at `content/schemas/content-schema.json`
 - Domain repository contracts and focused catalog/detail/filter/search use cases
 - Real catalog content on Home
 - Searchable and category-filterable Explore catalog
@@ -52,13 +55,14 @@ Phase 8 — Deep Links + Viral Loop + Onboarding + Retention is implemented:
 - Content-driven Featured, Trending, Popular, New, Categories, and Favorites discovery
 - Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
-Verified HTTPS App Links, backend/cloud sync, analytics, authentication, notifications,
-and Phase 9 content-expansion work remain intentionally deferred.
+Verified HTTPS App Links, backend/CMS delivery, cloud sync, analytics,
+authentication, notifications, and Phase 10 recommendations remain intentionally deferred.
 
 ## Architecture
 
 ```text
-JSON asset → LocalDataSource → Repository → UseCase → ViewModel → UiState → Compose
+Manifest → ContentLoader → ContentValidator → LocalContentDataSource → Repository
+→ UseCase → ViewModel → UiState → Compose
 ```
 
 ```text
@@ -94,16 +98,19 @@ Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
 Domain has no Android, Compose, resource, JSON DTO, or persistence dependency.
-See `docs/architecture/architecture.md`, `docs/content.md`, `docs/quiz-flow.md`,
+See `docs/architecture/architecture.md`, `docs/content.md`, `docs/content-authoring.md`,
+`docs/content-schema.md`, `docs/content-validation.md`, `docs/quiz-flow.md`,
 `docs/sharing.md`, `docs/deep-links.md`, `docs/onboarding.md`, and
 `docs/viral-loop.md` for details.
 
 ## Local catalog
 
-Categories: Personality, Love, Developer, Survival, Money, and Funny. Search is
+Categories: Personality, Relationship, Lifestyle, Food, Developer, Anime,
+Survival, Money, Social, and Fun. Search is
 local, accent-insensitive, whitespace-normalized, ranked, and matches title,
 description, category, and tags.
-Adding a quiz in an existing category requires a JSON change only.
+Adding a quiz in a supported category requires one quiz JSON file plus one
+manifest entry—no Kotlin business logic or UI changes.
 
 ## Quiz playback
 

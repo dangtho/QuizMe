@@ -8,8 +8,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.espresso.Espresso.pressBack
 import org.junit.Rule
 import org.junit.Test
@@ -46,6 +49,7 @@ class VibeCheckNavigationTest {
     fun exploreDisplaysCategoriesAndFiltersCatalog() {
         composeRule.onNodeWithText("Explore").performClick()
         composeRule.onAllNodesWithText("Personality")[0].assertIsDisplayed()
+        composeRule.onAllNodes(hasScrollAction())[1].performScrollToNode(hasText("Developer"))
         composeRule.onAllNodesWithText("Developer")[0].performClick()
         composeRule.onAllNodesWithText("Bạn thuộc kiểu Developer nào?")[0].assertIsDisplayed()
     }
@@ -80,6 +84,22 @@ class VibeCheckNavigationTest {
 
         composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
         composeRule.onNodeWithText("Bạn thuộc kiểu Developer nào?").assertIsDisplayed()
+        composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
+    }
+
+    @Test
+    fun expandedCatalogQuizOpensThroughCanonicalDeepLink() {
+        composeRule.activityRule.scenario.onActivity { activity ->
+            activity.forwardDeepLink(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("vibecheck://quiz/quiz.anime.001"),
+                ),
+            )
+        }
+
+        composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
+        composeRule.onNodeWithText("Bạn mang archetype anime nguyên bản nào?").assertIsDisplayed()
         composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
     }
 

@@ -44,5 +44,9 @@ valid but unknown quiz opens the normal local not-found state with “Quiz này 
 có trên thiết bị” and an Explore action. Bundled quizzes load completely offline;
 no network fallback or download is attempted.
 
+Phase 9 regression tests build and parse the canonical link for every
+manifest-listed quiz. A newly authored valid quiz therefore becomes deep-link
+and share-link compatible without navigation changes.
+
 Future HTTPS App Links require a real domain, HTTPS intent filter with
 `android:autoVerify`, and a valid `assetlinks.json`. Those steps are deferred.

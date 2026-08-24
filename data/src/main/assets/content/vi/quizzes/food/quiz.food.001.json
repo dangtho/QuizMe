@@ -1,0 +1,843 @@
+{
+  "id": "quiz.food.001",
+  "title": "Bạn chọn món ăn theo vibe nào?",
+  "description": "Từ menu dài tới chiếc tủ lạnh trống, khẩu vị lựa chọn của bạn sẽ lên tiếng.",
+  "categoryId": "food",
+  "thumbnailKey": "food_menu",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "đồ ăn",
+    "menu",
+    "khẩu vị"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 15,
+  "featured": false,
+  "themeId": "energetic",
+  "popularityScore": 68,
+  "trendingScore": 63,
+  "createdAt": "2026-08-15T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.food.001.q01",
+      "text": "Menu có quá nhiều món hấp dẫn, bạn quyết định thế nào?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.food.001.q01.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q01.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q01.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q01.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q02",
+      "text": "Quán quen hôm nay hết món tủ, bạn làm gì?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.food.001.q02.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q02.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q02.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q02.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q03",
+      "text": "Bạn bè gọi một món chưa ai từng thử, bạn phản ứng sao?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.food.001.q03.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q03.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q03.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q03.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q04",
+      "text": "Bữa trưa chỉ còn ba mươi phút, bạn chọn gì?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.food.001.q04.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q04.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q04.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q04.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q05",
+      "text": "Một quán nhỏ không có đánh giá xuất hiện trước mặt, bạn có vào không?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.food.001.q05.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q05.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q05.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q05.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q06",
+      "text": "Cả nhóm tranh luận ăn gì, vai trò của bạn là gì?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.food.001.q06.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q06.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q06.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q06.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q07",
+      "text": "Món ăn được bày đẹp nhưng khẩu phần nhỏ, bạn nghĩ sao?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.food.001.q07.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q07.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q07.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q07.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q08",
+      "text": "Bạn phát hiện nguyên liệu lạ trong bếp, bạn sẽ làm gì?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.food.001.q08.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q08.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q08.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q08.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q09",
+      "text": "Khi gọi đồ giao tận nơi, điều gì quyết định lựa chọn?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.food.001.q09.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q09.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q09.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q09.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.food.001.q10",
+      "text": "Sau một tuần ăn uống bận rộn, bữa tối lý tưởng là gì?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.food.001.q10.a1",
+          "text": "Chọn món quen, ngon và chắc chắn",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q10.a2",
+          "text": "Hỏi cả bàn rồi gọi món chung",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q10.a3",
+          "text": "Chọn món lạ nhất trên menu",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.food.001.q10.a4",
+          "text": "Món nào nhanh và tiện là được",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

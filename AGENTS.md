@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 8 — Deep Links, Viral Loop, Onboarding, and Retention.
+The current implementation is Phase 9 — Content Expansion and CMS-ready Architecture.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -231,3 +231,17 @@ Use `.codex/workflows/feature.md` for features and
 - Persist onboarding completion locally and preserve pending deep links through first-launch onboarding.
 - Do not add backend or network resolution, notification infrastructure, or social SDKs.
 - Every share link uses `DeepLinkBuilder`; `vibecheck://quiz/{quizId}` is the one canonical format.
+
+## CMS-ready content rules
+
+- Content is data-driven; never add quiz-specific business logic or UI branches.
+- Stable quiz, question, answer, dimension, profile, and category IDs are mandatory. Array indexes are never permanent identity.
+- Domain never depends on JSON, Android assets, source DTOs, or content-loader implementations.
+- Data-source DTOs map explicitly to Domain models and never escape `:data`.
+- Bundled content must pass the complete validation gate before release; all references must resolve.
+- Questions and results remain playful entertainment and must avoid diagnosis, clinical claims, and sensitive personal information.
+- A quiz in a supported category is added through manifest and JSON changes only; deep links, sharing, search, discovery, history, and favorites must require no Kotlin changes.
+- Search and discovery consume repository output and never hard-code quiz IDs or lists.
+- `schemaVersion` describes JSON compatibility; `contentVersion` describes the editorial release. Never conflate them.
+- Content icon, image, and theme values are stable semantic IDs resolved by presentation; content cannot inject Android resource names or arbitrary colors.
+- Do not implement a backend CMS, remote content delivery, cloud cache, authentication, or remote configuration in Phase 9.

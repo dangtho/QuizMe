@@ -1,8 +1,8 @@
 package com.dangtho.quizeme
 
 import android.content.Context
-import com.dangtho.quizeme.data.local.AssetQuizContentReader
-import com.dangtho.quizeme.data.local.JsonQuizLocalDataSource
+import com.dangtho.quizeme.data.local.AssetContentReader
+import com.dangtho.quizeme.data.local.ManifestContentLoader
 import com.dangtho.quizeme.data.repository.QuizRepositoryImpl
 import com.dangtho.quizeme.data.repository.InMemoryShareResultRepository
 import com.dangtho.quizeme.data.preferences.DataStoreOnboardingRepository
@@ -51,8 +51,8 @@ import com.dangtho.quizeme.features.R
 
 class VibeCheckContainer(context: Context) {
     private val quizRepository = QuizRepositoryImpl(
-        localDataSource = JsonQuizLocalDataSource(
-            contentReader = AssetQuizContentReader(context.assets),
+        localDataSource = ManifestContentLoader(
+            contentReader = AssetContentReader(context.assets),
         ),
     )
     private val persistence = VibeCheckLocalPersistence(context)

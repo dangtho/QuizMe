@@ -36,10 +36,18 @@
     <string name="category_all">All</string>
     <string name="category_personality">Personality</string>
     <string name="category_love">Love</string>
+    <string name="category_lifestyle">Lifestyle</string>
+    <string name="category_food">Food</string>
     <string name="category_developer">Developer</string>
+    <string name="category_anime">Anime</string>
     <string name="category_survival">Survival</string>
     <string name="category_funny">Funny</string>
     <string name="category_money">Money</string>
+    <string name="category_social">Social</string>
+    <string name="emoji_lifestyle" translatable="false">🌿</string>
+    <string name="emoji_food" translatable="false">🍜</string>
+    <string name="emoji_anime" translatable="false">✨</string>
+    <string name="emoji_social" translatable="false">🫶</string>
 
     <string name="quiz_featured_title">Bạn là kiểu người nào? 😂</string>
     <string name="quiz_featured_description">Một phút để xem hôm nay vibe của bạn có gì thú vị.</string>

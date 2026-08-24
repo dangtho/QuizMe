@@ -1,0 +1,843 @@
+{
+  "id": "quiz.lifestyle.001",
+  "title": "Cuối tuần lý tưởng của bạn có vibe gì?",
+  "description": "Chọn cách bạn nạp lại năng lượng sau một tuần bận rộn.",
+  "categoryId": "lifestyle",
+  "thumbnailKey": "lifestyle_weekend",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "cuối tuần",
+    "lối sống",
+    "thư giãn"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 13,
+  "featured": false,
+  "themeId": "calm",
+  "popularityScore": 70,
+  "trendingScore": 65,
+  "createdAt": "2026-08-13T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.lifestyle.001.q01",
+      "text": "Sáng thứ bảy vừa thức dậy, bạn làm gì đầu tiên?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q01.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q01.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q01.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q01.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q02",
+      "text": "Một người bạn bất ngờ rủ đi xa, bạn phản ứng sao?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q02.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q02.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q02.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q02.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q03",
+      "text": "Trời mưa làm hỏng kế hoạch ngoài trời, bạn đổi hướng thế nào?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q03.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q03.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q03.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q03.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q04",
+      "text": "Bạn chọn bữa trưa cuối tuần theo cách nào?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q04.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q04.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q04.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q04.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q05",
+      "text": "Điện thoại báo quá nhiều tin nhắn, bạn xử lý ra sao?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q05.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q05.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q05.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q05.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q06",
+      "text": "Có ba giờ hoàn toàn rảnh, bạn muốn dùng thế nào?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q06.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q06.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q06.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q06.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q07",
+      "text": "Nhóm bạn chưa chốt được địa điểm, bạn sẽ làm gì?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q07.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q07.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q07.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q07.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q08",
+      "text": "Tối chủ nhật, bạn thường chuẩn bị cho tuần mới ra sao?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q08.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q08.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q08.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q08.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q09",
+      "text": "Một hoạt động mới xuất hiện gần nhà, bạn có thử không?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q09.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q09.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q09.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q09.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.lifestyle.001.q10",
+      "text": "Khi cuối tuần kết thúc quá nhanh, bạn nghĩ gì?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.lifestyle.001.q10.a1",
+          "text": "Lên lịch gọn gàng từ trước",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q10.a2",
+          "text": "Rủ hội bạn cùng tham gia",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q10.a3",
+          "text": "Thử một trải nghiệm hoàn toàn mới",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.lifestyle.001.q10.a4",
+          "text": "Để mood dẫn đường rồi tính",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+{
+  "id": "quiz.anime.001",
+  "title": "Bạn mang archetype anime nguyên bản nào?",
+  "description": "Một chuyến phiêu lưu vui với các vai trò tưởng tượng, không dựa trên nhân vật có bản quyền.",
+  "categoryId": "anime",
+  "thumbnailKey": "anime_archetype",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "anime",
+    "archetype",
+    "phiêu lưu"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 17,
+  "featured": false,
+  "themeId": "energetic",
+  "popularityScore": 66,
+  "trendingScore": 61,
+  "createdAt": "2026-08-17T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.anime.001.q01",
+      "text": "Câu chuyện mở đầu bằng một nhiệm vụ lạ, bạn nhận vai gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.anime.001.q01.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q01.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q01.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q01.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q02",
+      "text": "Đồng đội tranh luận về hướng đi, bạn làm gì?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.anime.001.q02.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q02.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q02.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q02.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q03",
+      "text": "Một cánh cửa bí mật xuất hiện, phản ứng của bạn là gì?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.anime.001.q03.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q03.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q03.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q03.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q04",
+      "text": "Bạn được chọn một vật phẩm khởi đầu, tiêu chí nào quan trọng?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.anime.001.q04.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q04.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q04.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q04.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q05",
+      "text": "Kẻ đối đầu gửi lời thách đấu, bạn đáp lại ra sao?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.anime.001.q05.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q05.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q05.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q05.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q06",
+      "text": "Cả đội cần nghỉ trước chặng khó, bạn đề xuất gì?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.anime.001.q06.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q06.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q06.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q06.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q07",
+      "text": "Một nhân vật mới xin gia nhập, bạn đánh giá thế nào?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.anime.001.q07.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q07.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q07.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q07.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q08",
+      "text": "Kế hoạch hoàn hảo bỗng thay đổi, bạn xử lý ra sao?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.anime.001.q08.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q08.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q08.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q08.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q09",
+      "text": "Khoảnh khắc tỏa sáng của bạn thường đến khi nào?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.anime.001.q09.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q09.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q09.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q09.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.001.q10",
+      "text": "Cuối hành trình, bạn muốn mọi người nhớ tới điều gì?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.anime.001.q10.a1",
+          "text": "Nhà chiến lược giữ đội hình",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q10.a2",
+          "text": "Người kết nối và cổ vũ đồng đội",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q10.a3",
+          "text": "Nhân vật bí ẩn thích khám phá",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.001.q10.a4",
+          "text": "Cao thủ bình thản chỉ ra tay đúng lúc",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -34,12 +34,12 @@ fun QuizDto.toDomain(): QuizDetail {
         id = quizId,
         title = title,
         description = description,
-        category = requireNotNull(category.toQuizCategory()),
+        category = requireNotNull(categoryId.toQuizCategory()),
         thumbnailKey = ThumbnailKey(thumbnailKey),
         questionCount = domainQuestions.size,
         estimatedTime = estimatedTimeSeconds.seconds,
         tags = tags.toSet(),
-        status = requireNotNull(status.toQuizStatus()),
+        status = requireNotNull(status.toQuizStatus(featured)),
         popularityScore = popularityScore,
         trendingScore = trendingScore,
         createdAt = Instant.parse(createdAt),
@@ -54,7 +54,7 @@ private fun QuestionDto.toDomain(quizId: QuizId): Question {
         quizId = quizId,
         text = text,
         order = order,
-        options = options.map { it.toDomain(questionId) },
+        options = options.sortedBy(OptionDto::order).map { it.toDomain(questionId) },
     )
 }
 

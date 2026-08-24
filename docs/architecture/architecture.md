@@ -10,7 +10,8 @@ and Phase 5 adds Room-backed Result History and Favorites without changing
 dependency direction. Phase 6 adds offline Search and Discovery, and Phase 7
 adds local result-card generation and native Android sharing. Phase 8 adds
 startup coordination, local onboarding preferences, quiz deep links, and
-history-backed retention while preserving the same boundaries.
+history-backed retention. Phase 9 replaces the monolithic catalog asset with a
+versioned, manifest-driven, validated content package while preserving the same boundaries.
 
 ```text
 Android composition root
@@ -74,16 +75,20 @@ do not define competing themes.
 
 ## Runtime flow
 
-Phase 2 runtime flow is:
+The Phase 9 content runtime flow is:
 
 ```text
-JSON asset
+content/vi/manifest.json
   ↓
-AssetQuizContentReader
+AssetContentReader
   ↓
-JsonQuizLocalDataSource
+ManifestContentLoader
   ↓
-DTO validation and mapping
+ContentBundleDto + structured ContentValidator
+  ↓
+LocalContentDataSource
+  ↓
+explicit DTO-to-Domain mapping
   ↓
 QuizRepositoryImpl
   ↓
@@ -94,7 +99,9 @@ ViewModel / immutable UiState
 Generic Compose UI
 ```
 
-The repository caches only successfully parsed and validated content. Failures
+The loader reads categories, profile sets, and every manifest-listed quiz on
+`Dispatchers.IO`. The repository caches only successfully parsed, validated,
+and mapped content. Failures
 remain retryable and are mapped to typed domain errors; raw parser exceptions
 never reach presentation.
 
@@ -102,6 +109,12 @@ Quiz text, questions, options, tags, categories, status, and thumbnail keys are
 source data. Home, Explore, and Quiz Detail render generic models, so a new quiz
 in an existing category does not require a new Kotlin screen. Presentation maps
 domain categories to Android labels and icons without putting UI types in domain.
+
+`schemaVersion` gates parser compatibility. `contentVersion` identifies the
+editorial release through the Android-free `ContentVersionProvider` contract.
+Current assets are authoritative and immutable at runtime. A future remote
+source may implement the same data-source/repository boundary only after a
+separate phase approves networking, caching, and trust policy.
 
 ## Quiz Player flow
 

@@ -65,6 +65,11 @@ Favorite rows contain only `quizId` and `createdAt`. Room is their single source
 of truth. The offline quiz repository resolves title, category, and icon for UI;
 missing catalog IDs are not silently deleted from the database.
 
+Phase 9 preserves all existing quiz IDs while moving bundled content into the
+manifest package. Favorite rows therefore keep resolving, and historical
+results remain immutable snapshots even if a later content version edits or
+archives a quiz.
+
 ## Errors, threading, and privacy
 
 DAO writes are suspend functions and observable reads use Flow. Repository writes

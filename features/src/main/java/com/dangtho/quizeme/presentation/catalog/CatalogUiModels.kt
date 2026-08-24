@@ -92,9 +92,13 @@ fun catalogCategories(includeAll: Boolean = false): List<CategoryUiModel> = buil
 fun QuizCategory.toPresentation(): CategoryUiModel = when (this) {
     QuizCategory.Personality -> categoryUi(this, "personality", R.string.emoji_brain, R.string.category_personality)
     QuizCategory.Love -> categoryUi(this, "love", R.string.emoji_heart, R.string.category_love)
+    QuizCategory.Lifestyle -> categoryUi(this, "lifestyle", R.string.emoji_lifestyle, R.string.category_lifestyle)
+    QuizCategory.Food -> categoryUi(this, "food", R.string.emoji_food, R.string.category_food)
     QuizCategory.Developer -> categoryUi(this, "developer", R.string.emoji_laptop, R.string.category_developer)
+    QuizCategory.Anime -> categoryUi(this, "anime", R.string.emoji_anime, R.string.category_anime)
     QuizCategory.Survival -> categoryUi(this, "survival", R.string.emoji_zombie, R.string.category_survival)
     QuizCategory.Money -> categoryUi(this, "money", R.string.emoji_money, R.string.category_money)
+    QuizCategory.Social -> categoryUi(this, "social", R.string.emoji_social, R.string.category_social)
     QuizCategory.Funny -> categoryUi(this, "funny", R.string.emoji_laugh, R.string.category_funny)
 }
 

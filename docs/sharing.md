@@ -62,3 +62,6 @@ vibecheck://quiz/{quizId}
 The URL points to the quiz rather than a remotely hosted result. Android routes
 it through onboarding when needed, then opens the local Quiz Detail. The card
 CTA remains short; the clickable link lives in share text.
+
+Phase 9 validates the builder/parser round trip for every manifest quiz, so
+expanded content is shareable without per-quiz Kotlin changes.

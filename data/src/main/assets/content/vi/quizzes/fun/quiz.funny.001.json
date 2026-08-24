@@ -1,0 +1,313 @@
+{
+  "id": "quiz.funny.001",
+  "title": "Trong nhóm bạn, bạn là nhân vật nào?",
+  "description": "Người chốt kèo, cây hài hay thành viên luôn hỏi “mấy giờ về?”",
+  "thumbnailKey": "funny-friend-group",
+  "estimatedTimeSeconds": 90,
+  "tags": [
+    "funny",
+    "friends",
+    "social"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 93,
+  "trendingScore": 87,
+  "createdAt": "2026-07-12T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.funny.001.q01",
+      "text": "Nhóm chat im lặng ba ngày, bạn…",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.funny.001.q01.a",
+          "text": "Thả một meme hồi sinh nhóm",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.funny.001.q01.b",
+          "text": "Rủ đi ăn luôn",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.funny.001.q01.c",
+          "text": "Đọc lại drama cũ",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.funny.001.q02",
+      "text": "Đi ăn nhóm, ai là người gọi món?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.funny.001.q02.a",
+          "text": "Mình, cho nhanh",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.funny.001.q02.b",
+          "text": "Mỗi người chọn một món",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.funny.001.q02.c",
+          "text": "Mình chỉ phụ trách ăn",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.funny.001.q03",
+      "text": "Cả nhóm lạc đường?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.funny.001.q03.a",
+          "text": "Mở bản đồ dẫn đường",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.funny.001.q03.b",
+          "text": "Hỏi người địa phương",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.funny.001.q03.c",
+          "text": "Chụp ảnh vì đây là kỷ niệm",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.funny.001.q04",
+      "text": "Đến giờ chia hóa đơn?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.funny.001.q04.a",
+          "text": "Tính rõ từng người",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.funny.001.q04.b",
+          "text": "Chia đều cho tiện",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.funny.001.q04.c",
+          "text": "Chuyển khoản đầu tiên để làm gương",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.funny.001.q05",
+      "text": "Một người trong nhóm buồn?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.funny.001.q05.a",
+          "text": "Ngồi nghe thật kỹ",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.funny.001.q05.b",
+          "text": "Mang đồ ăn đến",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.funny.001.q05.c",
+          "text": "Chọc cười rồi hỏi chuyện",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "fun",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 11,
+  "themeId": "playful"
+}

@@ -1,0 +1,292 @@
+{
+  "profileSets": [
+    {
+      "id": "vibe.core",
+      "dimensions": [
+        {
+          "id": "PRACTICAL",
+          "name": "Thực tế",
+          "emoji": "🧩"
+        },
+        {
+          "id": "SOCIAL",
+          "name": "Kết nối",
+          "emoji": "📱"
+        },
+        {
+          "id": "CHILL",
+          "name": "Thảnh thơi",
+          "emoji": "😴"
+        },
+        {
+          "id": "CURIOUS",
+          "name": "Tò mò",
+          "emoji": "🔎"
+        },
+        {
+          "id": "ADVENTUROUS",
+          "name": "Phiêu lưu",
+          "emoji": "🚀"
+        }
+      ],
+      "profiles": [
+        {
+          "id": "profile.life-optimizer",
+          "name": "Người Tối Ưu Cuộc Sống",
+          "emoji": "😂",
+          "shortDescription": "Bạn luôn tìm được cách làm mọi thứ gọn hơn một nhịp.",
+          "longDescription": "Bạn thực tế, có phương án và hiếm khi để cuộc đời bắt gặp mình hoàn toàn bất ngờ.",
+          "strengths": [
+            "Biết ưu tiên",
+            "Giải quyết vấn đề nhanh",
+            "Đáng tin cậy"
+          ],
+          "weaknesses": [
+            "Đôi khi nghĩ hơi nhiều",
+            "Khó ngồi yên khi mọi thứ lộn xộn"
+          ],
+          "tags": [
+            "thực tế",
+            "tối ưu",
+            "cân bằng"
+          ],
+          "matchRules": [
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 55,
+              "weight": 1
+            }
+          ],
+          "priority": 50,
+          "isFallback": false
+        },
+        {
+          "id": "profile.national-friend",
+          "name": "Người Bạn Quốc Dân",
+          "emoji": "📱",
+          "shortDescription": "Bạn xuất hiện đúng lúc và luôn biết cách kéo mọi người lại gần.",
+          "longDescription": "Vibe của bạn khiến nhóm chat sống lại, cuộc hẹn bớt ngại và ai cũng cảm thấy được chào đón.",
+          "strengths": [
+            "Dễ kết nối",
+            "Biết lắng nghe",
+            "Tạo năng lượng tích cực"
+          ],
+          "weaknesses": [
+            "Dễ nhận quá nhiều lời rủ",
+            "Đôi khi quên dành thời gian cho mình"
+          ],
+          "tags": [
+            "xã hội",
+            "ấm áp",
+            "bạn bè"
+          ],
+          "matchRules": [
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 55,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            }
+          ],
+          "priority": 40,
+          "isFallback": false
+        },
+        {
+          "id": "profile.adventure-player",
+          "name": "Người Chơi Hệ Phiêu Lưu",
+          "emoji": "🚀",
+          "shortDescription": "Kế hoạch hay nhất của bạn thường bắt đầu bằng: đi rồi tính.",
+          "longDescription": "Bạn thích trải nghiệm mới, xử lý bất ngờ bằng năng lượng và luôn có chuyện vui để kể lại.",
+          "strengths": [
+            "Can đảm thử mới",
+            "Linh hoạt",
+            "Nhiều trải nghiệm"
+          ],
+          "weaknesses": [
+            "Thỉnh thoảng quên phương án B",
+            "Ví tiền cần được trấn an"
+          ],
+          "tags": [
+            "phiêu lưu",
+            "tự do",
+            "bất ngờ"
+          ],
+          "matchRules": [
+            {
+              "dimension": "ADVENTUROUS",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 85,
+              "weight": 3
+            },
+            {
+              "dimension": "CHILL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 45,
+              "weight": 1
+            }
+          ],
+          "priority": 30,
+          "isFallback": false
+        },
+        {
+          "id": "profile.chill-master",
+          "name": "Bậc Thầy Thảnh Thơi",
+          "emoji": "😴",
+          "shortDescription": "Bạn biết lúc nào nên cố và lúc nào nên gọi một giấc ngủ.",
+          "longDescription": "Bạn không để nhịp sống kéo mình chạy vô hạn. Bình tĩnh là siêu năng lực rất riêng của bạn.",
+          "strengths": [
+            "Giữ bình tĩnh",
+            "Biết nghỉ ngơi",
+            "Không dễ bị cuốn theo"
+          ],
+          "weaknesses": [
+            "Đôi lúc khởi động hơi lâu",
+            "Deadline có thể phải nhắc nhẹ"
+          ],
+          "tags": [
+            "chill",
+            "bình tĩnh",
+            "tận hưởng"
+          ],
+          "matchRules": [
+            {
+              "dimension": "CHILL",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 82,
+              "weight": 3
+            },
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 45,
+              "weight": 1
+            }
+          ],
+          "priority": 20,
+          "isFallback": false
+        },
+        {
+          "id": "profile.curiosity-radar",
+          "name": "Máy Quét Tò Mò",
+          "emoji": "🔎",
+          "shortDescription": "Một câu trả lời thường dẫn bạn tới ba câu hỏi thú vị hơn.",
+          "longDescription": "Bạn quan sát kỹ, thích hiểu bản chất và luôn phát hiện những chi tiết người khác bỏ qua.",
+          "strengths": [
+            "Học nhanh",
+            "Quan sát tốt",
+            "Đặt câu hỏi đúng"
+          ],
+          "weaknesses": [
+            "Dễ mở quá nhiều tab",
+            "Có thể phân tích lâu hơn cần thiết"
+          ],
+          "tags": [
+            "tò mò",
+            "khám phá",
+            "chi tiết"
+          ],
+          "matchRules": [
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 45,
+              "maxPercentage": 100,
+              "targetPercentage": 85,
+              "weight": 3
+            },
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 20,
+              "maxPercentage": 100,
+              "targetPercentage": 55,
+              "weight": 1
+            }
+          ],
+          "priority": 10,
+          "isFallback": false
+        },
+        {
+          "id": "profile.interesting-mystery",
+          "name": "Một Ẩn Số Thú Vị",
+          "emoji": "👀",
+          "shortDescription": "Bạn không chịu nằm gọn trong một chiếc hộp nào cả.",
+          "longDescription": "Vibe của bạn là một bản phối cân bằng: đủ thực tế để ổn, đủ bất ngờ để không bao giờ nhàm chán.",
+          "strengths": [
+            "Linh hoạt",
+            "Nhiều màu sắc",
+            "Khó đoán theo cách vui vẻ"
+          ],
+          "weaknesses": [
+            "Khó chọn một mood duy nhất",
+            "Bạn bè cần thêm dữ kiện để đoán"
+          ],
+          "tags": [
+            "cân bằng",
+            "bí ẩn",
+            "đa sắc"
+          ],
+          "matchRules": [
+            {
+              "dimension": "PRACTICAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "SOCIAL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "CHILL",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "CURIOUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "minPercentage": 0,
+              "maxPercentage": 100,
+              "targetPercentage": 50,
+              "weight": 1
+            }
+          ],
+          "priority": 0,
+          "isFallback": true
+        }
+      ],
+      "fallbackProfileId": "profile.interesting-mystery"
+    }
+  ]
+}

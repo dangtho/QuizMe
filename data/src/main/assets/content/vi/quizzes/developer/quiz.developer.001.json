@@ -1,0 +1,314 @@
+{
+  "id": "quiz.developer.001",
+  "title": "Bạn thuộc kiểu Developer nào?",
+  "description": "Bạn code bằng logic, cảm xúc hay cà phê?",
+  "thumbnailKey": "developer-type",
+  "estimatedTimeSeconds": 120,
+  "tags": [
+    "developer",
+    "coding",
+    "programming",
+    "funny"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 90,
+  "trendingScore": 94,
+  "createdAt": "2026-07-25T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.developer.001.q01",
+      "text": "Bug xuất hiện lúc 2 giờ sáng?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.developer.001.q01.a",
+          "text": "Debug ngay vì đang có flow",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.developer.001.q01.b",
+          "text": "Ghi chú rồi đi ngủ",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.developer.001.q01.c",
+          "text": "Restart thử trước đã",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.developer.001.q02",
+      "text": "Code chạy nhưng bạn không hiểu tại sao?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.developer.001.q02.a",
+          "text": "Viết test để tìm nguyên nhân",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.developer.001.q02.b",
+          "text": "Không chạm vào nữa",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.developer.001.q02.c",
+          "text": "Nhờ đồng đội review",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.developer.001.q03",
+      "text": "Bạn gặp một đoạn code cũ rất khó đọc?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.developer.001.q03.a",
+          "text": "Refactor từng bước",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.developer.001.q03.b",
+          "text": "Thêm comment cảnh báo",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.developer.001.q03.c",
+          "text": "Đóng file, lấy cà phê",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.developer.001.q04",
+      "text": "Pull request có 47 comments?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.developer.001.q04.a",
+          "text": "Xử lý lần lượt, học được nhiều",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.developer.001.q04.b",
+          "text": "Thở sâu rồi mở comment đầu tiên",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.developer.001.q04.c",
+          "text": "Nhắn reviewer xin một cuộc gọi",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.developer.001.q05",
+      "text": "Câu nói quen thuộc nhất của bạn?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.developer.001.q05.a",
+          "text": "Máy em chạy mà",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.developer.001.q05.b",
+          "text": "Để em thêm test",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.developer.001.q05.c",
+          "text": "Có cache ở đâu không?",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "developer",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 5,
+  "themeId": "energetic"
+}
