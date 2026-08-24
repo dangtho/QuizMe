@@ -1,6 +1,7 @@
 package com.dangtho.quizeme.domain.model
 
 import kotlin.time.Duration
+import java.time.Instant
 
 @JvmInline
 value class QuizId(val value: String) {
@@ -33,9 +34,13 @@ value class ThumbnailKey(val value: String) {
 enum class QuizCategory {
     Personality,
     Love,
+    Lifestyle,
+    Food,
     Developer,
+    Anime,
     Survival,
     Money,
+    Social,
     Funny,
 }
 
@@ -55,6 +60,16 @@ data class Quiz(
     val estimatedTime: Duration,
     val tags: Set<String>,
     val status: QuizStatus,
+    val popularityScore: Int = 0,
+    val trendingScore: Int = 0,
+    val createdAt: Instant = Instant.EPOCH,
+)
+
+enum class QuizSort { Relevance, Popular, Newest, Alphabetical }
+
+data class QuizFilter(
+    val category: QuizCategory? = null,
+    val maximumDuration: Duration? = null,
 )
 
 data class Question(

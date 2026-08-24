@@ -1,0 +1,313 @@
+{
+  "id": "quiz.survival.002",
+  "title": "Mất điện ba ngày, bạn xoay xở thế nào?",
+  "description": "Không Wi-Fi, pin còn 12% và tủ lạnh bắt đầu đáng lo.",
+  "thumbnailKey": "survival-blackout",
+  "estimatedTimeSeconds": 90,
+  "tags": [
+    "survival",
+    "blackout",
+    "everyday"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 68,
+  "trendingScore": 74,
+  "createdAt": "2026-08-10T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.survival.002.q01",
+      "text": "Điện vừa tắt toàn khu, bạn làm gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.survival.002.q01.a",
+          "text": "Kiểm tra thông báo và cầu dao",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.002.q01.b",
+          "text": "Tìm đèn pin",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.002.q01.c",
+          "text": "Nhắn hỏi hàng xóm",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.002.q02",
+      "text": "Điện thoại chỉ còn 12% pin?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.survival.002.q02.a",
+          "text": "Bật tiết kiệm pin và tắt dữ liệu",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.002.q02.b",
+          "text": "Dùng pin dự phòng",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.002.q02.c",
+          "text": "Ghi số quan trọng ra giấy",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.002.q03",
+      "text": "Đồ trong tủ lạnh nên xử lý sao?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.survival.002.q03.a",
+          "text": "Ưu tiên ăn món dễ hỏng",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.002.q03.b",
+          "text": "Hạn chế mở tủ",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.002.q03.c",
+          "text": "Chia sẻ nấu chung với hàng xóm",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.002.q04",
+      "text": "Tối đến không có mạng?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.survival.002.q04.a",
+          "text": "Đọc sách hoặc chơi bài",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.002.q04.b",
+          "text": "Ngủ sớm hiếm có",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.002.q04.c",
+          "text": "Ngồi nói chuyện với mọi người",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.002.q05",
+      "text": "Món đồ bạn ước đã chuẩn bị?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.survival.002.q05.a",
+          "text": "Đèn sạc năng lượng mặt trời",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.002.q05.b",
+          "text": "Thêm nước uống",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.002.q05.c",
+          "text": "Một chiếc radio nhỏ",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "survival",
+  "featured": false,
+  "contentVersion": "1.0.0",
+  "displayOrder": 8,
+  "themeId": "bold"
+}

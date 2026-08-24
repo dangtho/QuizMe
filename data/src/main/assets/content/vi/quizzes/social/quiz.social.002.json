@@ -1,0 +1,843 @@
+{
+  "id": "quiz.social.002",
+  "title": "Pin giao tiếp của bạn sạc bằng cách nào?",
+  "description": "Khám phá nhịp kết nối giúp bạn vui mà vẫn giữ đủ năng lượng cho mình.",
+  "categoryId": "social",
+  "thumbnailKey": "social_battery",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "giao tiếp",
+    "năng lượng",
+    "bạn bè"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 20,
+  "featured": false,
+  "themeId": "calm",
+  "popularityScore": 63,
+  "trendingScore": 58,
+  "createdAt": "2026-08-20T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.social.002.q01",
+      "text": "Bạn nhận lời mời tới một buổi gặp đông người, cảm giác đầu tiên là gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.social.002.q01.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q01.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q01.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q01.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q02",
+      "text": "Đến nơi chỉ quen một người, bạn bắt đầu thế nào?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.social.002.q02.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q02.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q02.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q02.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q03",
+      "text": "Cuộc trò chuyện kéo dài hơn dự kiến, bạn xử lý ra sao?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.social.002.q03.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q03.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q03.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q03.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q04",
+      "text": "Một cuối tuần có ba cuộc hẹn, bạn sắp xếp thế nào?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.social.002.q04.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q04.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q04.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q04.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q05",
+      "text": "Bạn gặp người có cùng sở thích, phản ứng của bạn là gì?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.social.002.q05.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q05.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q05.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q05.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q06",
+      "text": "Không gian quá ồn, bạn làm gì để thoải mái hơn?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.social.002.q06.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q06.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q06.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q06.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q07",
+      "text": "Bạn bè rủ thêm người mới vào phút cuối, bạn nghĩ sao?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.social.002.q07.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q07.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q07.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q07.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q08",
+      "text": "Sau một buổi gặp vui, bạn muốn làm gì tiếp theo?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.social.002.q08.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q08.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q08.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q08.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q09",
+      "text": "Khi cần từ chối một lời rủ, bạn nói thế nào?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.social.002.q09.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q09.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q09.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q09.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.002.q10",
+      "text": "Điều gì khiến một cuộc gặp trở thành kỷ niệm đẹp?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.social.002.q10.a1",
+          "text": "Biết trước lịch trình sẽ thấy yên tâm",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q10.a2",
+          "text": "Gặp đúng hội là năng lượng tăng ngay",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q10.a3",
+          "text": "Một cuộc trò chuyện mới luôn đáng thử",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.002.q10.a4",
+          "text": "Cần khoảng nghỉ riêng để sạc lại",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

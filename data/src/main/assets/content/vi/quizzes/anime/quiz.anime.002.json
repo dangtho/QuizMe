@@ -1,0 +1,843 @@
+{
+  "id": "quiz.anime.002",
+  "title": "Nếu bước vào thế giới giả tưởng, bạn giữ vai trò gì?",
+  "description": "Chọn cách bạn khám phá một thế giới hoàn toàn mới bằng vibe riêng.",
+  "categoryId": "anime",
+  "thumbnailKey": "anime_world",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "giả tưởng",
+    "vai trò",
+    "anime"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 18,
+  "featured": false,
+  "themeId": "bold",
+  "popularityScore": 65,
+  "trendingScore": 60,
+  "createdAt": "2026-08-18T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.anime.002.q01",
+      "text": "Bạn tỉnh dậy ở một thị trấn xa lạ, việc đầu tiên là gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.anime.002.q01.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q01.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q01.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q01.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q02",
+      "text": "Một tấm bản đồ chỉ còn một nửa, bạn xử lý sao?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.anime.002.q02.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q02.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q02.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q02.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q03",
+      "text": "Người dân nhờ giúp một nhiệm vụ khó hiểu, bạn phản ứng thế nào?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.anime.002.q03.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q03.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q03.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q03.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q04",
+      "text": "Bạn có thể học một kỹ năng mới, bạn chọn theo tiêu chí gì?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.anime.002.q04.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q04.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q04.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q04.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q05",
+      "text": "Con đường ngắn có vẻ nguy hiểm, bạn quyết định ra sao?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.anime.002.q05.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q05.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q05.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q05.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q06",
+      "text": "Một lễ hội địa phương sắp bắt đầu, bạn sẽ làm gì?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.anime.002.q06.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q06.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q06.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q06.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q07",
+      "text": "Bạn tìm thấy thông điệp không rõ người gửi, bước tiếp theo là gì?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.anime.002.q07.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q07.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q07.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q07.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q08",
+      "text": "Đội cần chọn nơi dừng chân, ý kiến của bạn ra sao?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.anime.002.q08.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q08.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q08.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q08.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q09",
+      "text": "Một kho báu có lời cảnh báo, bạn có mở không?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.anime.002.q09.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q09.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q09.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q09.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.anime.002.q10",
+      "text": "Khi trở về, món quà bạn muốn mang theo là gì?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.anime.002.q10.a1",
+          "text": "Người lập bản đồ và kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q10.a2",
+          "text": "Sứ giả kết nối các nhóm",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q10.a3",
+          "text": "Nhà thám hiểm đi tới vùng chưa biết",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.anime.002.q10.a4",
+          "text": "Người giữ bình tĩnh và bảo vệ căn cứ",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

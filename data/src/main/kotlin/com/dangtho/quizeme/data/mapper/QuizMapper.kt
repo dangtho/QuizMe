@@ -23,6 +23,7 @@ import com.dangtho.quizeme.domain.model.QuizScoringConfiguration
 import com.dangtho.quizeme.domain.model.ScoreContribution
 import com.dangtho.quizeme.domain.model.ScoringRule
 import kotlin.time.Duration.Companion.seconds
+import java.time.Instant
 
 fun QuizDto.toDomain(): QuizDetail {
     val quizId = QuizId(id)
@@ -33,12 +34,15 @@ fun QuizDto.toDomain(): QuizDetail {
         id = quizId,
         title = title,
         description = description,
-        category = requireNotNull(category.toQuizCategory()),
+        category = requireNotNull(categoryId.toQuizCategory()),
         thumbnailKey = ThumbnailKey(thumbnailKey),
         questionCount = domainQuestions.size,
         estimatedTime = estimatedTimeSeconds.seconds,
         tags = tags.toSet(),
-        status = requireNotNull(status.toQuizStatus()),
+        status = requireNotNull(status.toQuizStatus(featured)),
+        popularityScore = popularityScore,
+        trendingScore = trendingScore,
+        createdAt = Instant.parse(createdAt),
     )
     return QuizDetail(quiz = quiz, questions = domainQuestions)
 }
@@ -50,7 +54,7 @@ private fun QuestionDto.toDomain(quizId: QuizId): Question {
         quizId = quizId,
         text = text,
         order = order,
-        options = options.map { it.toDomain(questionId) },
+        options = options.sortedBy(OptionDto::order).map { it.toDomain(questionId) },
     )
 }
 

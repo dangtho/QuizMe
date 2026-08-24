@@ -1,0 +1,843 @@
+{
+  "id": "quiz.social.001",
+  "title": "Trong nhóm chat, bạn là nhân vật nào?",
+  "description": "Tin nhắn, meme và những lần cả nhóm cùng im lặng sẽ bật mí vibe xã hội của bạn.",
+  "categoryId": "social",
+  "thumbnailKey": "social_chat",
+  "estimatedTimeSeconds": 180,
+  "tags": [
+    "nhóm chat",
+    "bạn bè",
+    "meme"
+  ],
+  "status": "PUBLISHED",
+  "contentVersion": "1.0.0",
+  "displayOrder": 19,
+  "featured": false,
+  "themeId": "playful",
+  "popularityScore": 64,
+  "trendingScore": 59,
+  "createdAt": "2026-08-19T00:00:00Z",
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "quiz.social.001.q01",
+      "text": "Nhóm chat có một trăm tin chưa đọc, bạn làm gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.social.001.q01.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q01.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q01.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q01.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q02",
+      "text": "Mọi người hỏi tối nay đi đâu, bạn phản hồi thế nào?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.social.001.q02.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q02.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q02.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q02.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q03",
+      "text": "Một meme mới xuất hiện, phản ứng của bạn là gì?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.social.001.q03.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q03.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q03.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q03.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q04",
+      "text": "Cuộc trò chuyện bắt đầu lệch chủ đề, bạn xử lý sao?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.social.001.q04.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q04.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q04.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q04.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q05",
+      "text": "Có thành viên mới vào nhóm, bạn chào theo kiểu nào?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.social.001.q05.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q05.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q05.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q05.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q06",
+      "text": "Kế hoạch đổi vào phút cuối, bạn nhắn gì?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.social.001.q06.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q06.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q06.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q06.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q07",
+      "text": "Cả nhóm im lặng suốt hai ngày, bạn có mở lời không?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.social.001.q07.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q07.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q07.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q07.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q08",
+      "text": "Một người cần lời khuyên nhẹ nhàng, bạn phản hồi ra sao?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.social.001.q08.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q08.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q08.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q08.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q09",
+      "text": "Thông báo nhóm reo lúc nửa đêm, bạn làm gì?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.social.001.q09.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q09.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q09.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q09.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quiz.social.001.q10",
+      "text": "Nếu nhóm chat có danh hiệu cuối năm, bạn nhận danh hiệu gì?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.social.001.q10.a1",
+          "text": "Người tổng hợp và chốt kế hoạch",
+          "order": 1,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q10.a2",
+          "text": "Máy phát meme giữ nhóm luôn vui",
+          "order": 2,
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q10.a3",
+          "text": "Người đọc kỹ rồi hỏi đúng trọng tâm",
+          "order": 3,
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 2
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "id": "quiz.social.001.q10.a4",
+          "text": "Thành viên im lặng nhưng luôn có mặt",
+          "order": 4,
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

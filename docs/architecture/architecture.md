@@ -5,8 +5,15 @@
 The app uses Kotlin, Jetpack Compose, Material 3, Clean Architecture, and MVVM.
 Phase 0 established physical Gradle boundaries, Phase 1 added the application
 shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
-generic in-memory Quiz Player, and Phase 4 adds pure scoring and result engines
-without changing dependency direction.
+generic in-memory Quiz Player, Phase 4 added pure scoring and result engines,
+and Phase 5 adds Room-backed Result History and Favorites without changing
+dependency direction. Phase 6 adds offline Search and Discovery, and Phase 7
+adds local result-card generation and native Android sharing. Phase 8 adds
+startup coordination, local onboarding preferences, quiz deep links, and
+history-backed retention. Phase 9 replaces the monolithic catalog asset with a
+versioned, manifest-driven, validated content package while preserving the same boundaries.
+Phase 10 adds a pure local recommendation engine, bounded aggregate preference
+signals, and discovery sections without changing module dependencies.
 
 ```text
 Android composition root
@@ -37,8 +44,8 @@ independent of whether content eventually comes from JSON or an API.
 - `:data` owns repository implementations, sources, source models, and mappers.
 - `:features` owns Compose, ViewModels, UI state/events, and feature navigation.
 
-`:app` owns the manual composition root and supplies data-backed use
-cases to feature routes. No DI framework is required for this scope.
+`:app` owns the manual, application-scoped composition root and supplies
+data-backed use cases to feature routes. No DI framework is required.
 
 The first `:features` module may split by feature later when build scale or
 ownership justifies it. `:data` does not depend on the UI-oriented `:core`.
@@ -58,10 +65,11 @@ creates one app-level scaffold and snackbar host, and mounts the centralized
 Navigation Compose host. Home, Explore, and Profile are top-level destinations;
 bottom navigation uses save/restore state and single-top behavior.
 
-Quiz Detail and Quiz Player are registered centrally. Phase 4 renders Result as
-the completed state of the player navigation entry, using a separate Result
-ViewModel and screen. This keeps the in-memory completion payload out of route
-arguments. History, Favorites, Search, and Settings remain reserved.
+Quiz Detail and Quiz Player are registered centrally. A newly generated Result
+remains the completed state of the player navigation entry, keeping answers out
+of route arguments. Persisted results use `result/{resultId}`. History and
+Favorites are registered feature routes. Profile opens the Settings route,
+where users can switch the application UI between Vietnamese and English.
 
 The `:core` design system owns Material color schemes, typography, shapes,
 spacing, semantic success/warning/info colors, buttons, dialog conventions,
@@ -70,16 +78,20 @@ do not define competing themes.
 
 ## Runtime flow
 
-Phase 2 runtime flow is:
+The Phase 9 content runtime flow is:
 
 ```text
-JSON asset
+content/vi/manifest.json
   ↓
-AssetQuizContentReader
+AssetContentReader
   ↓
-JsonQuizLocalDataSource
+ManifestContentLoader
   ↓
-DTO validation and mapping
+ContentBundleDto + structured ContentValidator
+  ↓
+LocalContentDataSource
+  ↓
+explicit DTO-to-Domain mapping
   ↓
 QuizRepositoryImpl
   ↓
@@ -90,7 +102,9 @@ ViewModel / immutable UiState
 Generic Compose UI
 ```
 
-The repository caches only successfully parsed and validated content. Failures
+The loader reads categories, profile sets, and every manifest-listed quiz on
+`Dispatchers.IO`. The repository caches only successfully parsed, validated,
+and mapped content. Failures
 remain retryable and are mapped to typed domain errors; raw parser exceptions
 never reach presentation.
 
@@ -98,6 +112,12 @@ Quiz text, questions, options, tags, categories, status, and thumbnail keys are
 source data. Home, Explore, and Quiz Detail render generic models, so a new quiz
 in an existing category does not require a new Kotlin screen. Presentation maps
 domain categories to Android labels and icons without putting UI types in domain.
+
+`schemaVersion` gates parser compatibility. `contentVersion` identifies the
+editorial release through the Android-free `ContentVersionProvider` contract.
+Current assets are authoritative and immutable at runtime. A future remote
+source may implement the same data-source/repository boundary only after a
+separate phase approves networking, caching, and trust policy.
 
 ## Quiz Player flow
 
@@ -152,10 +172,75 @@ and normalizes each arbitrary dimension against its content-defined range.
 uses priority and stable profile ID for deterministic ties. Neither engine
 depends on Android, Compose, JSON, or ViewModel.
 
-The result stays scoped to the Quiz Player navigation back-stack entry in Phase
-4. This survives normal configuration changes without serializing a large
-result into navigation. Process-death restoration and stable stored result IDs
-belong to Phase 5 persistence.
+The newly generated result stays scoped to the Quiz Player navigation entry.
+Phase 5 saves its immutable snapshot before publishing normal success. A failed
+save still renders the generated result with a non-blocking warning.
+
+## Local persistence flow
+
+```text
+Presentation
+  ↓
+Focused use case
+  ↓
+Domain repository contract
+  ↓
+Data repository implementation
+  ↓
+LocalDataSource
+  ↓
+Room DAO / VibeCheckDatabase
+```
+
+`quiz_results` stores one row per completed attempt with a unique result ID,
+snapshot display data, completion time, and `scoringVersion`. Historical detail
+loads that snapshot by result ID and never reruns scoring or result matching.
+
+`favorite_quizzes` stores stable quiz IDs and creation timestamps. Room is the
+favorite source of truth; the offline catalog resolves quiz-card metadata.
+Profile counts use database count queries instead of loading all history rows.
+
+## Search and discovery flow
+
+```text
+SearchScreen / Home / CategoryQuizScreen
+  ↓
+Feature ViewModel
+  ↓
+Search and discovery use cases
+  ↓
+QuizRepository
+  ↓
+Cached validated JSON catalog
+```
+
+`SearchNormalizer` and `SearchQuizzesUseCase` own accent-insensitive matching,
+ranking, filtering, and sorting. Home composes content-driven Featured,
+Trending, Popular, New, Categories, and optional Favorites sections. Quiz cards
+emit callbacks only; ViewModels update favorites through the existing Room-backed
+repository. Search and category routes pass stable IDs to the shared Quiz Detail.
+
+Recent searches follow `ViewModel → UseCase → RecentSearchRepository →
+LocalDataSource → Room`. They do not share or log user queries.
+
+Phase 10 extends discovery as follows:
+
+```text
+Quiz open / completion / favorite / explicit search
+  ↓ focused Domain use case
+DiscoveryRepository
+  ↓ bounded Preferences DataStore aggregate
+GetDiscoveryHomeUseCase
+  ↓ catalog + favorites + history + signals
+RecommendationEngine
+  ↓ deterministic DiscoverySection / Recommendation IDs and reasons
+HomeViewModel → localized UiState → Compose
+```
+
+The engine is Android-free and contains centralized weights, recency buckets,
+completion penalty, diversity, and deterministic exploration. Quiz Detail and
+Result use the same engine for related content. Search ordering, deep links,
+sharing, Room history, and Room favorites remain independent.
 
 ## Boundaries
 
@@ -167,13 +252,94 @@ belong to Phase 5 persistence.
 - Data maps source representations into domain models.
 - Exceptions become explicit error states; they are never silently swallowed.
 
+## Result sharing flow
+
+```text
+Result / Historical Result
+  ↓ stable resultId
+ShareResult
+  ↓ immutable QuizResultHistory snapshot
+ShareCardData + ShareTextGenerator
+  ↓
+ShareCardGenerator abstraction
+  ↓ Android 1080 × 1350 PNG renderer
+cache/share_images/
+  ↓ FileProvider content:// URI
+  ├── Share Preview
+  ├── Native Android Share Sheet
+  └── MediaStore Pictures/VibeCheck
+```
+
+The domain share model contains no Bitmap, URI, Context, resource, or Compose
+type. Presentation limits the card to the five highest dimension percentages
+with stable source-order ties; the underlying result remains unchanged. Newly
+generated snapshots that fail Room persistence are retained in a bounded
+in-memory fallback so their stable result reference remains shareable during
+the current process. Historical sharing always resolves the stored snapshot
+and never reruns scoring.
+
+Android generation, FileProvider URI creation, native sharing, and MediaStore
+saving are behind presentation-facing abstractions. The generated card uses a
+fixed VibeCheck light palette, so its appearance does not change with system
+theme; Share Preview itself continues to follow Light, Dark, or System mode.
+
+## Deep-link and startup flow
+
+```text
+ACTION_VIEW Intent
+  ↓ MainActivity forwards dataString only
+StartupViewModel + SavedStateHandle
+  ↓ DeepLinkParser
+DeepLinkDestination.Quiz
+  ↓ onboarding complete?
+  ├── no → Onboarding → Preferences DataStore → pending destination
+  └── yes
+Quiz Detail route (quizId + DEEP_LINK entry point)
+  ↓ GetQuizByIdUseCase
+Validated local JSON catalog
+```
+
+Domain owns the parser, builder, destination, and `QuizEntryPoint` without
+Android URI or Intent types. MainActivity contains no catalog lookup or routing
+business logic. The startup ViewModel gives the latest accepted link a monotonic
+token, retains it in `SavedStateHandle`, and clears it only after Navigation
+Compose consumes it. A deep link replaces an already-visible Quiz Detail rather
+than stacking duplicate detail destinations.
+
+Preferences DataStore stores only `has_completed_onboarding`. Pending links are
+transient SavedState, not permanent tracking data. Home combines existing Room
+result history and favorite flows with the local catalog to show up to three
+distinct recently played quizzes and useful favorites.
+
+## Application language flow
+
+```text
+Profile → Settings → Vietnamese / English
+  ↓
+AppLocaleManager
+  ↓
+AppCompatDelegate application locales
+  ↓
+Activity recreation → localized Compose resources
+```
+
+Android/AppCompat is the locale source of truth and persists the app language;
+there is no duplicate language preference in DataStore. AGP generates a locale
+config containing only `vi` and `en`, with Vietnamese as the unqualified
+fallback. Locale-sensitive share copy is created from the current Activity
+context instead of being cached in the application-scoped container. Bundled
+quiz content remains Vietnamese under `content/vi`; English content requires a
+future parallel `content/en` package with the same stable content IDs.
+
 ## Decisions deferred
 
-Dependency-injection framework, database, HTTP client, result/history
-persistence, and sharing remain deferred. Kotlinx Serialization still serves one local JSON
-source; Hilt, Room, Retrofit, and DataStore are not requirements.
+Dependency-injection framework, HTTP client, backend/cloud sync, verified HTTPS
+App Links, and authentication remain deferred. Room is the approved result/favorite
+database and Preferences DataStore owns the approved onboarding flag.
+Kotlinx Serialization serves catalog JSON and internal snapshot columns without
+introducing another serializer.
 
 The physical module migration was completed during Phase 0. Phase 3 reuses the
 Phase 2 `QuizDetail`, `Question`, and `Option` models. Process-death restoration
-is intentionally deferred; stable IDs and immutable session models leave room
-for future SavedState or persistence without changing the player UI.
+remains intentionally in-memory; only successfully completed results are
+persisted.

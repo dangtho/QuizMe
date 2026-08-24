@@ -1,0 +1,314 @@
+{
+  "id": "quiz.money.002",
+  "title": "Cuối tháng còn 50K, bạn sẽ làm gì?",
+  "description": "Một bài kiểm tra nhẹ về khả năng biến ngân sách nhỏ thành kế hoạch lớn.",
+  "thumbnailKey": "money-end-month",
+  "estimatedTimeSeconds": 75,
+  "tags": [
+    "money",
+    "budget",
+    "end-month",
+    "funny"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 80,
+  "trendingScore": 89,
+  "createdAt": "2026-08-21T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.money.002.q01",
+      "text": "Còn ba ngày và 50K, bữa tối là gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.money.002.q01.a",
+          "text": "Nấu từ đồ còn trong bếp",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.002.q01.b",
+          "text": "Tìm combo tiết kiệm",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.002.q01.c",
+          "text": "Mì gói được nâng cấp",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.002.q02",
+      "text": "App giao đồ ăn gửi mã giảm giá?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.money.002.q02.a",
+          "text": "Xóa thông báo ngay",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.002.q02.b",
+          "text": "Tính tổng sau phí trước",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.002.q02.c",
+          "text": "Chỉ xem cho vui",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.002.q03",
+      "text": "Bạn bè rủ cà phê?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.money.002.q03.a",
+          "text": "Rủ sang nhà uống",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.002.q03.b",
+          "text": "Chọn quán bình dân",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.002.q03.c",
+          "text": "Đi nhưng gọi món nhỏ nhất",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.002.q04",
+      "text": "Bạn tìm thấy 20K trong túi áo cũ?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.money.002.q04.a",
+          "text": "Cứu tinh cho bữa sáng",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.002.q04.b",
+          "text": "Cất lại như quỹ dự phòng",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.002.q04.c",
+          "text": "Mua một niềm vui nhỏ",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.002.q05",
+      "text": "Bài học cuối tháng của bạn?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.money.002.q05.a",
+          "text": "Lập ngân sách rõ hơn",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.002.q05.b",
+          "text": "Giảm vài khoản linh tinh",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.002.q05.c",
+          "text": "Tháng sau mình sẽ khác",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "money",
+  "featured": false,
+  "contentVersion": "1.0.0",
+  "displayOrder": 10,
+  "themeId": "playful"
+}

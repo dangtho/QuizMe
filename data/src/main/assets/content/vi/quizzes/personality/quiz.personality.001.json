@@ -1,0 +1,541 @@
+{
+  "id": "quiz.personality.001",
+  "title": "Bạn là người lên kế hoạch hay tùy cơ ứng biến?",
+  "description": "Xem bạn sống bằng checklist hay để vũ trụ tự sắp lịch nhé.",
+  "thumbnailKey": "personality-planner",
+  "estimatedTimeSeconds": 90,
+  "tags": [
+    "personality",
+    "lifestyle",
+    "funny"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 92,
+  "trendingScore": 88,
+  "createdAt": "2026-08-01T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.personality.001.q01",
+      "text": "Nhóm chat rủ đi ăn sau 15 phút, bạn làm gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.personality.001.q01.a",
+          "text": "Đi luôn, thay đồ trên đường tính tiếp",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q01.b",
+          "text": "Hỏi địa chỉ, menu và giờ về trước",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q01.c",
+          "text": "Đọc tin nhắn rồi chờ xem mọi người chốt chưa",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q02",
+      "text": "Cuối tuần lý tưởng của bạn trông thế nào?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.personality.001.q02.a",
+          "text": "Lịch kín từ sáng đến tối",
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q02.b",
+          "text": "Không lịch, thức dậy rồi quyết định",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q02.c",
+          "text": "Một kế hoạch chính và nhiều khoảng nghỉ",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CHILL",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q03",
+      "text": "Kế hoạch bất ngờ bị đổi phút cuối?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.personality.001.q03.a",
+          "text": "Mở ngay phương án B",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q03.b",
+          "text": "Hay quá, đổi gió thôi",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q03.c",
+          "text": "Cần năm phút để tâm hồn tải lại",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q04",
+      "text": "Khi đi du lịch, hành lý của bạn là…",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.personality.001.q04.a",
+          "text": "Checklist đầy đủ, túi nào ra túi đó",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q04.b",
+          "text": "Vài bộ đồ và niềm tin",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q04.c",
+          "text": "Chuẩn bị kỹ nhưng vẫn quên sạc",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 4
+            },
+            {
+              "dimension": "CHILL",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q05",
+      "text": "Deadline còn một tuần, bạn bắt đầu lúc nào?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.personality.001.q05.a",
+          "text": "Hôm nay, chia nhỏ việc luôn",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q05.b",
+          "text": "Khi áp lực đủ tạo động lực",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q05.c",
+          "text": "Làm trước một chút rồi nghỉ rất lâu",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            },
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q06",
+      "text": "Một ứng dụng mới ai cũng nhắc tới?",
+      "order": 6,
+      "options": [
+        {
+          "id": "quiz.personality.001.q06.a",
+          "text": "Đọc đánh giá và thử ngay tính năng hữu ích",
+          "scores": [
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q06.b",
+          "text": "Đợi bạn bè dùng trước rồi hỏi cảm nhận",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q06.c",
+          "text": "Tải về khám phá không cần hướng dẫn",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q07",
+      "text": "Bạn có một buổi chiều hoàn toàn trống?",
+      "order": 7,
+      "options": [
+        {
+          "id": "quiz.personality.001.q07.a",
+          "text": "Xử lý việc nhỏ đã để dành",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q07.b",
+          "text": "Pha đồ uống và nghỉ không áy náy",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q07.c",
+          "text": "Đi đâu đó chưa từng ghé",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q08",
+      "text": "Nhóm bạn không thống nhất được chỗ ăn?",
+      "order": 8,
+      "options": [
+        {
+          "id": "quiz.personality.001.q08.a",
+          "text": "Gửi ba lựa chọn và mở bình chọn",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q08.b",
+          "text": "Chỗ nào cũng được, miễn ngồi thoải mái",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q08.c",
+          "text": "Đề xuất quán mới chưa ai thử",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q09",
+      "text": "Gặp một chủ đề mình chưa hiểu?",
+      "order": 9,
+      "options": [
+        {
+          "id": "quiz.personality.001.q09.a",
+          "text": "Tìm nguồn đáng tin và ghi lại ý chính",
+          "scores": [
+            {
+              "dimension": "CURIOUS",
+              "points": 6
+            },
+            {
+              "dimension": "PRACTICAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q09.b",
+          "text": "Hỏi người biết rồi nghe họ kể",
+          "scores": [
+            {
+              "dimension": "SOCIAL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q09.c",
+          "text": "Nhảy vào thử để tự rút kinh nghiệm",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.personality.001.q10",
+      "text": "Một năm nữa bạn muốn mình nhớ điều gì nhất?",
+      "order": 10,
+      "options": [
+        {
+          "id": "quiz.personality.001.q10.a",
+          "text": "Mình đã hoàn thành điều quan trọng",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.personality.001.q10.b",
+          "text": "Mình đã sống nhẹ nhàng và đủ vui",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.personality.001.q10.c",
+          "text": "Mình đã thử một điều thật khác",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -20,
+        "maxScore": 20
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 60
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 20
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 60
+      }
+    ]
+  },
+  "categoryId": "personality",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 1,
+  "themeId": "playful"
+}

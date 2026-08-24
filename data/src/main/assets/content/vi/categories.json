@@ -1,0 +1,14 @@
+{
+  "categories": [
+    {"id":"personality","name":"Tính cách","icon":"brain","description":"Những góc nhỏ tạo nên vibe riêng của bạn.","order":1},
+    {"id":"relationship","name":"Tình yêu","icon":"heart","description":"Các tình huống vui về kết nối và yêu thương.","order":2},
+    {"id":"lifestyle","name":"Lối sống","icon":"lifestyle","description":"Nhịp sống, cuối tuần và cách bạn tận hưởng mỗi ngày.","order":3},
+    {"id":"food","name":"Ăn uống","icon":"food","description":"Chiếc bụng đói nói gì về vibe của bạn?","order":4},
+    {"id":"developer","name":"Developer","icon":"developer","description":"Code, bug, deadline và những câu chuyện chỉ team tech hiểu.","order":5},
+    {"id":"anime","name":"Anime","icon":"anime","description":"Archetype vui trong những thế giới tưởng tượng nguyên bản.","order":6},
+    {"id":"survival","name":"Sinh tồn","icon":"zombie","description":"Bạn xoay xở thế nào khi kế hoạch bất ngờ đổi hướng?","order":7},
+    {"id":"money","name":"Tiền bạc","icon":"money","description":"Những lựa chọn chi tiêu nhẹ nhàng, không hỏi thông tin tài chính riêng tư.","order":8},
+    {"id":"social","name":"Xã hội","icon":"social","description":"Vibe của bạn giữa nhóm chat, cuộc hẹn và hội bạn.","order":9},
+    {"id":"fun","name":"Vui nhộn","icon":"laugh","description":"Quiz nhẹ nhàng để cười và chia sẻ cùng bạn bè.","order":10}
+  ]
+}

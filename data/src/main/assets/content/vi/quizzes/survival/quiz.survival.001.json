@@ -1,0 +1,313 @@
+{
+  "id": "quiz.survival.001",
+  "title": "Bạn sống sót bao lâu trong Zombie Apocalypse?",
+  "description": "Chọn đồng đội, đồ tiếp tế và chiến thuật trước khi cửa rung nhé.",
+  "thumbnailKey": "survival-zombie",
+  "estimatedTimeSeconds": 120,
+  "tags": [
+    "survival",
+    "zombie",
+    "adventure"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 87,
+  "trendingScore": 79,
+  "createdAt": "2026-06-15T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.survival.001.q01",
+      "text": "Tin zombie xuất hiện, việc đầu tiên của bạn?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.survival.001.q01.a",
+          "text": "Kiểm tra nguồn tin và gọi người thân",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.001.q01.b",
+          "text": "Tích nước và đồ ăn",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.001.q01.c",
+          "text": "Đóng cửa rồi lập kế hoạch",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.001.q02",
+      "text": "Bạn chọn nơi trú ẩn nào?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.survival.001.q02.a",
+          "text": "Nhà có cửa chắc và sân thượng",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.001.q02.b",
+          "text": "Siêu thị gần nguồn đồ",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.001.q02.c",
+          "text": "Rời thành phố càng sớm càng tốt",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.001.q03",
+      "text": "Một món phải mang theo?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.survival.001.q03.a",
+          "text": "Bộ sơ cứu",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.001.q03.b",
+          "text": "Đèn pin đa năng",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.001.q03.c",
+          "text": "Bản đồ giấy",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.001.q04",
+      "text": "Đồng đội lý tưởng là ai?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.survival.001.q04.a",
+          "text": "Người bình tĩnh biết sơ cứu",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.001.q04.b",
+          "text": "Người khỏe và nhanh",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.001.q04.c",
+          "text": "Người hài hước giữ tinh thần",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.survival.001.q05",
+      "text": "Nghe tiếng động ngoài cửa lúc nửa đêm?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.survival.001.q05.a",
+          "text": "Quan sát qua camera hoặc khe an toàn",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.survival.001.q05.b",
+          "text": "Đánh thức cả nhóm",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.survival.001.q05.c",
+          "text": "Giữ im lặng và chuẩn bị đường lui",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "survival",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 7,
+  "themeId": "bold"
+}

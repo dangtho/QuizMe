@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 4 — Scoring Engine and Personality Result.
+The current implementation is Phase 10 — Advanced Discovery and Personalized Recommendation.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -187,3 +187,84 @@ Use `.codex/workflows/feature.md` for features and
 - Never switch branches unless explicitly requested.
 - Never reset, rebase, force-push, or delete unrelated work.
 - Keep changes scoped to the requested task.
+
+## Local persistence rules
+
+- Room entities never leave `:data`; Domain and Presentation consume domain models only.
+- Presentation and ViewModels never access a Room DAO directly.
+- Room is the single source of truth for History and Favorites.
+- Result history stores immutable historical display data, including `scoringVersion`.
+- Historical results are loaded from their stored snapshot and are never recalculated automatically.
+- Favorite state is observed through the repository/database boundary, not a separate local Boolean.
+- Production database configuration must not use destructive migration fallback.
+- Persistence failures must become usable UI error or non-blocking warning states, never crashes.
+
+## Search and discovery rules
+
+- Search normalization, matching, filtering, ranking, and sorting belong in Domain.
+- Search normalization is reusable and must not be duplicated in ViewModels.
+- Composables and quiz cards never perform ranking or access repositories directly.
+- Discovery navigation passes stable quiz and category IDs, never complete domain objects.
+- Favorites remain repository/Room-backed across Home, Search, Category, Detail, and Favorites.
+- Discovery and recent searches work fully offline.
+- Featured, Popular, Trending, and New are content metadata; never hard-code quiz IDs or imply real analytics.
+
+## Sharing rules
+
+- Never access Android `Context` from Domain.
+- `ShareCardGenerator` must remain behind an abstraction; UI contains no image generation logic.
+- Share files use a narrowly configured `FileProvider`; never expose `file://` URIs.
+- Sharing and saving happen only after explicit user actions. Never upload results automatically.
+- Generated cards are deterministic and use immutable result snapshots.
+- Historical results always use persisted snapshots and never rerun scoring.
+- Share content must remain entertainment-only and make no medical or clinical claims.
+- The native Android Share Sheet is the default sharing mechanism.
+- Do not add platform-specific social SDKs without an explicit future requirement.
+
+## Deep-link and onboarding rules
+
+- Parse deep links outside Composables; UI never parses raw URI strings.
+- Deep-link navigation is one-shot and uses stable IDs, never complete domain objects.
+- Treat incoming links as untrusted. Invalid or missing local quiz targets never crash.
+- Deep-linked quizzes resolve from the local repository and work offline when bundled content exists.
+- Do not fabricate sender identity; shared-entry context only states that the quiz was shared.
+- Persist onboarding completion locally and preserve pending deep links through first-launch onboarding.
+- Do not add backend or network resolution, notification infrastructure, or social SDKs.
+- Every share link uses `DeepLinkBuilder`; `vibecheck://quiz/{quizId}` is the one canonical format.
+
+## CMS-ready content rules
+
+- Content is data-driven; never add quiz-specific business logic or UI branches.
+- Stable quiz, question, answer, dimension, profile, and category IDs are mandatory. Array indexes are never permanent identity.
+- Domain never depends on JSON, Android assets, source DTOs, or content-loader implementations.
+- Data-source DTOs map explicitly to Domain models and never escape `:data`.
+- Bundled content must pass the complete validation gate before release; all references must resolve.
+- Questions and results remain playful entertainment and must avoid diagnosis, clinical claims, and sensitive personal information.
+- A quiz in a supported category is added through manifest and JSON changes only; deep links, sharing, search, discovery, history, and favorites must require no Kotlin changes.
+- Search and discovery consume repository output and never hard-code quiz IDs or lists.
+- `schemaVersion` describes JSON compatibility; `contentVersion` describes the editorial release. Never conflate them.
+- Content icon, image, and theme values are stable semantic IDs resolved by presentation; content cannot inject Android resource names or arbitrary colors.
+- Do not implement a backend CMS, remote content delivery, cloud cache, authentication, or remote configuration in Phase 9.
+
+## Recommendation rules
+
+- Recommendation scoring, category affinity, recency, diversity, exploration, and filtering belong in Domain; UI never calculates scores.
+- `RecommendationEngine` remains deterministic, Android-free, framework-free, and directly unit-testable.
+- Do not add AI, machine learning, a network recommendation service, remote analytics, or global popularity claims without an explicit future requirement.
+- Search relevance is authoritative and must never be overridden by personalization.
+- Every personalized item carries an explainable reason; internal numeric scores never appear in UI.
+- Discovery data is privacy-friendly, local, aggregate, bounded, and contains no sensitive personal information.
+- Room History and Favorites remain their existing sources of truth; do not create duplicate history or favorite storage.
+- Deep-link routing and share-link generation remain independent from recommendations and always target the exact stable quiz ID.
+- Recommendation or signal-write failures must not break Home, Quiz Detail, quiz completion, Result, search, favorites, sharing, or deep links.
+- New users receive useful Featured, Trending, New, Categories, and Explore fallbacks without a false personalized label.
+- Apply deterministic category diversity and exploration to avoid recommendation echo chambers.
+- New published content participates automatically through repository output; never hard-code quiz-specific recommendations.
+- Hidden, archived, deleted, missing, and invalid content never appears in active recommendations.
+- Record meaningful navigation and completion events once, never from Compose recomposition.
+- Persist aggregate signals rather than an ever-growing event log, and bound retained quiz IDs.
+- Use stable quiz IDs for every signal and recommendation.
+- Use entertainment wording such as “For You” or “Bạn có thể thích”; never claim psychological understanding.
+- Local Trending describes bundled/local prominence, not real-time or global user activity.
+- Do not collect contacts, location, messages, device fingerprints, social graph, or precise financial information.
+- Do not implement Phase 11 gamification without an explicit request.

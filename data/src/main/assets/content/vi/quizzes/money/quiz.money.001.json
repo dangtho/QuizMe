@@ -1,0 +1,314 @@
+{
+  "id": "quiz.money.001",
+  "title": "Ví tiền của bạn thuộc hệ nào?",
+  "description": "Có tiền là lập kế hoạch, tự thưởng hay giả vờ chưa thấy số dư?",
+  "thumbnailKey": "money-style",
+  "estimatedTimeSeconds": 90,
+  "tags": [
+    "money",
+    "spending",
+    "saving",
+    "lifestyle"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 86,
+  "trendingScore": 84,
+  "createdAt": "2026-07-05T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.money.001.q01",
+      "text": "Bất ngờ có thêm 10 triệu, bạn làm gì?",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.money.001.q01.a",
+          "text": "Chuyển phần lớn vào tiết kiệm",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.001.q01.b",
+          "text": "Tự thưởng một món rồi giữ phần còn lại",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.001.q01.c",
+          "text": "Lập danh sách mục tiêu trước",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.001.q02",
+      "text": "Bạn thấy món đồ yêu thích sale 70%?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.money.001.q02.a",
+          "text": "Kiểm tra xem thật sự có cần không",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.001.q02.b",
+          "text": "Sale sâu thế này là tín hiệu",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.001.q02.c",
+          "text": "Để giỏ hàng 24 giờ",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.001.q03",
+      "text": "Bạn theo dõi chi tiêu bằng cách nào?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.money.001.q03.a",
+          "text": "Ứng dụng hoặc bảng tính",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.001.q03.b",
+          "text": "Nhớ tương đối trong đầu",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.001.q03.c",
+          "text": "Nhìn số dư cuối tháng",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.001.q04",
+      "text": "Bạn bè rủ một chuyến đi bất ngờ?",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.money.001.q04.a",
+          "text": "Xem ngân sách rồi quyết",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.001.q04.b",
+          "text": "Đi, trải nghiệm là khoản đầu tư",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.001.q04.c",
+          "text": "Tìm phiên bản tiết kiệm hơn",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.money.001.q05",
+      "text": "Ngày lương về, cảm giác đầu tiên?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.money.001.q05.a",
+          "text": "Chia ngay các khoản",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.money.001.q05.b",
+          "text": "Giàu trong vài phút",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.money.001.q05.c",
+          "text": "Thanh toán hóa đơn cho nhẹ đầu",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "money",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 9,
+  "themeId": "playful"
+}

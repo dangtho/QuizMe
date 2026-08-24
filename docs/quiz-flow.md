@@ -26,7 +26,11 @@ QuizCompleted
 ScoringEngine
         ↓
 ResultEngine
-        ↓
+  ↓
+Save immutable result snapshot
+  ├── success → Room History
+  └── failure → non-blocking warning
+  ↓
 ResultScreen
 ```
 
@@ -74,8 +78,9 @@ QuizCompleted(quizId, ordered answers, completedAt)
 ```
 
 The player does not assign dimension values or choose a profile. The completed
-payload is consumed by pure domain engines. Result presentation receives only a
-finished `PersonalityResult` and never recalculates scores.
+payload is consumed by pure domain engines. Result presentation receives a
+finished `PersonalityResult` or stored historical snapshot and never calculates
+scores.
 
 ## Result lifecycle
 
@@ -86,6 +91,6 @@ Completed → Result Loading → Result Success
 Result → Play Again → Quiz Detail → Start Quiz → new QuizSession
 ```
 
-The result ViewModel shares the player navigation entry in Phase 4. This avoids
-serializing answers or `PersonalityResult`; process-death restoration remains a
-Phase 5 persistence concern.
+The new-result ViewModel shares the player navigation entry, avoiding serialized
+answers. It stores one unique immutable attempt before normal success. History
+and `result/{resultId}` load Room snapshots directly and do not rerun scoring.

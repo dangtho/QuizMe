@@ -1,8 +1,9 @@
 package com.dangtho.quizeme.data.repository
 
-import com.dangtho.quizeme.data.local.LocalQuizContentResult
-import com.dangtho.quizeme.data.local.QuizContentValidator
-import com.dangtho.quizeme.data.local.QuizLocalDataSource
+import com.dangtho.quizeme.data.local.ContentLoadResult
+import com.dangtho.quizeme.data.local.ContentValidator
+import com.dangtho.quizeme.data.local.LocalContentDataSource
+import com.dangtho.quizeme.data.local.ValidationResult
 import com.dangtho.quizeme.data.mapper.toDomain
 import com.dangtho.quizeme.data.mapper.toScoringConfigurations
 import com.dangtho.quizeme.domain.model.Quiz
@@ -11,16 +12,24 @@ import com.dangtho.quizeme.domain.model.QuizCatalogResult
 import com.dangtho.quizeme.domain.model.QuizDetail
 import com.dangtho.quizeme.domain.model.QuizId
 import com.dangtho.quizeme.domain.model.QuizScoringConfiguration
+import com.dangtho.quizeme.domain.model.QuizStatus
+import com.dangtho.quizeme.domain.model.ContentVersion
+import com.dangtho.quizeme.domain.repository.ContentVersionProvider
 import com.dangtho.quizeme.domain.repository.QuizRepository
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
 class QuizRepositoryImpl(
-    private val localDataSource: QuizLocalDataSource,
-    private val validator: QuizContentValidator = QuizContentValidator(),
-) : QuizRepository {
+    private val localDataSource: LocalContentDataSource,
+    private val validator: ContentValidator = ContentValidator(),
+) : QuizRepository, ContentVersionProvider {
     private val cacheMutex = Mutex()
     private var cachedContent: CachedQuizContent? = null
+
+    override suspend fun getContentVersion(): ContentVersion? = when (val result = loadContent()) {
+        is QuizCatalogResult.Failure -> null
+        is QuizCatalogResult.Success -> result.value.version
+    }
 
     override suspend fun getQuizzes(): QuizCatalogResult<List<Quiz>> =
         when (val result = loadContent()) {
@@ -34,7 +43,7 @@ class QuizRepositoryImpl(
         when (val result = loadContent()) {
             is QuizCatalogResult.Failure -> result
             is QuizCatalogResult.Success -> result.value.details
-                .firstOrNull { it.quiz.id == id }
+                .firstOrNull { it.quiz.id == id && it.quiz.status != QuizStatus.Hidden }
                 ?.let { QuizCatalogResult.Success(it) }
                 ?: QuizCatalogResult.Failure(QuizCatalogError.QuizNotFound(id))
         }
@@ -44,7 +53,11 @@ class QuizRepositoryImpl(
     ): QuizCatalogResult<QuizScoringConfiguration> = when (val result = loadContent()) {
         is QuizCatalogResult.Failure -> result
         is QuizCatalogResult.Success -> result.value.configurations
-            .firstOrNull { it.quizId == id }
+            .firstOrNull { configuration ->
+                configuration.quizId == id && result.value.details.any {
+                    it.quiz.id == id && it.quiz.status != QuizStatus.Hidden
+                }
+            }
             ?.let { QuizCatalogResult.Success(it) }
             ?: QuizCatalogResult.Failure(QuizCatalogError.QuizNotFound(id))
     }
@@ -52,24 +65,31 @@ class QuizRepositoryImpl(
     private suspend fun loadContent(): QuizCatalogResult<CachedQuizContent> = cacheMutex.withLock {
         cachedContent?.let { return@withLock QuizCatalogResult.Success(it) }
 
-        when (val localResult = localDataSource.loadCatalog()) {
-            LocalQuizContentResult.Unavailable ->
+        when (val localResult = localDataSource.load()) {
+            ContentLoadResult.Unavailable ->
                 QuizCatalogResult.Failure(QuizCatalogError.ContentUnavailable)
 
-            LocalQuizContentResult.ParseError ->
+            ContentLoadResult.ParseError ->
                 QuizCatalogResult.Failure(QuizCatalogError.ContentParseError)
 
-            LocalQuizContentResult.Unknown ->
+            ContentLoadResult.Unknown ->
                 QuizCatalogResult.Failure(QuizCatalogError.Unknown)
 
-            is LocalQuizContentResult.Success -> {
-                if (!validator.isValid(localResult.value)) {
+            is ContentLoadResult.Success -> {
+                if (validator.validate(localResult.value) !is ValidationResult.Valid) {
                     QuizCatalogResult.Failure(QuizCatalogError.InvalidQuizData)
                 } else {
                     try {
+                        val orderedQuizzes = localResult.value.quizzes.sortedBy { it.displayOrder }
                         val content = CachedQuizContent(
-                            details = localResult.value.quizzes.map { it.toDomain() },
-                            configurations = localResult.value.toScoringConfigurations(),
+                            details = orderedQuizzes.map { it.toDomain() },
+                            configurations = localResult.value.toCatalog()
+                                .copy(quizzes = orderedQuizzes)
+                                .toScoringConfigurations(),
+                            version = ContentVersion(
+                                schemaVersion = localResult.value.manifest.schemaVersion,
+                                contentVersion = localResult.value.manifest.contentVersion,
+                            ),
                         )
                         cachedContent = content
                         QuizCatalogResult.Success(content)
@@ -84,5 +104,6 @@ class QuizRepositoryImpl(
     private data class CachedQuizContent(
         val details: List<QuizDetail>,
         val configurations: List<QuizScoringConfiguration>,
+        val version: ContentVersion,
     )
 }

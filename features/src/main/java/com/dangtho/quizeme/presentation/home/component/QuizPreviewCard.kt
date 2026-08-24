@@ -20,9 +20,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import com.dangtho.quizeme.core.designsystem.preview.VibePreview
 import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
+import com.dangtho.quizeme.presentation.common.FavoriteButton
 
 @Composable
 fun QuizPreviewCard(
@@ -34,10 +38,16 @@ fun QuizPreviewCard(
     popularity: String?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isFavorite: Boolean? = null,
+    onFavoriteClick: (() -> Unit)? = null,
+    addFavoriteDescription: String = "",
+    removeFavoriteDescription: String = "",
+    reason: String? = null,
 ) {
     Card(
         modifier = modifier
             .fillMaxWidth()
+            .semantics { role = Role.Button }
             .clickable(onClick = onClick),
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
@@ -70,8 +80,27 @@ fun QuizPreviewCard(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (isFavorite != null && onFavoriteClick != null) {
+                    FavoriteButton(
+                        isFavorite = isFavorite,
+                        enabled = true,
+                        addDescription = addFavoriteDescription,
+                        removeDescription = removeFavoriteDescription,
+                        onClick = onFavoriteClick,
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(VibeSpacing.md))
+            reason?.let {
+                Text(
+                    text = it,
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.height(VibeSpacing.sm))
+            }
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,

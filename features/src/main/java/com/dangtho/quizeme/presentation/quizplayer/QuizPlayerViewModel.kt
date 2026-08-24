@@ -15,6 +15,7 @@ import com.dangtho.quizeme.domain.model.QuizSessionRejection
 import com.dangtho.quizeme.domain.model.QuizSessionStartResult
 import com.dangtho.quizeme.domain.model.QuizSessionTransition
 import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
+import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
 import com.dangtho.quizeme.features.R
 import java.time.Instant
 import java.util.concurrent.CancellationException
@@ -27,6 +28,7 @@ import kotlinx.coroutines.launch
 class QuizPlayerViewModel(
     private val quizId: String,
     private val getQuizById: GetQuizByIdUseCase,
+    private val recordQuizCompleted: RecordQuizCompletedUseCase,
     private val now: () -> Instant = Instant::now,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<QuizPlayerUiState>(QuizPlayerUiState.Loading)
@@ -86,6 +88,7 @@ class QuizPlayerViewModel(
     }
 
     fun finish() {
+        if (_uiState.value is QuizPlayerUiState.Completed) return
         val currentSession = session ?: return
         when (val transition = currentSession.complete(now())) {
             is QuizSessionTransition.Completed -> {
@@ -97,6 +100,7 @@ class QuizPlayerViewModel(
                     totalQuestions = transition.session.totalQuestions,
                     completion = transition.completion,
                 )
+                viewModelScope.launch { recordQuizCompleted(detail.quiz, transition.completion.completedAt) }
             }
             is QuizSessionTransition.Rejected -> {
                 if (transition.reason == QuizSessionRejection.AnswerRequired) {
@@ -215,11 +219,12 @@ class QuizPlayerViewModel(
         fun factory(
             quizId: String,
             getQuizById: GetQuizByIdUseCase,
+            recordQuizCompleted: RecordQuizCompletedUseCase,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 require(modelClass.isAssignableFrom(QuizPlayerViewModel::class.java))
-                return QuizPlayerViewModel(quizId, getQuizById) as T
+                return QuizPlayerViewModel(quizId, getQuizById, recordQuizCompleted) as T
             }
         }
     }

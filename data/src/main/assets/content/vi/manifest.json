@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "1.1.0",
+  "locale": "vi",
+  "categoriesFile": "categories.json",
+  "profileSetsFile": "profile_sets.json",
+  "quizzes": [
+    {
+      "id": "quiz.personality.001",
+      "file": "quizzes/personality/quiz.personality.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.personality.002",
+      "file": "quizzes/personality/quiz.personality.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.love.001",
+      "file": "quizzes/relationship/quiz.love.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.love.002",
+      "file": "quizzes/relationship/quiz.love.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.developer.001",
+      "file": "quizzes/developer/quiz.developer.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.developer.002",
+      "file": "quizzes/developer/quiz.developer.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.survival.001",
+      "file": "quizzes/survival/quiz.survival.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.survival.002",
+      "file": "quizzes/survival/quiz.survival.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.money.001",
+      "file": "quizzes/money/quiz.money.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.money.002",
+      "file": "quizzes/money/quiz.money.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.funny.001",
+      "file": "quizzes/fun/quiz.funny.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.funny.002",
+      "file": "quizzes/fun/quiz.funny.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.lifestyle.001",
+      "file": "quizzes/lifestyle/quiz.lifestyle.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.lifestyle.002",
+      "file": "quizzes/lifestyle/quiz.lifestyle.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.food.001",
+      "file": "quizzes/food/quiz.food.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.food.002",
+      "file": "quizzes/food/quiz.food.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.anime.001",
+      "file": "quizzes/anime/quiz.anime.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.anime.002",
+      "file": "quizzes/anime/quiz.anime.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.social.001",
+      "file": "quizzes/social/quiz.social.001.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "quiz.social.002",
+      "file": "quizzes/social/quiz.social.002.json",
+      "version": "1.0.0",
+      "status": "PUBLISHED"
+    }
+  ]
+}

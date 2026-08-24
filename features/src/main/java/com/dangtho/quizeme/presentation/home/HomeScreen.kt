@@ -32,7 +32,9 @@ import com.dangtho.quizeme.core.designsystem.theme.VibeCheckTheme
 import com.dangtho.quizeme.core.designsystem.theme.VibeSpacing
 import com.dangtho.quizeme.core.ui.asString
 import com.dangtho.quizeme.domain.model.QuizCategory
-import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.GetDiscoveryHomeUseCase
+import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
@@ -45,17 +47,22 @@ import com.dangtho.quizeme.presentation.home.component.SectionHeader
 
 @Composable
 fun HomeRoute(
-    getQuizzes: GetQuizzesUseCase,
+    getDiscoveryHome: GetDiscoveryHomeUseCase,
+    addFavorite: AddFavoriteQuizUseCase,
+    removeFavorite: RemoveFavoriteQuizUseCase,
     onQuizClick: (String) -> Unit,
     onCategoryClick: (QuizCategory) -> Unit,
+    onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(getQuizzes)),
+    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(getDiscoveryHome, addFavorite, removeFavorite)),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
         uiState = uiState,
         onCategoryClick = onCategoryClick,
         onQuizClick = onQuizClick,
+        onSearchClick = onSearchClick,
+        onToggleFavorite = viewModel::toggleFavorite,
         onRetry = viewModel::retry,
         modifier = modifier,
     )
@@ -66,6 +73,8 @@ fun HomeScreen(
     uiState: HomeUiState,
     onCategoryClick: (QuizCategory) -> Unit,
     onQuizClick: (String) -> Unit,
+    onSearchClick: () -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -102,6 +111,8 @@ fun HomeScreen(
                     state.content,
                     onCategoryClick,
                     onQuizClick,
+                    onSearchClick,
+                    onToggleFavorite,
                 )
             }
         }
@@ -113,6 +124,8 @@ private fun HomeContent(
     content: HomeContentUiModel,
     onCategoryClick: (QuizCategory) -> Unit,
     onQuizClick: (String) -> Unit,
+    onSearchClick: () -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
 ) {
     val featured = content.featuredQuiz
     LazyColumn(
@@ -133,6 +146,13 @@ private fun HomeContent(
                 )
             }
         }
+        item(key = "search") {
+            com.dangtho.quizeme.core.designsystem.component.SecondaryButton(
+                text = stringResource(R.string.search_quizzes),
+                onClick = onSearchClick,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
         item(key = "featured") {
             FeaturedQuizCard(
                 eyebrow = stringResource(R.string.featured_quiz),
@@ -143,6 +163,30 @@ private fun HomeContent(
                 actionLabel = stringResource(R.string.view_quiz),
                 onClick = { onQuizClick(featured.id) },
             )
+        }
+        content.sections.forEach { section ->
+            item(key = "${section.id}_header") {
+                val title = section.anchorCategory?.let { category ->
+                    stringResource(R.string.discovery_because_you_liked, category.asString())
+                } ?: section.title.asString()
+                SectionHeader(title = title)
+            }
+            item(key = "${section.id}_items") {
+                LazyRow(
+                    contentPadding = PaddingValues(horizontal = 1.dp),
+                    horizontalArrangement = Arrangement.spacedBy(VibeSpacing.md),
+                ) {
+                    items(section.items, key = { "${section.id}_${it.quiz.id}" }) { item ->
+                        DiscoveryQuizCard(
+                            quiz = item.quiz,
+                            reason = item.reason?.asString(),
+                            onQuizClick = onQuizClick,
+                            onToggleFavorite = onToggleFavorite,
+                            modifier = Modifier.widthIn(min = 280.dp, max = 320.dp),
+                        )
+                    }
+                }
+            }
         }
         item(key = "categories_header") {
             SectionHeader(title = stringResource(R.string.categories))
@@ -162,32 +206,26 @@ private fun HomeContent(
                 }
             }
         }
-        item(key = "recommended_header") {
-            SectionHeader(title = stringResource(R.string.recommended_quizzes))
-        }
-        items(items = content.recommendedQuizzes, key = QuizPreviewUiModel::id) { quiz ->
-            QuizPreviewCard(
-                emoji = quiz.emoji.asString(),
-                category = quiz.category.asString(),
-                title = quiz.title,
-                description = quiz.description,
-                metadata = quizMetadata(quiz.questionCount, quiz.estimatedMinutes),
-                popularity = null,
-                onClick = { onQuizClick(quiz.id) },
-            )
-        }
-        item(key = "recent_header") {
-            SectionHeader(title = stringResource(R.string.recently_played))
-        }
-        item(key = "recent_empty") {
-            EmptyState(
-                icon = VibeIcons.History,
-                title = stringResource(R.string.recent_empty_title),
-                description = stringResource(R.string.recent_empty_description),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
     }
+}
+
+@Composable
+private fun DiscoveryQuizCard(
+    quiz: QuizPreviewUiModel,
+    reason: String?,
+    onQuizClick: (String) -> Unit,
+    onToggleFavorite: (String, Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    QuizPreviewCard(
+        quiz.emoji.asString(), quiz.category.asString(), quiz.title, quiz.description,
+        quizMetadata(quiz.questionCount, quiz.estimatedMinutes), null, { onQuizClick(quiz.id) },
+        isFavorite = quiz.isFavorite, onFavoriteClick = { onToggleFavorite(quiz.id, quiz.isFavorite) },
+        modifier = modifier,
+        reason = reason,
+        addFavoriteDescription = stringResource(R.string.add_to_favorites),
+        removeFavoriteDescription = stringResource(R.string.remove_from_favorites),
+    )
 }
 
 @VibePreview
@@ -199,11 +237,13 @@ private fun HomeScreenPreview() {
                 HomeContentUiModel(
                     featuredQuiz = PreviewCatalogData.quiz,
                     categories = catalogCategories(),
-                    recommendedQuizzes = listOf(PreviewCatalogData.quiz),
+                    sections = emptyList(),
                 ),
             ),
             onCategoryClick = {},
             onQuizClick = {},
+            onSearchClick = {},
+            onToggleFavorite = { _, _ -> },
             onRetry = {},
         )
     }

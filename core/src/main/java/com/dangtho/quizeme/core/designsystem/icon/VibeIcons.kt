@@ -6,6 +6,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Info
@@ -14,6 +15,8 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.ui.graphics.vector.ImageVector
 
 object VibeIcons {
@@ -26,6 +29,9 @@ object VibeIcons {
     val Featured: ImageVector = Icons.Rounded.Bolt
     val History: ImageVector = Icons.Rounded.History
     val Favorite: ImageVector = Icons.Rounded.Favorite
+    val FavoriteBorder: ImageVector = Icons.Rounded.FavoriteBorder
+    val Delete: ImageVector = Icons.Rounded.Delete
+    val Close: ImageVector = Icons.Rounded.Close
     val Search: ImageVector = Icons.Rounded.Search
     val Settings: ImageVector = Icons.Rounded.Settings
     val Retry: ImageVector = Icons.Rounded.Refresh

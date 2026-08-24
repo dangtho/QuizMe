@@ -1,0 +1,313 @@
+{
+  "id": "quiz.love.001",
+  "title": "Tình yêu của bạn mang vibe gì?",
+  "description": "Bạn yêu bằng lời nói, hành động hay những chiếc meme gửi lúc nửa đêm?",
+  "thumbnailKey": "love-vibe",
+  "estimatedTimeSeconds": 90,
+  "tags": [
+    "love",
+    "relationship",
+    "dating"
+  ],
+  "status": "PUBLISHED",
+  "popularityScore": 95,
+  "trendingScore": 91,
+  "createdAt": "2026-07-20T00:00:00Z",
+  "questions": [
+    {
+      "id": "quiz.love.001.q01",
+      "text": "Người ấy nhắn “Em/Anh không sao” thì bạn…",
+      "order": 1,
+      "options": [
+        {
+          "id": "quiz.love.001.q01.a",
+          "text": "Gọi ngay để hỏi cho rõ",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.love.001.q01.b",
+          "text": "Cho họ chút thời gian rồi hỏi lại",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.love.001.q01.c",
+          "text": "Gửi đồ ăn kèm lời nhắn",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.love.001.q02",
+      "text": "Một buổi hẹn lý tưởng?",
+      "order": 2,
+      "options": [
+        {
+          "id": "quiz.love.001.q02.a",
+          "text": "Nhà hàng đẹp và kế hoạch chỉn chu",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.love.001.q02.b",
+          "text": "Đi dạo, ăn vặt và nói chuyện",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.love.001.q02.c",
+          "text": "Ở nhà xem phim, không cần thay đồ",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.love.001.q03",
+      "text": "Món quà khiến bạn vui nhất?",
+      "order": 3,
+      "options": [
+        {
+          "id": "quiz.love.001.q03.a",
+          "text": "Thứ mình từng vô tình nhắc tới",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.love.001.q03.b",
+          "text": "Một lá thư thật lòng",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.love.001.q03.c",
+          "text": "Một ngày dành trọn cho nhau",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.love.001.q04",
+      "text": "Khi giận nhau, bạn thường…",
+      "order": 4,
+      "options": [
+        {
+          "id": "quiz.love.001.q04.a",
+          "text": "Muốn nói chuyện ngay",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.love.001.q04.b",
+          "text": "Cần bình tĩnh rồi mới trao đổi",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.love.001.q04.c",
+          "text": "Viết trước điều muốn nói",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    },
+    {
+      "id": "quiz.love.001.q05",
+      "text": "Cách bạn nói “nhớ” mà không nói chữ nhớ?",
+      "order": 5,
+      "options": [
+        {
+          "id": "quiz.love.001.q05.a",
+          "text": "Hỏi hôm nay ăn gì",
+          "scores": [
+            {
+              "dimension": "PRACTICAL",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": 2
+            }
+          ],
+          "order": 1
+        },
+        {
+          "id": "quiz.love.001.q05.b",
+          "text": "Gửi meme liên tục",
+          "scores": [
+            {
+              "dimension": "CHILL",
+              "points": 6
+            },
+            {
+              "dimension": "CURIOUS",
+              "points": 2
+            }
+          ],
+          "order": 2
+        },
+        {
+          "id": "quiz.love.001.q05.c",
+          "text": "Rủ gặp ngay khi có thể",
+          "scores": [
+            {
+              "dimension": "ADVENTUROUS",
+              "points": 6
+            },
+            {
+              "dimension": "SOCIAL",
+              "points": -2
+            }
+          ],
+          "order": 3
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "profileSetId": "vibe.core",
+    "dimensionRanges": [
+      {
+        "dimension": "PRACTICAL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "SOCIAL",
+        "minScore": -10,
+        "maxScore": 10
+      },
+      {
+        "dimension": "CHILL",
+        "minScore": 0,
+        "maxScore": 30
+      },
+      {
+        "dimension": "CURIOUS",
+        "minScore": 0,
+        "maxScore": 10
+      },
+      {
+        "dimension": "ADVENTUROUS",
+        "minScore": 0,
+        "maxScore": 30
+      }
+    ]
+  },
+  "categoryId": "relationship",
+  "featured": true,
+  "contentVersion": "1.0.0",
+  "displayOrder": 3,
+  "themeId": "romantic"
+}
