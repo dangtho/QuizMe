@@ -81,6 +81,7 @@ fun VibeCheckApp(
                         },
                         onNavigateToHistory = appState::navigateToHistory,
                         onNavigateToFavorites = appState::navigateToFavorites,
+                        onNavigateToSettings = appState::navigateToSettings,
                         onNavigateToSearch = appState::navigateToSearch,
                         onNavigateToCategory = appState::navigateToCategory,
                         onNavigateToResult = appState::navigateToResult,

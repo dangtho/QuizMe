@@ -1,7 +1,10 @@
 package com.dangtho.quizeme.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -23,6 +26,8 @@ import com.dangtho.quizeme.domain.model.QuizEntryPoint
 import com.dangtho.quizeme.presentation.search.SearchRoute
 import com.dangtho.quizeme.presentation.category.CategoryQuizRoute
 import com.dangtho.quizeme.presentation.share.ShareResultRoute
+import com.dangtho.quizeme.presentation.settings.SettingsRoute
+import com.dangtho.quizeme.locale.AppLocaleManager
 
 @Composable
 fun VibeCheckNavHost(
@@ -33,6 +38,7 @@ fun VibeCheckNavHost(
     onNavigateToExplore: () -> Unit,
     onNavigateToHistory: () -> Unit,
     onNavigateToFavorites: () -> Unit,
+    onNavigateToSettings: () -> Unit,
     onNavigateToSearch: () -> Unit,
     onNavigateToCategory: (String) -> Unit,
     onNavigateToResult: (String) -> Unit,
@@ -74,6 +80,15 @@ fun VibeCheckNavHost(
                 getFavoriteCount = container.getFavoriteCount,
                 onHistory = onNavigateToHistory,
                 onFavorites = onNavigateToFavorites,
+                onSettings = onNavigateToSettings,
+            )
+        }
+        composable(route = AppRoute.Settings) {
+            val context = LocalContext.current
+            SettingsRoute(
+                selectedLanguageTag = AppLocaleManager.currentLanguageTag(context),
+                onLanguageSelected = AppLocaleManager::setLanguage,
+                onBack = onBack,
             )
         }
         composable(
@@ -225,15 +240,20 @@ fun VibeCheckNavHost(
                 ?.getString(AppRoute.ShareResult.ResultIdArgument)
                 .orEmpty()
             if (resultId.isNotBlank()) {
+                val context = LocalContext.current
+                val localeTags = LocalConfiguration.current.locales.toLanguageTags()
+                val shareDependencies = remember(context, localeTags) {
+                    container.createLocalizedShareDependencies(context)
+                }
                 ShareResultRoute(
                     resultId = ResultId(resultId),
                     getResult = container.getShareableResultById,
-                    dataMapper = container.shareCardDataMapper,
-                    uiMapper = container.shareCardUiModelMapper,
-                    textGenerator = container.shareTextGenerator,
-                    cardGenerator = container.shareCardGenerator,
-                    cardSharer = container.shareCardSharer,
-                    cardSaver = container.shareCardSaver,
+                    dataMapper = shareDependencies.dataMapper,
+                    uiMapper = shareDependencies.uiMapper,
+                    textGenerator = shareDependencies.textGenerator,
+                    cardGenerator = shareDependencies.cardGenerator,
+                    cardSharer = shareDependencies.cardSharer,
+                    cardSaver = shareDependencies.cardSaver,
                     onBack = onBack,
                     onShowMessage = onShowMessage,
                 )

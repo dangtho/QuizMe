@@ -77,9 +77,8 @@ class QuizDetailViewModel(
                 _uiState.value = QuizDetailUiState.NotFound
                 return@launch
             }
-            _uiState.value = when (val result = getQuizById(QuizId(quizId))) {
+            when (val result = getQuizById(QuizId(quizId))) {
                 is QuizCatalogResult.Success -> {
-                    observeFavorite(result.value.quiz.id)
                     if (!hasRecordedOpen) {
                         recordQuizOpened(result.value.quiz, now())
                         hasRecordedOpen = true
@@ -88,9 +87,13 @@ class QuizDetailViewModel(
                         is QuizCatalogResult.Success -> recommendations.value.map { it.toPreviewUiModel() }
                         is QuizCatalogResult.Failure -> emptyList()
                     }
-                    QuizDetailUiState.Content(result.value.toUiModel(), similarQuizzes = similar)
+                    _uiState.value = QuizDetailUiState.Content(
+                        result.value.toUiModel(),
+                        similarQuizzes = similar,
+                    )
+                    observeFavorite(result.value.quiz.id)
                 }
-                is QuizCatalogResult.Failure -> when (result.error) {
+                is QuizCatalogResult.Failure -> _uiState.value = when (result.error) {
                     is QuizCatalogError.QuizNotFound -> QuizDetailUiState.NotFound
                     else -> QuizDetailUiState.Error(
                         UiText.Resource(R.string.catalog_error_message),

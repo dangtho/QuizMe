@@ -63,6 +63,9 @@ class VibeCheckAppState(
     fun navigateToFavorites() {
         navController.navigate(AppRoute.Favorites) { launchSingleTop = true }
     }
+    fun navigateToSettings() {
+        navController.navigate(AppRoute.Settings) { launchSingleTop = true }
+    }
     fun navigateToSearch() { navController.navigate(AppRoute.Search) { launchSingleTop = true } }
     fun navigateToCategory(categoryId: String) {
         navController.navigate(AppRoute.Category.create(categoryId)) { launchSingleTop = true }

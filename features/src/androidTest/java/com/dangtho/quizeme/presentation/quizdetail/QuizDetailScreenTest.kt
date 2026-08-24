@@ -51,7 +51,7 @@ class QuizDetailScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
+        composeRule.onNodeWithText("😂 Someone shared this quiz with you").assertIsDisplayed()
     }
 
     @Test
@@ -70,7 +70,7 @@ class QuizDetailScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Quiz này chưa có trên thiết bị.").assertIsDisplayed()
+        composeRule.onNodeWithText("This quiz is not available on this device.").assertIsDisplayed()
         composeRule.onNodeWithText("Explore Quizzes").assertIsDisplayed()
     }
 
@@ -89,6 +89,6 @@ class QuizDetailScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Bạn có thể thích").assertExists()
+        composeRule.onNodeWithText("You Might Like").assertExists()
     }
 }

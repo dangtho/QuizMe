@@ -68,7 +68,8 @@ bottom navigation uses save/restore state and single-top behavior.
 Quiz Detail and Quiz Player are registered centrally. A newly generated Result
 remains the completed state of the player navigation entry, keeping answers out
 of route arguments. Persisted results use `result/{resultId}`. History and
-Favorites are registered feature routes; Settings remains reserved.
+Favorites are registered feature routes. Profile opens the Settings route,
+where users can switch the application UI between Vietnamese and English.
 
 The `:core` design system owns Material color schemes, typography, shapes,
 spacing, semantic success/warning/info colors, buttons, dialog conventions,
@@ -309,6 +310,26 @@ Preferences DataStore stores only `has_completed_onboarding`. Pending links are
 transient SavedState, not permanent tracking data. Home combines existing Room
 result history and favorite flows with the local catalog to show up to three
 distinct recently played quizzes and useful favorites.
+
+## Application language flow
+
+```text
+Profile → Settings → Vietnamese / English
+  ↓
+AppLocaleManager
+  ↓
+AppCompatDelegate application locales
+  ↓
+Activity recreation → localized Compose resources
+```
+
+Android/AppCompat is the locale source of truth and persists the app language;
+there is no duplicate language preference in DataStore. AGP generates a locale
+config containing only `vi` and `en`, with Vietnamese as the unqualified
+fallback. Locale-sensitive share copy is created from the current Activity
+context instead of being cached in the application-scoped container. Bundled
+quiz content remains Vietnamese under `content/vi`; English content requires a
+future parallel `content/en` package with the same stable content IDs.
 
 ## Decisions deferred
 

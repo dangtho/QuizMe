@@ -32,6 +32,6 @@ class SearchScreenTest {
                 )
             }
         }
-        composeRule.onNodeWithText("Không tìm thấy quiz phù hợp").assertExists()
+        composeRule.onNodeWithText("No matching quizzes").assertExists()
     }
 }

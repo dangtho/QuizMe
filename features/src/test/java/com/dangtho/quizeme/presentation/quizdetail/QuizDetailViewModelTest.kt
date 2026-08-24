@@ -18,7 +18,6 @@ import com.dangtho.quizeme.testing.FakeDiscoveryRepository
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -34,18 +33,22 @@ class QuizDetailViewModelTest {
             detailResult = QuizCatalogResult.Success(quizDetailFixture()),
         )
         val discovery = FakeDiscoveryRepository()
+        val favorites = FakeFavoriteRepository()
         val viewModel = QuizDetailViewModel(
             "quiz.developer.001",
             GetQuizByIdUseCase(repository),
-            AddFavoriteQuizUseCase(FakeFavoriteRepository()),
-            RemoveFavoriteQuizUseCase(FakeFavoriteRepository()),
-            IsQuizFavoriteUseCase(FakeFavoriteRepository()),
+            AddFavoriteQuizUseCase(favorites),
+            RemoveFavoriteQuizUseCase(favorites),
+            IsQuizFavoriteUseCase(favorites),
             GetSimilarQuizzesUseCase(repository, RecommendationEngine()),
             RecordQuizOpenedUseCase(discovery),
         )
         testScheduler.advanceUntilIdle()
 
-        assertTrue(viewModel.uiState.value is QuizDetailUiState.Content)
+        assertEquals(false, (viewModel.uiState.value as QuizDetailUiState.Content).isFavorite)
+        viewModel.toggleFavorite()
+        testScheduler.advanceUntilIdle()
+        assertEquals(true, (viewModel.uiState.value as QuizDetailUiState.Content).isFavorite)
         viewModel.retry()
         testScheduler.advanceUntilIdle()
         assertEquals(1, discovery.signals.value.single().openedCount)

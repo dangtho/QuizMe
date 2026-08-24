@@ -61,12 +61,14 @@ class HomeScreenTest {
         }
 
         composeRule.onNodeWithText("TODAY’S VIBE").assertExists()
+        composeRule.onAllNodes(hasScrollAction())[0]
+            .performScrollToNode(hasText("Categories"))
         composeRule.onNodeWithText("Categories").assertExists()
         composeRule.onAllNodes(hasScrollAction())[0]
-            .performScrollToNode(hasText("✨ Dành cho bạn"))
-        composeRule.onNodeWithText("✨ Dành cho bạn").assertExists()
+            .performScrollToNode(hasText("✨ For You"))
+        composeRule.onNodeWithText("✨ For You").assertExists()
         composeRule.onAllNodes(hasScrollAction())[0]
-            .performScrollToNode(hasText("Đang được yêu thích"))
-        composeRule.onNodeWithText("Đang được yêu thích").assertExists()
+            .performScrollToNode(hasText("Popular on this device"))
+        composeRule.onNodeWithText("Popular on this device").assertExists()
     }
 }

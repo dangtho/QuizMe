@@ -43,6 +43,7 @@ fun ProfileRoute(
     getFavoriteCount: GetFavoriteCountUseCase,
     onHistory: () -> Unit,
     onFavorites: () -> Unit,
+    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = viewModel(
         factory = ProfileViewModel.factory(
@@ -57,6 +58,7 @@ fun ProfileRoute(
         state = state,
         onHistory = onHistory,
         onFavorites = onFavorites,
+        onSettings = onSettings,
         onRetry = viewModel::retry,
         modifier = modifier,
     )
@@ -67,6 +69,7 @@ fun ProfileScreen(
     state: ProfileUiState,
     onHistory: () -> Unit,
     onFavorites: () -> Unit,
+    onSettings: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -136,8 +139,8 @@ fun ProfileScreen(
                     ProfileDestinationCard(
                         icon = VibeIcons.Settings,
                         title = stringResource(R.string.settings),
-                        subtitle = stringResource(R.string.coming_soon),
-                        onClick = null,
+                        subtitle = stringResource(R.string.settings_language_subtitle),
+                        onClick = onSettings,
                     )
                 }
             }
@@ -209,6 +212,7 @@ private fun ProfileScreenPreview() {
             state = ProfileUiState.Content(2, 3, 1),
             onHistory = {},
             onFavorites = {},
+            onSettings = {},
             onRetry = {},
         )
     }

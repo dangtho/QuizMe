@@ -45,6 +45,9 @@ import com.dangtho.quizeme.domain.usecase.ObserveOnboardingCompletedUseCase
 import com.dangtho.quizeme.domain.deeplink.DeepLinkBuilder
 import com.dangtho.quizeme.domain.deeplink.DeepLinkParser
 import com.dangtho.quizeme.presentation.share.ShareCardUiModelMapper
+import com.dangtho.quizeme.presentation.share.ShareCardGenerator
+import com.dangtho.quizeme.presentation.share.ShareCardSaver
+import com.dangtho.quizeme.presentation.share.ShareCardSharer
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardGenerator
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSaver
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSharer
@@ -116,30 +119,44 @@ class VibeCheckContainer(context: Context) {
         resultRepository,
         transientShareResultRepository,
     )
-    val shareCardDataMapper = ShareCardDataMapper(
-        copy = ShareCardCopy(
-            branding = context.getString(R.string.share_branding),
-            callToAction = context.getString(R.string.share_card_cta),
-        ),
-        linkProvider = ShareLinkProvider(deepLinkBuilder::buildQuizLink),
-    )
-    val shareTextGenerator = ShareTextGenerator(
-        ShareTextTemplate(
-            introTemplate = context.getString(R.string.share_text_intro_template),
-            matchTemplate = context.getString(R.string.share_text_match_template),
-            callToAction = context.getString(R.string.share_text_cta),
+    fun createLocalizedShareDependencies(context: Context): LocalizedShareDependencies {
+        val uiMapper = ShareCardUiModelMapper(
             fallbackEmoji = context.getString(R.string.emoji_sparkles),
-        ),
-    )
-    val shareCardUiModelMapper = ShareCardUiModelMapper(
-        fallbackEmoji = context.getString(R.string.emoji_sparkles),
-        matchTemplate = context.getString(R.string.share_card_match_template),
-        percentageTemplate = context.getString(R.string.share_card_percentage_template),
-    )
-    val shareCardGenerator = AndroidShareCardGenerator(context, shareCardUiModelMapper)
-    val shareCardSharer = AndroidShareCardSharer(
-        context,
-        chooserTitle = context.getString(R.string.share_chooser_title),
-    )
-    val shareCardSaver = AndroidShareCardSaver(context)
+            matchTemplate = context.getString(R.string.share_card_match_template),
+            percentageTemplate = context.getString(R.string.share_card_percentage_template),
+        )
+        return LocalizedShareDependencies(
+            dataMapper = ShareCardDataMapper(
+                copy = ShareCardCopy(
+                    branding = context.getString(R.string.share_branding),
+                    callToAction = context.getString(R.string.share_card_cta),
+                ),
+                linkProvider = ShareLinkProvider(deepLinkBuilder::buildQuizLink),
+            ),
+            uiMapper = uiMapper,
+            textGenerator = ShareTextGenerator(
+                ShareTextTemplate(
+                    introTemplate = context.getString(R.string.share_text_intro_template),
+                    matchTemplate = context.getString(R.string.share_text_match_template),
+                    callToAction = context.getString(R.string.share_text_cta),
+                    fallbackEmoji = context.getString(R.string.emoji_sparkles),
+                ),
+            ),
+            cardGenerator = AndroidShareCardGenerator(context, uiMapper),
+            cardSharer = AndroidShareCardSharer(
+                context,
+                chooserTitle = context.getString(R.string.share_chooser_title),
+            ),
+            cardSaver = AndroidShareCardSaver(context),
+        )
+    }
 }
+
+data class LocalizedShareDependencies(
+    val dataMapper: ShareCardDataMapper,
+    val uiMapper: ShareCardUiModelMapper,
+    val textGenerator: ShareTextGenerator,
+    val cardGenerator: ShareCardGenerator,
+    val cardSharer: ShareCardSharer,
+    val cardSaver: ShareCardSaver,
+)

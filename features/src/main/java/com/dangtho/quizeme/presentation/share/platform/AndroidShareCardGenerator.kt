@@ -24,13 +24,14 @@ class AndroidShareCardGenerator(
     private val directory = File(applicationContext.cacheDir, SHARE_IMAGE_DIRECTORY)
 
     override suspend fun generate(data: ShareCardData): ShareCardGenerationResult = try {
+        val uiModel = uiMapper.map(data)
         val file = withContext(Dispatchers.IO) {
             directory.mkdirs()
             cleanupExpiredFiles()
-            File(directory, "vibecheck-${sha256(data.resultId.value)}.png")
+            File(directory, "vibecheck-${sha256(uiModel.toString())}.png")
         }
         if (!file.isFile || file.length() == 0L) {
-            val bitmap = withContext(Dispatchers.Default) { renderer.render(uiMapper.map(data)) }
+            val bitmap = withContext(Dispatchers.Default) { renderer.render(uiModel) }
             withContext(Dispatchers.IO) {
                 val temporary = File(directory, "${file.name}.tmp")
                 try {

@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasScrollAction
@@ -72,6 +73,19 @@ class VibeCheckNavigationTest {
     }
 
     @Test
+    fun profileSettings_opensLanguageSelectionAndBackReturnsToProfile() {
+        composeRule.onNodeWithText("Profile").performClick()
+        composeRule.onNodeWithText("Settings").performClick()
+
+        composeRule.onNodeWithText("Language").assertIsDisplayed()
+        composeRule.onNodeWithText("Tiếng Việt").assertIsDisplayed()
+        composeRule.onNodeWithText("English").assertIsDisplayed()
+
+        composeRule.onNodeWithContentDescription("Back").performClick()
+        composeRule.onNodeWithText("Your Activity").assertIsDisplayed()
+    }
+
+    @Test
     fun warmDeepLink_opensSharedQuizOnce() {
         composeRule.activityRule.scenario.onActivity { activity ->
             activity.forwardDeepLink(
@@ -82,7 +96,7 @@ class VibeCheckNavigationTest {
             )
         }
 
-        composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
+        composeRule.onNodeWithText("😂 Someone shared this quiz with you").assertIsDisplayed()
         composeRule.onNodeWithText("Bạn thuộc kiểu Developer nào?").assertIsDisplayed()
         composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
     }
@@ -98,7 +112,7 @@ class VibeCheckNavigationTest {
             )
         }
 
-        composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
+        composeRule.onNodeWithText("😂 Someone shared this quiz with you").assertIsDisplayed()
         composeRule.onNodeWithText("Bạn mang archetype anime nguyên bản nào?").assertIsDisplayed()
         composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
     }
@@ -174,6 +188,10 @@ class VibeCheckNavigationTest {
     fun favoriteQuiz_persistsInFavorites_andCanBeRemoved() {
         composeRule.onNodeWithText("View Quiz").performClick()
         composeRule.onNodeWithContentDescription("Add to favorites").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithContentDescription("Remove from favorites")
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithContentDescription("Remove from favorites").assertIsDisplayed()
         pressBack()
 
@@ -182,6 +200,10 @@ class VibeCheckNavigationTest {
         composeRule.onNodeWithText("Bạn là người lên kế hoạch hay tùy cơ ứng biến?")
             .performClick()
         composeRule.onNodeWithContentDescription("Remove from favorites").performClick()
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithContentDescription("Add to favorites")
+                .fetchSemanticsNodes().isNotEmpty()
+        }
         pressBack()
         composeRule.onNodeWithText("❤️ No favorites yet").assertIsDisplayed()
     }

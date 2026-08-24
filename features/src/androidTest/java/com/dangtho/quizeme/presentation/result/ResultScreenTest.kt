@@ -47,7 +47,7 @@ class ResultScreenTest {
         composeRule.onNodeWithText("Play Again").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("Share your vibe").performScrollTo().assertIsDisplayed()
         composeRule.onNodeWithText("View History").performScrollTo().assertIsDisplayed()
-        composeRule.onNodeWithText("Thử thêm một quiz khác").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithText("Try Another Quiz").performScrollTo().assertIsDisplayed()
     }
 
     @Test
