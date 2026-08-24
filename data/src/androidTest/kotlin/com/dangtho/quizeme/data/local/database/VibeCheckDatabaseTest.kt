@@ -7,6 +7,15 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.dangtho.quizeme.data.local.database.entity.FavoriteQuizEntity
 import com.dangtho.quizeme.data.local.database.entity.QuizResultEntity
 import com.dangtho.quizeme.data.local.database.entity.RecentSearchEntity
+import com.dangtho.quizeme.data.repository.RoomGamificationRepository
+import com.dangtho.quizeme.domain.model.DailyChallenge
+import com.dangtho.quizeme.domain.model.GamificationOperationResult
+import com.dangtho.quizeme.domain.model.QuizCategory
+import com.dangtho.quizeme.domain.model.QuizCompletionRewardContext
+import com.dangtho.quizeme.domain.model.QuizId
+import com.dangtho.quizeme.domain.model.ResultId
+import java.time.Instant
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -96,6 +105,33 @@ class VibeCheckDatabaseTest {
         dao.save(RecentSearchEntity("anime", "Anime", 4))
         dao.clear()
         assertTrue(dao.getRecentSearches().first().isEmpty())
+    }
+
+    @Test
+    fun gamification_completionIsAtomicAndIdempotent() = runTest {
+        val repository = RoomGamificationRepository(database)
+        val date = LocalDate.of(2026, 8, 24)
+        repository.saveDailyChallenge(DailyChallenge(date, QuizId("quiz.daily")))
+        val context = QuizCompletionRewardContext(
+            ResultId("result-1"),
+            QuizId("quiz.daily"),
+            QuizCategory.Developer,
+            Instant.parse("2026-08-24T08:00:00Z"),
+            date,
+            favoriteCount = 0,
+        )
+
+        val first = repository.awardQuizCompletion(context) as GamificationOperationResult.Success
+        val duplicate = repository.awardQuizCompletion(context) as GamificationOperationResult.Success
+
+        assertEquals(275, first.value.xpAwarded.value)
+        assertTrue(first.value.dailyChallengeCompleted)
+        assertEquals(2, first.value.newlyUnlockedAchievements.size)
+        assertTrue(duplicate.value.alreadyProcessed)
+        assertEquals(0, duplicate.value.xpAwarded.value)
+        assertEquals(275, repository.observeProfile().first().totalXp.value)
+        assertEquals(1, repository.observeProfile().first().currentStreak)
+        assertTrue(repository.observeDailyChallenge(date).first()!!.isCompleted)
     }
 
     private fun result(id: String, quizId: String, completedAt: Long) = QuizResultEntity(

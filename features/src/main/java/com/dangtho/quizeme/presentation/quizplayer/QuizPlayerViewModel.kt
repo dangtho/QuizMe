@@ -96,6 +96,7 @@ class QuizPlayerViewModel(
                 val detail = requireNotNull(quizDetail)
                 _uiState.value = QuizPlayerUiState.Completed(
                     quizTitle = detail.quiz.title,
+                    category = detail.quiz.category,
                     answeredQuestions = transition.completion.answers.size,
                     totalQuestions = transition.session.totalQuestions,
                     completion = transition.completion,

@@ -3,6 +3,7 @@ package com.dangtho.quizeme.presentation.quizplayer
 import androidx.compose.runtime.Immutable
 import com.dangtho.quizeme.core.ui.UiText
 import com.dangtho.quizeme.domain.model.QuizCompleted
+import com.dangtho.quizeme.domain.model.QuizCategory
 
 sealed interface QuizPlayerUiState {
     data object Loading : QuizPlayerUiState
@@ -24,6 +25,7 @@ sealed interface QuizPlayerUiState {
 
     data class Completed(
         val quizTitle: String,
+        val category: QuizCategory,
         val answeredQuestions: Int,
         val totalQuestions: Int,
         val completion: QuizCompleted,

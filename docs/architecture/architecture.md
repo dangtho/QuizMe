@@ -14,6 +14,9 @@ history-backed retention. Phase 9 replaces the monolithic catalog asset with a
 versioned, manifest-driven, validated content package while preserving the same boundaries.
 Phase 10 adds a pure local recommendation engine, bounded aggregate preference
 signals, and discovery sections without changing module dependencies.
+Phase 11 adds pure gamification calculators, a transactional Room repository,
+deterministic daily challenges, and Progress/Achievement presentation without
+changing the module dependency graph.
 
 ```text
 Android composition root
@@ -175,6 +178,19 @@ depends on Android, Compose, JSON, or ViewModel.
 The newly generated result stays scoped to the Quiz Player navigation entry.
 Phase 5 saves its immutable snapshot before publishing normal success. A failed
 save still renders the generated result with a non-blocking warning.
+
+Phase 11 extends only the new-result path:
+
+```text
+QuizCompleted → generate/save result → AwardQuizCompletionRewardUseCase
+  → GamificationRepository transaction
+  → completion ID + XP + streak + daily state + achievements
+  → GamificationRewardResult → Result reward summary
+```
+
+Historical Result never invokes the reward use case. The Room completion primary
+key makes retry, recreation, and repeated Result loads idempotent. Optional
+gamification failures return no reward UI and never replace the generated result.
 
 ## Local persistence flow
 

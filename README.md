@@ -5,7 +5,20 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 10 — Advanced Discovery + Personalized Recommendation is implemented:
+Phase 11 — Advanced Gamification + Retention is implemented:
+
+- Local XP rewards tied exactly once to stable result/completion IDs
+- Predictable Level progression with visible XP progress and level-up feedback
+- Deterministic offline Daily Challenge selected from playable bundled quizzes
+- Completion-based current/longest streaks using device-local dates
+- Centralized achievements, locked/unlocked badges, progress, and one-time XP rewards
+- Home Level/XP/Streak summary and Daily Challenge entry point
+- Result reward summary for XP, Daily completion, Level Up, and new achievements
+- Progress and Achievements screens with total/unique completions and category discovery
+- Room database version 3 with explicit 2→3 migration and transactional reward processing
+- Pure Domain calculators for levels, XP, streaks, daily selection, achievements, and category progress
+- Fail-safe behavior: gamification failures do not block quiz results or history
+- Fully offline/local persistence with no leaderboard, notifications, backend, or sensitive tracking
 
 - Personalized Home sections built from pure Domain `DiscoverySection` models
 - Deterministic `RecommendationEngine` with centralized, documented weights
@@ -67,8 +80,8 @@ Phase 10 — Advanced Discovery + Personalized Recommendation is implemented:
 - Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
 Verified HTTPS App Links, backend/CMS delivery, cloud sync, analytics,
-authentication, notifications, AI/ML, global popularity, and Phase 11
-gamification remain intentionally deferred.
+authentication, notifications, AI/ML, global popularity, leaderboards, paid
+streak protection, and cloud gamification sync remain intentionally deferred.
 
 ## Architecture
 
@@ -104,6 +117,11 @@ Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```text
 Local signals + Catalog + History/Favorites → RecommendationEngine
 → DiscoverySection → Home/Detail/Result
+```
+
+```text
+Stable ResultId → GamificationRepository transaction
+→ XP + Level + Streak + Daily + Achievements → Home/Result/Progress
 ```
 
 ```text
@@ -143,12 +161,13 @@ generated result visible and shows a non-blocking warning.
 
 ## Local persistence
 
-`VibeCheckDatabase` stores immutable quiz-result snapshots and stable favorite
-quiz IDs. Historical results include `scoringVersion = 1` and render stored
+`VibeCheckDatabase` stores immutable quiz-result snapshots, stable favorite
+quiz IDs, and transactional gamification state. Historical results include `scoringVersion = 1` and render stored
 data, so later content or scoring changes do not alter old results. Kotlinx
 Serialization stores profile and dimension snapshots in JSON columns because
 Phase 5 does not query individual dimensions. No destructive migration fallback
-or network dependency is configured. See `docs/persistence.md`.
+or network dependency is configured. See `docs/persistence.md`,
+`docs/gamification.md`, `docs/daily-challenge.md`, and `docs/achievements.md`.
 
 ## Validation
 

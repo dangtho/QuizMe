@@ -22,6 +22,10 @@ import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.FakeQuizResultRepository
 import com.dangtho.quizeme.testing.FakeTransientShareResultRepository
 import com.dangtho.quizeme.testing.MainDispatcherRule
+import com.dangtho.quizeme.testing.FakeGamificationRepository
+import com.dangtho.quizeme.domain.usecase.AwardQuizCompletionRewardUseCase
+import com.dangtho.quizeme.domain.usecase.CurrentDateProvider
+import java.time.LocalDate
 import com.dangtho.quizeme.testing.quizDetailFixture
 import com.dangtho.quizeme.testing.quizScoringFixture
 import java.time.Instant
@@ -89,6 +93,32 @@ class ResultViewModelTest {
     }
 
     @Test
+    fun newResult_awardsGamificationOnceAndPublishesReward() = runTest(dispatcherRule.dispatcher) {
+        val detail = quizDetailFixture(questionCount = 1)
+        val quizRepository = FakeQuizRepository(
+            detailResult = QuizCatalogResult.Success(detail),
+            scoringResult = QuizCatalogResult.Success(quizScoringFixture(detail)),
+        )
+        val gamification = FakeGamificationRepository()
+        val viewModel = viewModel(
+            detail,
+            quizRepository,
+            FakeQuizResultRepository(),
+            FakeFavoriteRepository(),
+            awardReward = AwardQuizCompletionRewardUseCase(
+                gamification,
+                FakeFavoriteRepository(),
+                CurrentDateProvider { LocalDate.of(2026, 8, 24) },
+            ),
+        )
+
+        testScheduler.advanceUntilIdle()
+
+        assertEquals(1, gamification.awardCalls)
+        assertEquals(125, (viewModel.uiState.value as ResultUiState.Success).reward?.xpAwarded?.value)
+    }
+
+    @Test
     fun historicalResult_loadsSnapshotWithoutGeneratingAgain_andDeletes() =
         runTest(dispatcherRule.dispatcher) {
             val detail = quizDetailFixture(questionCount = 1)
@@ -137,6 +167,7 @@ class ResultViewModelTest {
         resultRepository: FakeQuizResultRepository,
         favoriteRepository: FakeFavoriteRepository,
         transientRepository: FakeTransientShareResultRepository = FakeTransientShareResultRepository(),
+        awardReward: AwardQuizCompletionRewardUseCase? = null,
     ) = ResultViewModel(
         source = ResultSource.New(completion(detail), "Quiz title"),
         generateResult = GeneratePersonalityResultUseCase(quizRepository),
@@ -148,6 +179,7 @@ class ResultViewModelTest {
         removeFavorite = RemoveFavoriteQuizUseCase(favoriteRepository),
         isFavorite = IsQuizFavoriteUseCase(favoriteRepository),
         getSimilarQuizzes = GetSimilarQuizzesUseCase(quizRepository, RecommendationEngine()),
+        awardReward = awardReward,
         resultIdFactory = { ResultId("result-fixed") },
     )
 

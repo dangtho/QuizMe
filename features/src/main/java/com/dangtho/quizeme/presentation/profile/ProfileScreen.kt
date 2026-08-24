@@ -44,6 +44,7 @@ fun ProfileRoute(
     onHistory: () -> Unit,
     onFavorites: () -> Unit,
     onSettings: () -> Unit,
+    onProgress: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: ProfileViewModel = viewModel(
         factory = ProfileViewModel.factory(
@@ -59,6 +60,7 @@ fun ProfileRoute(
         onHistory = onHistory,
         onFavorites = onFavorites,
         onSettings = onSettings,
+        onProgress = onProgress,
         onRetry = viewModel::retry,
         modifier = modifier,
     )
@@ -70,6 +72,7 @@ fun ProfileScreen(
     onHistory: () -> Unit,
     onFavorites: () -> Unit,
     onSettings: () -> Unit,
+    onProgress: () -> Unit = {},
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -126,6 +129,12 @@ fun ProfileScreen(
                             modifier = Modifier.weight(1f),
                         )
                     }
+                    ProfileDestinationCard(
+                        icon = VibeIcons.Featured,
+                        title = stringResource(R.string.profile_progress),
+                        subtitle = stringResource(R.string.profile_progress_subtitle),
+                        onClick = onProgress,
+                    )
                     ProfileDestinationCard(
                         icon = VibeIcons.History,
                         title = stringResource(R.string.profile_history),
@@ -213,6 +222,7 @@ private fun ProfileScreenPreview() {
             onHistory = {},
             onFavorites = {},
             onSettings = {},
+            onProgress = {},
             onRetry = {},
         )
     }

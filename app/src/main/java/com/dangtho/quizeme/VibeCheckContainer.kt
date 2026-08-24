@@ -59,6 +59,16 @@ import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.RecordQuizOpenedUseCase
 import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
 import com.dangtho.quizeme.domain.usecase.RecordSearchInteractionUseCase
+import com.dangtho.quizeme.domain.gamification.CategoryProgressCalculator
+import com.dangtho.quizeme.domain.gamification.DailyChallengeSelector
+import com.dangtho.quizeme.domain.usecase.AwardQuizCompletionRewardUseCase
+import com.dangtho.quizeme.domain.usecase.CurrentDateProvider
+import com.dangtho.quizeme.domain.usecase.GetAchievementsUseCase
+import com.dangtho.quizeme.domain.usecase.GetDailyChallengeUseCase
+import com.dangtho.quizeme.domain.usecase.GetGamificationHomeUseCase
+import com.dangtho.quizeme.domain.usecase.GetGamificationProfileUseCase
+import com.dangtho.quizeme.domain.usecase.GetProgressStatisticsUseCase
+import java.time.LocalDate
 
 class VibeCheckContainer(context: Context) {
     private val quizRepository = QuizRepositoryImpl(
@@ -73,6 +83,7 @@ class VibeCheckContainer(context: Context) {
     private val transientShareResultRepository = InMemoryShareResultRepository()
     private val onboardingRepository = DataStoreOnboardingRepository(context)
     private val discoveryRepository = DataStoreDiscoveryRepository(context)
+    private val gamificationRepository = persistence.gamification
     private val recommendationEngine = RecommendationEngine()
     val deepLinkParser = DeepLinkParser()
     val deepLinkBuilder = DeepLinkBuilder()
@@ -114,6 +125,31 @@ class VibeCheckContainer(context: Context) {
     val recordQuizOpened = RecordQuizOpenedUseCase(discoveryRepository)
     val recordQuizCompleted = RecordQuizCompletedUseCase(discoveryRepository)
     val recordSearchInteraction = RecordSearchInteractionUseCase(discoveryRepository)
+    private val currentDateProvider = CurrentDateProvider { LocalDate.now() }
+    private val getDailyChallenge = GetDailyChallengeUseCase(
+        gamificationRepository,
+        quizRepository,
+        DailyChallengeSelector(),
+        currentDateProvider,
+    )
+    val getGamificationProfile = GetGamificationProfileUseCase(gamificationRepository)
+    val awardQuizCompletionReward = AwardQuizCompletionRewardUseCase(
+        gamificationRepository,
+        favoriteRepository,
+        currentDateProvider,
+    )
+    val getGamificationHome = GetGamificationHomeUseCase(
+        gamificationRepository,
+        quizRepository,
+        getDailyChallenge,
+    )
+    val getAchievements = GetAchievementsUseCase(gamificationRepository)
+    val getProgressStatistics = GetProgressStatisticsUseCase(
+        gamificationRepository,
+        quizRepository,
+        favoriteRepository,
+        CategoryProgressCalculator(),
+    )
     val cacheTransientShareResult = CacheTransientShareResultUseCase(transientShareResultRepository)
     val getShareableResultById = GetShareableResultByIdUseCase(
         resultRepository,

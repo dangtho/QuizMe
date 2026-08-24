@@ -19,6 +19,17 @@ import java.time.Instant
 import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.domain.model.UserDiscoverySignal
 import com.dangtho.quizeme.domain.repository.DiscoveryRepository
+import com.dangtho.quizeme.domain.repository.GamificationRepository
+import com.dangtho.quizeme.domain.model.AchievementState
+import com.dangtho.quizeme.domain.model.DailyChallenge
+import com.dangtho.quizeme.domain.model.GamificationCompletion
+import com.dangtho.quizeme.domain.model.GamificationOperationResult
+import com.dangtho.quizeme.domain.model.GamificationProfile
+import com.dangtho.quizeme.domain.model.GamificationRewardResult
+import com.dangtho.quizeme.domain.model.LevelProgress
+import com.dangtho.quizeme.domain.model.QuizCompletionRewardContext
+import com.dangtho.quizeme.domain.model.Xp
+import java.time.LocalDate
 
 fun historyFixture(
     resultId: String = "result-1",
@@ -143,5 +154,41 @@ class FakeDiscoveryRepository(
         val current = signals.value.associateBy(UserDiscoverySignal::quizId).toMutableMap()
         current[id] = transform(current[id] ?: UserDiscoverySignal(id, category))
         signals.value = current.values.toList()
+    }
+}
+
+class FakeGamificationRepository : GamificationRepository {
+    var awardCalls = 0
+    val profile = MutableStateFlow(
+        GamificationProfile(Xp(0), LevelProgress(1, Xp(0), Xp(0), Xp(100), 0f), 0, 0, null, 0, 0, 0),
+    )
+    private val achievements = MutableStateFlow<List<AchievementState>>(emptyList())
+    private val completions = MutableStateFlow<List<GamificationCompletion>>(emptyList())
+    private val daily = MutableStateFlow<DailyChallenge?>(null)
+
+    override fun observeProfile() = profile
+    override fun observeAchievements(): Flow<List<AchievementState>> = achievements
+    override fun observeCompletions(): Flow<List<GamificationCompletion>> = completions
+    override fun observeDailyChallenge(date: LocalDate): Flow<DailyChallenge?> = daily
+    override suspend fun saveDailyChallenge(challenge: DailyChallenge): GamificationOperationResult<DailyChallenge> {
+        daily.value = challenge
+        return GamificationOperationResult.Success(challenge)
+    }
+    override suspend fun awardQuizCompletion(
+        context: QuizCompletionRewardContext,
+    ): GamificationOperationResult<GamificationRewardResult> {
+        awardCalls++
+        return GamificationOperationResult.Success(
+            GamificationRewardResult(
+                context.completionId,
+                Xp(125),
+                emptySet(),
+                1,
+                2,
+                1,
+                emptyList(),
+                false,
+            ),
+        )
     }
 }

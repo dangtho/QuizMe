@@ -49,4 +49,6 @@ object AppRoute {
         fun create(categoryId: String) = "category/${Uri.encode(categoryId)}"
     }
     const val Settings = "settings"
+    const val Progress = "progress"
+    const val Achievements = "achievements"
 }

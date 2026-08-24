@@ -12,6 +12,9 @@ import com.dangtho.quizeme.domain.model.QuizId
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.GetDiscoveryHomeUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.GetGamificationHomeUseCase
+import com.dangtho.quizeme.domain.model.GamificationHome
+import com.dangtho.quizeme.domain.model.GamificationOperationResult
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.catalogCategories
 import com.dangtho.quizeme.presentation.catalog.toPreviewUiModel
@@ -21,12 +24,15 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 class HomeViewModel(
     private val getDiscoveryHome: GetDiscoveryHomeUseCase,
     private val addFavorite: AddFavoriteQuizUseCase,
     private val removeFavorite: RemoveFavoriteQuizUseCase,
+    private val getGamificationHome: GetGamificationHomeUseCase? = null,
     private val reasonFormatter: RecommendationReasonFormatter = RecommendationReasonFormatter(),
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<HomeUiState>(HomeUiState.Loading)
@@ -45,16 +51,30 @@ class HomeViewModel(
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
             _uiState.value = HomeUiState.Loading
-            getDiscoveryHome().collect { result ->
+            val gamification = try {
+                getGamificationHome?.invoke()
+                    ?: kotlinx.coroutines.flow.flowOf(GamificationOperationResult.Failure)
+            } catch (cancellation: kotlinx.coroutines.CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                kotlinx.coroutines.flow.flowOf(GamificationOperationResult.Failure)
+            }.catch { error ->
+                if (error is kotlinx.coroutines.CancellationException) throw error
+                emit(GamificationOperationResult.Failure)
+            }
+            combine(getDiscoveryHome(), gamification) { result, game -> result to game }
+                .collect { (result, game) ->
                 _uiState.value = when (result) {
                     is QuizCatalogResult.Failure -> HomeUiState.Error(UiText.Resource(R.string.catalog_error_message))
-                    is QuizCatalogResult.Success -> result.value.toUiState()
+                    is QuizCatalogResult.Success -> result.value.toUiState(
+                        (game as? GamificationOperationResult.Success)?.value,
+                    )
                 }
             }
         }
     }
 
-    private fun DiscoveryHome.toUiState(): HomeUiState {
+    private fun DiscoveryHome.toUiState(gamificationHome: GamificationHome?): HomeUiState {
         if (quizzes.isEmpty() || featuredQuizId == null) return HomeUiState.Empty
         val quizzesById = quizzes.associateBy(Quiz::id)
         val featured = quizzesById[featuredQuizId] ?: return HomeUiState.Empty
@@ -79,6 +99,26 @@ class HomeViewModel(
                         )
                     }
                 },
+                gamification = gamificationHome?.profile?.let { profile ->
+                    GamificationSummaryUiModel(
+                        level = profile.levelProgress.level,
+                        totalXp = profile.totalXp.value,
+                        currentLevelXp = profile.levelProgress.currentLevelXp.value,
+                        xpToNextLevel = profile.levelProgress.xpToNextLevel.value,
+                        progress = profile.levelProgress.progress,
+                        currentStreak = profile.currentStreak,
+                    )
+                },
+                dailyChallenge = gamificationHome?.let { game ->
+                    val challenge = game.dailyChallenge
+                    val quiz = game.dailyQuiz
+                    if (challenge != null && quiz != null) DailyChallengeUiModel(
+                        quizId = quiz.id.value,
+                        quizTitle = quiz.title,
+                        completed = challenge.isCompleted,
+                        resultId = challenge.resultId?.value,
+                    ) else null
+                },
             ),
         )
     }
@@ -88,11 +128,12 @@ class HomeViewModel(
             getDiscoveryHome: GetDiscoveryHomeUseCase,
             addFavorite: AddFavoriteQuizUseCase,
             removeFavorite: RemoveFavoriteQuizUseCase,
+            getGamificationHome: GetGamificationHomeUseCase? = null,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
                 require(modelClass.isAssignableFrom(HomeViewModel::class.java))
-                return HomeViewModel(getDiscoveryHome, addFavorite, removeFavorite) as T
+                return HomeViewModel(getDiscoveryHome, addFavorite, removeFavorite, getGamificationHome) as T
             }
         }
     }

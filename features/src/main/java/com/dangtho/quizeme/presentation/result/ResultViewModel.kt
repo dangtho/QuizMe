@@ -12,6 +12,9 @@ import com.dangtho.quizeme.domain.model.PersonalityResult
 import com.dangtho.quizeme.domain.model.PersonalityResultGenerationResult
 import com.dangtho.quizeme.domain.model.QuizCompleted
 import com.dangtho.quizeme.domain.model.QuizResultHistory
+import com.dangtho.quizeme.domain.model.QuizCategory
+import com.dangtho.quizeme.domain.model.GamificationOperationResult
+import com.dangtho.quizeme.domain.model.GamificationRewardResult
 import com.dangtho.quizeme.domain.model.ResultId
 import com.dangtho.quizeme.domain.model.SaveQuizResultResult
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
@@ -23,6 +26,7 @@ import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.SaveQuizResultUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.AwardQuizCompletionRewardUseCase
 import com.dangtho.quizeme.domain.model.QuizCatalogResult
 import com.dangtho.quizeme.presentation.catalog.toPreviewUiModel
 import java.time.Instant
@@ -39,7 +43,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 
 sealed interface ResultSource {
-    data class New(val completion: QuizCompleted, val quizTitle: String) : ResultSource
+    data class New(
+        val completion: QuizCompleted,
+        val quizTitle: String,
+        val category: QuizCategory = QuizCategory.Personality,
+    ) : ResultSource
     data class Historical(val resultId: ResultId) : ResultSource
 }
 
@@ -54,6 +62,7 @@ class ResultViewModel(
     private val removeFavorite: RemoveFavoriteQuizUseCase,
     private val isFavorite: IsQuizFavoriteUseCase,
     private val getSimilarQuizzes: GetSimilarQuizzesUseCase,
+    private val awardReward: AwardQuizCompletionRewardUseCase? = null,
     private val now: () -> Instant = Instant::now,
     resultIdFactory: () -> ResultId = { ResultId(UUID.randomUUID().toString()) },
 ) : ViewModel() {
@@ -127,12 +136,32 @@ class ResultViewModel(
                         null
                     }
                 }
+                val reward = try {
+                    awardReward?.let { award ->
+                        when (val awarded = award(
+                            completionId = saved.history.resultId,
+                            quizId = generated.value.quizId,
+                            category = source.category,
+                            completedAt = generated.value.completedAt,
+                        )) {
+                            is GamificationOperationResult.Success -> awarded.value.takeUnless {
+                                it.alreadyProcessed
+                            }
+                            GamificationOperationResult.Failure -> null
+                        }
+                    }
+                } catch (cancellation: CancellationException) {
+                    throw cancellation
+                } catch (_: Exception) {
+                    null
+                }
                 publishSuccess(
                     result = generated.value,
                     quizTitle = source.quizTitle,
                     resultId = persistedId,
                     shareResultId = saved.history.resultId,
                     historical = false,
+                    reward = reward,
                 )
             }
         }
@@ -152,6 +181,7 @@ class ResultViewModel(
                         resultId = history.resultId,
                         shareResultId = history.resultId,
                         historical = true,
+                        reward = null,
                     )
                 }
             }
@@ -163,6 +193,7 @@ class ResultViewModel(
         resultId: ResultId?,
         shareResultId: ResultId,
         historical: Boolean,
+        reward: GamificationRewardResult?,
     ) {
         _uiState.value = ResultUiState.Success(
             result = result,
@@ -172,6 +203,7 @@ class ResultViewModel(
             isFavorite = null,
             isHistorical = historical,
             recommendations = emptyList(),
+            reward = reward,
         )
         viewModelScope.launch {
             val recommendations = when (val similar = getSimilarQuizzes(result.quizId, 4)) {
@@ -208,6 +240,7 @@ class ResultViewModel(
             removeFavorite: RemoveFavoriteQuizUseCase,
             isFavorite: IsQuizFavoriteUseCase,
             getSimilarQuizzes: GetSimilarQuizzesUseCase,
+            awardReward: AwardQuizCompletionRewardUseCase? = null,
         ): ViewModelProvider.Factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -223,6 +256,7 @@ class ResultViewModel(
                     removeFavorite,
                     isFavorite,
                     getSimilarQuizzes,
+                    awardReward,
                 ) as T
             }
         }

@@ -14,6 +14,9 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -35,6 +38,7 @@ import com.dangtho.quizeme.domain.model.QuizCategory
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.GetDiscoveryHomeUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
+import com.dangtho.quizeme.domain.usecase.GetGamificationHomeUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizPreviewUiModel
@@ -50,11 +54,16 @@ fun HomeRoute(
     getDiscoveryHome: GetDiscoveryHomeUseCase,
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
+    getGamificationHome: GetGamificationHomeUseCase? = null,
     onQuizClick: (String) -> Unit,
     onCategoryClick: (QuizCategory) -> Unit,
     onSearchClick: () -> Unit,
+    onProgressClick: () -> Unit = {},
+    onResultClick: (String) -> Unit = {},
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(getDiscoveryHome, addFavorite, removeFavorite)),
+    viewModel: HomeViewModel = viewModel(
+        factory = HomeViewModel.factory(getDiscoveryHome, addFavorite, removeFavorite, getGamificationHome),
+    ),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
@@ -62,6 +71,8 @@ fun HomeRoute(
         onCategoryClick = onCategoryClick,
         onQuizClick = onQuizClick,
         onSearchClick = onSearchClick,
+        onProgressClick = onProgressClick,
+        onResultClick = onResultClick,
         onToggleFavorite = viewModel::toggleFavorite,
         onRetry = viewModel::retry,
         modifier = modifier,
@@ -74,6 +85,8 @@ fun HomeScreen(
     onCategoryClick: (QuizCategory) -> Unit,
     onQuizClick: (String) -> Unit,
     onSearchClick: () -> Unit,
+    onProgressClick: () -> Unit = {},
+    onResultClick: (String) -> Unit = {},
     onToggleFavorite: (String, Boolean) -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
@@ -112,6 +125,8 @@ fun HomeScreen(
                     onCategoryClick,
                     onQuizClick,
                     onSearchClick,
+                    onProgressClick,
+                    onResultClick,
                     onToggleFavorite,
                 )
             }
@@ -125,6 +140,8 @@ private fun HomeContent(
     onCategoryClick: (QuizCategory) -> Unit,
     onQuizClick: (String) -> Unit,
     onSearchClick: () -> Unit,
+    onProgressClick: () -> Unit,
+    onResultClick: (String) -> Unit,
     onToggleFavorite: (String, Boolean) -> Unit,
 ) {
     val featured = content.featuredQuiz
@@ -152,6 +169,23 @@ private fun HomeContent(
                 onClick = onSearchClick,
                 modifier = Modifier.fillMaxWidth(),
             )
+        }
+        content.gamification?.let { summary ->
+            item(key = "gamification_summary") {
+                GamificationSummaryCard(summary, onProgressClick)
+            }
+        }
+        content.dailyChallenge?.let { daily ->
+            item(key = "daily_challenge") {
+                DailyChallengeCard(
+                    daily,
+                    onClick = {
+                        val resultId = daily.resultId
+                        if (daily.completed && resultId != null) onResultClick(resultId)
+                        else onQuizClick(daily.quizId)
+                    },
+                )
+            }
         }
         item(key = "featured") {
             FeaturedQuizCard(
@@ -210,6 +244,59 @@ private fun HomeContent(
 }
 
 @Composable
+private fun GamificationSummaryCard(
+    summary: GamificationSummaryUiModel,
+    onClick: () -> Unit,
+) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(VibeSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(VibeSpacing.sm),
+        ) {
+            Text(stringResource(R.string.gamification_level, summary.level), style = MaterialTheme.typography.titleLarge)
+            LinearProgressIndicator(
+                progress = { summary.progress },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Text(
+                stringResource(
+                    R.string.gamification_xp_progress,
+                    summary.currentLevelXp,
+                    summary.currentLevelXp + summary.xpToNextLevel,
+                ),
+            )
+            Text(stringResource(R.string.gamification_streak, summary.currentStreak))
+        }
+    }
+}
+
+@Composable
+private fun DailyChallengeCard(daily: DailyChallengeUiModel, onClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+    ) {
+        Column(
+            modifier = Modifier.padding(VibeSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(VibeSpacing.sm),
+        ) {
+            Text(stringResource(R.string.daily_challenge), style = MaterialTheme.typography.titleLarge)
+            Text(daily.quizTitle, style = MaterialTheme.typography.titleMedium)
+            Text(
+                if (daily.completed) stringResource(R.string.daily_completed)
+                else stringResource(R.string.daily_play),
+                color = MaterialTheme.colorScheme.primary,
+            )
+        }
+    }
+}
+
+@Composable
 private fun DiscoveryQuizCard(
     quiz: QuizPreviewUiModel,
     reason: String?,
@@ -243,6 +330,8 @@ private fun HomeScreenPreview() {
             onCategoryClick = {},
             onQuizClick = {},
             onSearchClick = {},
+            onProgressClick = {},
+            onResultClick = {},
             onToggleFavorite = { _, _ -> },
             onRetry = {},
         )

@@ -24,6 +24,26 @@ data class HomeContentUiModel(
     val featuredQuiz: QuizPreviewUiModel,
     val categories: List<CategoryUiModel>,
     val sections: List<HomeDiscoverySectionUiModel>,
+    val gamification: GamificationSummaryUiModel? = null,
+    val dailyChallenge: DailyChallengeUiModel? = null,
+)
+
+@Immutable
+data class GamificationSummaryUiModel(
+    val level: Int,
+    val totalXp: Int,
+    val currentLevelXp: Int,
+    val xpToNextLevel: Int,
+    val progress: Float,
+    val currentStreak: Int,
+)
+
+@Immutable
+data class DailyChallengeUiModel(
+    val quizId: String,
+    val quizTitle: String,
+    val completed: Boolean,
+    val resultId: String?,
 )
 
 sealed interface HomeUiState {

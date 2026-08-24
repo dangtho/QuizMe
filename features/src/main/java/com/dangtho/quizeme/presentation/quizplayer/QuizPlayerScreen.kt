@@ -55,6 +55,7 @@ import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
 import com.dangtho.quizeme.domain.usecase.CacheTransientShareResultUseCase
 import com.dangtho.quizeme.domain.usecase.RecordQuizCompletedUseCase
 import com.dangtho.quizeme.domain.usecase.GetSimilarQuizzesUseCase
+import com.dangtho.quizeme.domain.usecase.AwardQuizCompletionRewardUseCase
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.result.ResultSource
@@ -67,6 +68,7 @@ fun QuizPlayerRoute(
     getQuizById: GetQuizByIdUseCase,
     recordQuizCompleted: RecordQuizCompletedUseCase,
     getSimilarQuizzes: GetSimilarQuizzesUseCase,
+    awardQuizCompletionReward: AwardQuizCompletionRewardUseCase? = null,
     generateResult: GeneratePersonalityResultUseCase,
     saveResult: SaveQuizResultUseCase,
     cacheTransientShareResult: CacheTransientShareResultUseCase,
@@ -92,7 +94,7 @@ fun QuizPlayerRoute(
     val completed = state as? QuizPlayerUiState.Completed
     if (completed != null) {
         ResultRoute(
-            source = ResultSource.New(completed.completion, completed.quizTitle),
+            source = ResultSource.New(completed.completion, completed.quizTitle, completed.category),
             generateResult = generateResult,
             saveResult = saveResult,
             cacheTransientShareResult = cacheTransientShareResult,
@@ -102,6 +104,7 @@ fun QuizPlayerRoute(
             removeFavorite = removeFavorite,
             isFavorite = isFavorite,
             getSimilarQuizzes = getSimilarQuizzes,
+            awardReward = awardQuizCompletionReward,
             onBack = onExit,
             onPlayAgain = { onExit() },
             onViewHistory = onViewHistory,

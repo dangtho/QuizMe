@@ -16,6 +16,10 @@ completion, and search counts; current favorite state; and interaction
 timestamps. It is not an event log and contains no answers, result profiles,
 queries, contacts, location, or device fingerprint.
 
+Phase 11 stores transactional gamification state in Room. The state is relational
+because stable completion IDs, achievement unlocks, and daily rewards require
+uniqueness constraints and atomic updates; it is not an analytics event log.
+
 ## Runtime boundary
 
 ```text
@@ -28,16 +32,24 @@ process-scoped database through the manual composition root.
 
 ## Database
 
-`VibeCheckDatabase` is version 2 and exports its schema to `data/schemas`.
+`VibeCheckDatabase` is version 3 and exports its schema to `data/schemas`.
 Production does not use `fallbackToDestructiveMigration`; future versions must
 provide explicit migrations and migration tests.
 
 - `quiz_results` stores unique completed attempts.
 - `favorite_quizzes` stores stable quiz IDs selected by the user.
 - `recent_searches` stores normalized/display queries and timestamps, newest first.
+- `gamification_profile` stores the single XP/streak profile row.
+- `gamification_completions` stores stable processed completion IDs and the minimum quiz/category/date fields needed for idempotency and category progress.
+- `gamification_achievements` stores each stable achievement ID once.
+- `daily_challenges` stores a bounded recent set of date-to-quiz selections and completion state.
 
 Migration 1→2 adds only `recent_searches`; existing results and favorites remain
 unchanged. Production still has no destructive fallback.
+
+Migration 2→3 creates only the four gamification tables and their narrow indexes.
+Existing result, favorite, and search rows are preserved. A migration test validates
+the exported v2 schema through v3.
 
 Result indexes cover `quizId`, `profileId`, and completion time. The favorite
 primary key already indexes `quizId`.

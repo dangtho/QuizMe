@@ -4,6 +4,8 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +21,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.dangtho.quizeme.core.designsystem.component.ErrorState
@@ -55,6 +62,7 @@ import com.dangtho.quizeme.presentation.result.component.WeaknessList
 import com.dangtho.quizeme.presentation.home.component.QuizPreviewCard
 import com.dangtho.quizeme.presentation.catalog.component.quizMetadata
 import com.dangtho.quizeme.core.ui.asString
+import com.dangtho.quizeme.presentation.gamification.AchievementUiTextFormatter
 
 @Composable
 fun ResultRoute(
@@ -68,6 +76,7 @@ fun ResultRoute(
     removeFavorite: RemoveFavoriteQuizUseCase,
     isFavorite: IsQuizFavoriteUseCase,
     getSimilarQuizzes: GetSimilarQuizzesUseCase,
+    awardReward: com.dangtho.quizeme.domain.usecase.AwardQuizCompletionRewardUseCase? = null,
     onBack: () -> Unit,
     onPlayAgain: (String) -> Unit,
     onViewHistory: () -> Unit,
@@ -87,6 +96,7 @@ fun ResultRoute(
             removeFavorite,
             isFavorite,
             getSimilarQuizzes,
+            awardReward,
         ),
     ),
 ) {
@@ -208,6 +218,12 @@ private fun ResultContent(
             resultLabel = stringResource(R.string.your_result),
             matchLabel = stringResource(R.string.result_match_label),
         )
+        AnimatedVisibility(
+            visible = state.reward != null,
+            enter = fadeIn() + expandVertically(),
+        ) {
+            state.reward?.let { RewardSummaryCard(it) }
+        }
         androidx.compose.foundation.layout.Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -283,5 +299,46 @@ private fun ResultContent(
             )
         }
         Spacer(modifier = Modifier.height(VibeSpacing.xl))
+    }
+}
+
+@Composable
+private fun RewardSummaryCard(reward: com.dangtho.quizeme.domain.model.GamificationRewardResult) {
+    val rewardDescription = stringResource(
+        R.string.reward_content_description,
+        reward.xpAwarded.value,
+        reward.newLevel,
+    )
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer),
+        modifier = Modifier.fillMaxWidth().semantics {
+            contentDescription = rewardDescription
+        },
+    ) {
+        Column(
+            modifier = Modifier.padding(VibeSpacing.lg),
+            verticalArrangement = Arrangement.spacedBy(VibeSpacing.sm),
+        ) {
+            Text(stringResource(R.string.reward_quiz_complete), style = MaterialTheme.typography.titleLarge)
+            Text(
+                stringResource(R.string.reward_xp, reward.xpAwarded.value),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.tertiary,
+            )
+            Text(stringResource(R.string.reward_streak, reward.currentStreak))
+            if (reward.dailyChallengeCompleted) Text(stringResource(R.string.reward_daily_complete))
+            if (reward.levelUp) {
+                Text(
+                    stringResource(R.string.reward_level_up, reward.newLevel),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+            if (reward.newlyUnlockedAchievements.isNotEmpty()) {
+                Text(stringResource(R.string.reward_achievements_unlocked))
+                reward.newlyUnlockedAchievements.forEach { achievement ->
+                    Text("${achievement.icon} ${AchievementUiTextFormatter().title(achievement).asString()}")
+                }
+            }
+        }
     }
 }

@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 10 — Advanced Discovery and Personalized Recommendation.
+The current implementation is Phase 11 — Advanced Gamification and Retention.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -267,4 +267,19 @@ Use `.codex/workflows/feature.md` for features and
 - Use entertainment wording such as “For You” or “Bạn có thể thích”; never claim psychological understanding.
 - Local Trending describes bundled/local prominence, not real-time or global user activity.
 - Do not collect contacts, location, messages, device fingerprints, social graph, or precise financial information.
-- Do not implement Phase 11 gamification without an explicit request.
+- Do not implement Phase 12 without an explicit request.
+
+## Gamification rules
+
+- Gamification is secondary and must never block Quiz, Result, History, sharing, or discovery.
+- Award XP exactly once per stable completion/result ID; recomposition and reopening Result never award again.
+- Result UI renders persisted reward output and never calculates or mutates XP, levels, streaks, or achievements.
+- Level, streak, reward, achievement, category-progress, and daily-selection rules belong in pure Domain code.
+- Daily Challenge selection is deterministic, uses device-local date through an injected date provider, works offline, and selects only playable local content.
+- Achievements use stable IDs, centralized definitions, and idempotent rewards. Mark unlocks before reevaluation so XP cannot create an infinite reward loop.
+- Unique quiz progress uses stable quiz IDs; repeated completions may increase total plays but not category completion progress.
+- `GamificationRepository` is the single source of truth. UI never accesses Room entities or DAOs and no global mutable state is allowed.
+- All XP rewards, level thresholds, achievement requirements, and streak rules are centralized and directly unit-testable.
+- New published quizzes automatically participate in XP, daily selection, and category progress; never add quiz-specific gamification branches.
+- Keep gamification local, offline, privacy-friendly, and entertainment-oriented. Do not collect sensitive data or add backend sync.
+- Do not add paid streak protection, leaderboards, push notifications, guilt/shame retention copy, AI/ML, or real-money rewards.

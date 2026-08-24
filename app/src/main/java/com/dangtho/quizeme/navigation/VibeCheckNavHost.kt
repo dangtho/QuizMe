@@ -28,6 +28,8 @@ import com.dangtho.quizeme.presentation.category.CategoryQuizRoute
 import com.dangtho.quizeme.presentation.share.ShareResultRoute
 import com.dangtho.quizeme.presentation.settings.SettingsRoute
 import com.dangtho.quizeme.locale.AppLocaleManager
+import com.dangtho.quizeme.presentation.gamification.ProgressRoute
+import com.dangtho.quizeme.presentation.gamification.AchievementsRoute
 
 @Composable
 fun VibeCheckNavHost(
@@ -39,6 +41,8 @@ fun VibeCheckNavHost(
     onNavigateToHistory: () -> Unit,
     onNavigateToFavorites: () -> Unit,
     onNavigateToSettings: () -> Unit,
+    onNavigateToProgress: () -> Unit = {},
+    onNavigateToAchievements: () -> Unit = {},
     onNavigateToSearch: () -> Unit,
     onNavigateToCategory: (String) -> Unit,
     onNavigateToResult: (String) -> Unit,
@@ -57,9 +61,12 @@ fun VibeCheckNavHost(
                 getDiscoveryHome = container.getDiscoveryHome,
                 addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz,
+                getGamificationHome = container.getGamificationHome,
                 onQuizClick = onNavigateToQuiz,
                 onCategoryClick = { onNavigateToCategory(it.name) },
                 onSearchClick = onNavigateToSearch,
+                onProgressClick = onNavigateToProgress,
+                onResultClick = onNavigateToResult,
             )
         }
         composable(route = AppRoute.Explore) {
@@ -81,6 +88,20 @@ fun VibeCheckNavHost(
                 onHistory = onNavigateToHistory,
                 onFavorites = onNavigateToFavorites,
                 onSettings = onNavigateToSettings,
+                onProgress = onNavigateToProgress,
+            )
+        }
+        composable(route = AppRoute.Progress) {
+            ProgressRoute(
+                getStatistics = container.getProgressStatistics,
+                onBack = onBack,
+                onAchievements = onNavigateToAchievements,
+            )
+        }
+        composable(route = AppRoute.Achievements) {
+            AchievementsRoute(
+                getAchievements = container.getAchievements,
+                onBack = onBack,
             )
         }
         composable(route = AppRoute.Settings) {
@@ -141,6 +162,7 @@ fun VibeCheckNavHost(
                 quizId = quizId,
                 getQuizById = container.getQuizById,
                 recordQuizCompleted = container.recordQuizCompleted,
+                awardQuizCompletionReward = container.awardQuizCompletionReward,
                 getSimilarQuizzes = container.getSimilarQuizzes,
                 generateResult = container.generatePersonalityResult,
                 saveResult = container.saveQuizResult,
