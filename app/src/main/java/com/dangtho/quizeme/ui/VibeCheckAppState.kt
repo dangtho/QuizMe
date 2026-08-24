@@ -8,6 +8,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.dangtho.quizeme.navigation.TopLevelDestination
 import com.dangtho.quizeme.navigation.AppRoute
+import com.dangtho.quizeme.domain.model.QuizEntryPoint
 
 @Stable
 class VibeCheckAppState(
@@ -24,8 +25,27 @@ class VibeCheckAppState(
         }
     }
 
-    fun navigateToQuiz(quizId: String) {
-        navController.navigate(AppRoute.QuizDetail.create(quizId)) {
+    fun navigateHomeFromDeepLink() {
+        navController.navigate(AppRoute.Home) {
+            popUpTo(AppRoute.Home) {
+                inclusive = false
+                saveState = false
+            }
+            launchSingleTop = true
+            restoreState = false
+        }
+    }
+
+    fun navigateToQuiz(quizId: String) = navigateToQuiz(quizId, QuizEntryPoint.NORMAL)
+
+    fun navigateToQuiz(quizId: String, entryPoint: QuizEntryPoint) {
+        if (
+            entryPoint == QuizEntryPoint.DEEP_LINK &&
+            navController.currentDestination?.route == AppRoute.QuizDetail.Pattern
+        ) {
+            navController.popBackStack()
+        }
+        navController.navigate(AppRoute.QuizDetail.create(quizId, entryPoint)) {
             launchSingleTop = true
         }
     }

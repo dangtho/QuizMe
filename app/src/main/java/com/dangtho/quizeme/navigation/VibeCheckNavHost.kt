@@ -19,6 +19,7 @@ import com.dangtho.quizeme.presentation.result.ResultRoute
 import com.dangtho.quizeme.presentation.result.ResultSource
 import com.dangtho.quizeme.domain.model.ResultId
 import com.dangtho.quizeme.domain.model.QuizCategory
+import com.dangtho.quizeme.domain.model.QuizEntryPoint
 import com.dangtho.quizeme.presentation.search.SearchRoute
 import com.dangtho.quizeme.presentation.category.CategoryQuizRoute
 import com.dangtho.quizeme.presentation.share.ShareResultRoute
@@ -53,6 +54,7 @@ fun VibeCheckNavHost(
                 getPopular = container.getPopularQuizzes,
                 getNew = container.getNewQuizzes,
                 getFavorites = container.getFavoriteQuizzes,
+                getHistory = container.getQuizHistory,
                 addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz,
                 onQuizClick = onNavigateToQuiz,
@@ -86,18 +88,28 @@ fun VibeCheckNavHost(
                 navArgument(AppRoute.QuizDetail.QuizIdArgument) {
                     type = NavType.StringType
                 },
+                navArgument(AppRoute.QuizDetail.EntryPointArgument) {
+                    type = NavType.StringType
+                    defaultValue = QuizEntryPoint.NORMAL.name
+                },
             ),
         ) { backStackEntry ->
             val quizId = backStackEntry.arguments
                 ?.getString(AppRoute.QuizDetail.QuizIdArgument)
                 .orEmpty()
+            val entryPoint = backStackEntry.arguments
+                ?.getString(AppRoute.QuizDetail.EntryPointArgument)
+                ?.let { value -> QuizEntryPoint.entries.firstOrNull { it.name == value } }
+                ?: QuizEntryPoint.NORMAL
             QuizDetailRoute(
                 quizId = quizId,
+                entryPoint = entryPoint,
                 getQuizById = container.getQuizById,
                 addFavorite = container.addFavoriteQuiz,
                 removeFavorite = container.removeFavoriteQuiz,
                 isFavorite = container.isQuizFavorite,
                 onBack = onBack,
+                onExplore = onNavigateToExplore,
                 onStartQuiz = { onNavigateToQuizPlayer(quizId) },
                 onShowMessage = onShowMessage,
             )

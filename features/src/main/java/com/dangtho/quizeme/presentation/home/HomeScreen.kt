@@ -52,6 +52,7 @@ fun HomeRoute(
     getPopular: GetPopularQuizzesUseCase,
     getNew: GetNewQuizzesUseCase,
     getFavorites: GetFavoriteQuizzesUseCase,
+    getHistory: GetQuizHistoryUseCase,
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
     onQuizClick: (String) -> Unit,
@@ -59,7 +60,8 @@ fun HomeRoute(
     onSearchClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = HomeViewModel.factory(
-        getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites, addFavorite, removeFavorite,
+        getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites, getHistory,
+        addFavorite, removeFavorite,
     )),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -138,6 +140,7 @@ private fun HomeContent(
     val popularTitle = stringResource(R.string.popular_quizzes)
     val newTitle = stringResource(R.string.new_quizzes)
     val favoritesTitle = stringResource(R.string.your_favorites)
+    val recentlyPlayedTitle = stringResource(R.string.recently_played)
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = VibeSpacing.xl, bottom = VibeSpacing.xxl),
@@ -196,6 +199,9 @@ private fun HomeContent(
             item(key = "${key}_header") { SectionHeader(title = title) }
             items(quizzes, key = { "${key}_${it.id}" }) { quiz -> DiscoveryQuizCard(quiz, onQuizClick, onToggleFavorite) }
         }
+        if (content.recentlyPlayedQuizzes.isNotEmpty()) {
+            section("recent", recentlyPlayedTitle, content.recentlyPlayedQuizzes)
+        }
         section("trending", trendingTitle, content.trendingQuizzes)
         section("popular", popularTitle, content.popularQuizzes)
         section("new", newTitle, content.newQuizzes)
@@ -229,6 +235,7 @@ private fun HomeScreenPreview() {
                     popularQuizzes = listOf(PreviewCatalogData.quiz),
                     newQuizzes = listOf(PreviewCatalogData.quiz),
                     favoriteQuizzes = emptyList(),
+                    recentlyPlayedQuizzes = emptyList(),
                 ),
             ),
             onCategoryClick = {},

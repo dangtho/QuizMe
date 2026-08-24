@@ -16,7 +16,7 @@ Protect quiz completion, result reveal, sharing, and returning-user value.
 
 ## Current phase
 
-The current implementation is Phase 7 — Viral Sharing and Result Card Generator.
+The current implementation is Phase 8 — Deep Links, Viral Loop, Onboarding, and Retention.
 Physical multi-module Clean Architecture, content, and session flow are documented in
 `docs/architecture/architecture.md`.
 
@@ -220,3 +220,14 @@ Use `.codex/workflows/feature.md` for features and
 - Share content must remain entertainment-only and make no medical or clinical claims.
 - The native Android Share Sheet is the default sharing mechanism.
 - Do not add platform-specific social SDKs without an explicit future requirement.
+
+## Deep-link and onboarding rules
+
+- Parse deep links outside Composables; UI never parses raw URI strings.
+- Deep-link navigation is one-shot and uses stable IDs, never complete domain objects.
+- Treat incoming links as untrusted. Invalid or missing local quiz targets never crash.
+- Deep-linked quizzes resolve from the local repository and work offline when bundled content exists.
+- Do not fabricate sender identity; shared-entry context only states that the quiz was shared.
+- Persist onboarding completion locally and preserve pending deep links through first-launch onboarding.
+- Do not add backend or network resolution, notification infrastructure, or social SDKs.
+- Every share link uses `DeepLinkBuilder`; `vibecheck://quiz/{quizId}` is the one canonical format.

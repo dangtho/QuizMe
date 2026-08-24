@@ -40,6 +40,7 @@ import com.dangtho.quizeme.domain.usecase.GetQuizByIdUseCase
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.RemoveFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.IsQuizFavoriteUseCase
+import com.dangtho.quizeme.domain.model.QuizEntryPoint
 import com.dangtho.quizeme.features.R
 import com.dangtho.quizeme.presentation.catalog.PreviewCatalogData
 import com.dangtho.quizeme.presentation.catalog.QuizDetailUiModel
@@ -49,11 +50,13 @@ import com.dangtho.quizeme.presentation.common.FavoriteButton
 @Composable
 fun QuizDetailRoute(
     quizId: String,
+    entryPoint: QuizEntryPoint,
     getQuizById: GetQuizByIdUseCase,
     addFavorite: AddFavoriteQuizUseCase,
     removeFavorite: RemoveFavoriteQuizUseCase,
     isFavorite: IsQuizFavoriteUseCase,
     onBack: () -> Unit,
+    onExplore: () -> Unit,
     onStartQuiz: () -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
@@ -74,7 +77,9 @@ fun QuizDetailRoute(
     }
     QuizDetailScreen(
         uiState = state,
+        entryPoint = entryPoint,
         onBack = onBack,
+        onExplore = onExplore,
         onRetry = viewModel::retry,
         onStartQuiz = onStartQuiz,
         onToggleFavorite = viewModel::toggleFavorite,
@@ -85,7 +90,9 @@ fun QuizDetailRoute(
 @Composable
 fun QuizDetailScreen(
     uiState: QuizDetailUiState,
+    entryPoint: QuizEntryPoint,
     onBack: () -> Unit,
+    onExplore: () -> Unit,
     onRetry: () -> Unit,
     onStartQuiz: () -> Unit,
     onToggleFavorite: () -> Unit,
@@ -115,9 +122,15 @@ fun QuizDetailScreen(
                     QuizDetailUiState.NotFound -> EmptyState(
                         icon = VibeIcons.Info,
                         title = stringResource(R.string.quiz_not_found),
-                        description = stringResource(R.string.quiz_not_found_description),
-                        actionLabel = stringResource(R.string.go_back),
-                        onAction = onBack,
+                        description = stringResource(
+                            if (entryPoint == QuizEntryPoint.DEEP_LINK) R.string.shared_quiz_missing
+                            else R.string.quiz_not_found_description,
+                        ),
+                        actionLabel = stringResource(
+                            if (entryPoint == QuizEntryPoint.DEEP_LINK) R.string.explore_quizzes
+                            else R.string.go_back,
+                        ),
+                        onAction = if (entryPoint == QuizEntryPoint.DEEP_LINK) onExplore else onBack,
                     )
                     is QuizDetailUiState.Error -> ErrorState(
                         title = stringResource(R.string.error_title),
@@ -128,6 +141,7 @@ fun QuizDetailScreen(
                     is QuizDetailUiState.Content -> QuizDetailContent(
                         quiz = state.quiz,
                         isFavorite = state.isFavorite,
+                        isShared = entryPoint == QuizEntryPoint.DEEP_LINK,
                         onStartQuiz = onStartQuiz,
                         onToggleFavorite = onToggleFavorite,
                     )
@@ -141,6 +155,7 @@ fun QuizDetailScreen(
 private fun QuizDetailContent(
     quiz: QuizDetailUiModel,
     isFavorite: Boolean?,
+    isShared: Boolean,
     onStartQuiz: () -> Unit,
     onToggleFavorite: () -> Unit,
 ) {
@@ -148,6 +163,20 @@ private fun QuizDetailContent(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(VibeSpacing.lg),
     ) {
+        if (isShared) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.medium,
+                color = MaterialTheme.colorScheme.tertiaryContainer,
+            ) {
+                Text(
+                    text = stringResource(R.string.shared_quiz_banner),
+                    modifier = Modifier.padding(VibeSpacing.md),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onTertiaryContainer,
+                )
+            }
+        }
         androidx.compose.foundation.layout.Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -214,7 +243,9 @@ private fun QuizDetailPreview() {
     VibeCheckTheme {
         QuizDetailScreen(
             uiState = QuizDetailUiState.Content(PreviewCatalogData.detail),
+            entryPoint = QuizEntryPoint.NORMAL,
             onBack = {},
+            onExplore = {},
             onRetry = {},
             onStartQuiz = {},
             onToggleFavorite = {},

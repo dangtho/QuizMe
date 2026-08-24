@@ -1,6 +1,7 @@
 package com.dangtho.quizeme.navigation
 
 import android.net.Uri
+import com.dangtho.quizeme.domain.model.QuizEntryPoint
 
 object AppRoute {
     const val Home = "home"
@@ -9,9 +10,13 @@ object AppRoute {
 
     object QuizDetail {
         const val QuizIdArgument = "quizId"
-        const val Pattern = "quiz/{$QuizIdArgument}"
+        const val EntryPointArgument = "entryPoint"
+        const val Pattern = "quiz/{$QuizIdArgument}?entryPoint={$EntryPointArgument}"
 
-        fun create(quizId: String): String = "quiz/${Uri.encode(quizId)}"
+        fun create(
+            quizId: String,
+            entryPoint: QuizEntryPoint = QuizEntryPoint.NORMAL,
+        ): String = "quiz/${Uri.encode(quizId)}?entryPoint=${entryPoint.name}"
     }
 
     object QuizPlayer {

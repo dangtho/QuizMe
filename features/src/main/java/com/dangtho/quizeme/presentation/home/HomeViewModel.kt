@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import java.time.Instant
 
 class HomeViewModel(
@@ -25,6 +26,7 @@ class HomeViewModel(
     private val getPopular: GetPopularQuizzesUseCase,
     private val getNew: GetNewQuizzesUseCase,
     private val getFavorites: GetFavoriteQuizzesUseCase,
+    private val getHistory: GetQuizHistoryUseCase,
     private val addFavorite: AddFavoriteQuizUseCase,
     private val removeFavorite: RemoveFavoriteQuizUseCase,
 ) : ViewModel() {
@@ -58,10 +60,16 @@ class HomeViewModel(
                     } else {
                         val featured = getFeatured(quizzes).firstOrNull()
                             ?: quizzes.first()
-                        getFavorites().catch { _uiState.value = HomeUiState.Error(UiText.Resource(R.string.catalog_error_message)) }
-                            .collect { favorites ->
+                        combine(getFavorites(), getHistory()) { favorites, history -> favorites to history }
+                            .catch { _uiState.value = HomeUiState.Error(UiText.Resource(R.string.catalog_error_message)) }
+                            .collect { (favorites, history) ->
                                 val favoriteIds = favorites.map { it.quizId }.toSet()
                                 fun List<Quiz>.cards(limit: Int = 4) = take(limit).map { it.toPreviewUiModel(it.id in favoriteIds) }
+                                val quizzesById = quizzes.associateBy(Quiz::id)
+                                val recent = history.sortedByDescending { it.completedAt }
+                                    .distinctBy { it.quizId }
+                                    .mapNotNull { quizzesById[it.quizId] }
+                                    .cards(limit = 3)
                                 _uiState.value = HomeUiState.Content(HomeContentUiModel(
                                     featuredQuiz = featured.toPreviewUiModel(featured.id in favoriteIds),
                                     categories = catalogCategories(),
@@ -69,6 +77,7 @@ class HomeViewModel(
                                     popularQuizzes = getPopular(quizzes).cards(),
                                     newQuizzes = getNew(quizzes).cards(),
                                     favoriteQuizzes = quizzes.filter { it.id in favoriteIds }.cards(),
+                                    recentlyPlayedQuizzes = recent,
                                 ))
                             }
                         return@launch
@@ -82,12 +91,16 @@ class HomeViewModel(
         fun factory(getQuizzes: GetQuizzesUseCase, getFeatured: GetFeaturedQuizzesUseCase,
             getTrending: GetTrendingQuizzesUseCase, getPopular: GetPopularQuizzesUseCase,
             getNew: GetNewQuizzesUseCase, getFavorites: GetFavoriteQuizzesUseCase,
+            getHistory: GetQuizHistoryUseCase,
             addFavorite: AddFavoriteQuizUseCase, removeFavorite: RemoveFavoriteQuizUseCase): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
                     require(modelClass.isAssignableFrom(HomeViewModel::class.java))
-                    return HomeViewModel(getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites, addFavorite, removeFavorite) as T
+                    return HomeViewModel(
+                        getQuizzes, getFeatured, getTrending, getPopular, getNew, getFavorites,
+                        getHistory, addFavorite, removeFavorite,
+                    ) as T
                 }
             }
     }

@@ -160,6 +160,23 @@
     <string name="share_text_cta">Bạn thử xem mình thuộc kiểu nào nhé 😆</string>
     <string name="share_chooser_title">Share your VibeCheck result</string>
 
+    <string name="onboarding_discover_title">Discover your vibe</string>
+    <string name="onboarding_discover_body">Fun quizzes inspired by everyday situations.</string>
+    <string name="onboarding_result_title">Meet your fun result</string>
+    <string name="onboarding_result_body">Answer a few questions and discover what vibe fits you.</string>
+    <string name="onboarding_share_title">Share the chaos</string>
+    <string name="onboarding_share_body">Send your result to friends and invite them to try the same quiz.</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_lets_go">Let’s go</string>
+    <string name="onboarding_finishing">Opening VibeCheck</string>
+    <string name="onboarding_save_failed">Could not finish setup. Please try again.</string>
+    <string name="onboarding_page_indicator">Page %1$d of %2$d</string>
+    <string name="startup_loading">Getting your vibes ready…</string>
+    <string name="invalid_deep_link">Không thể mở liên kết này.</string>
+    <string name="shared_quiz_banner">😂 Bạn vừa được chia sẻ quiz này</string>
+    <string name="shared_quiz_missing">Quiz này chưa có trên thiết bị.</string>
+
     <string name="history_title">History</string>
     <string name="history_loading">Loading your results…</string>
     <string name="history_empty_title">🎯 No results yet</string>

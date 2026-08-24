@@ -1,5 +1,7 @@
 package com.dangtho.quizeme
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -11,15 +13,32 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.test.espresso.Espresso.pressBack
 import org.junit.Rule
 import org.junit.Test
+import org.junit.Before
 
 class VibeCheckNavigationTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 
+    @Before
+    fun completeOnboardingWhenNeeded() {
+        composeRule.waitUntil(timeoutMillis = 10_000) {
+            composeRule.onAllNodesWithText("Skip").fetchSemanticsNodes().isNotEmpty() ||
+                composeRule.onAllNodesWithText("Ready to discover your vibe?")
+                    .fetchSemanticsNodes().isNotEmpty()
+        }
+        if (composeRule.onAllNodesWithText("Skip").fetchSemanticsNodes().isNotEmpty()) {
+            composeRule.onNodeWithText("Skip").performClick()
+            composeRule.waitUntil(timeoutMillis = 10_000) {
+                composeRule.onAllNodesWithText("Ready to discover your vibe?")
+                    .fetchSemanticsNodes().isNotEmpty()
+            }
+        }
+    }
+
     @Test
     fun appStartsAtHomeAndDisplaysLocalQuizContent() {
         composeRule.onNodeWithText("Ready to discover your vibe?").assertIsDisplayed()
-        composeRule.onNodeWithText("Bạn là người lên kế hoạch hay tùy cơ ứng biến?")
+        composeRule.onAllNodesWithText("Bạn là người lên kế hoạch hay tùy cơ ứng biến?")[0]
             .assertIsDisplayed()
     }
 
@@ -45,6 +64,34 @@ class VibeCheckNavigationTest {
         composeRule.onNodeWithText("Profile").performClick()
         composeRule.onNodeWithText("Your Activity").assertIsDisplayed()
         composeRule.onNodeWithText("Home").performClick()
+        composeRule.onNodeWithText("Ready to discover your vibe?").assertIsDisplayed()
+    }
+
+    @Test
+    fun warmDeepLink_opensSharedQuizOnce() {
+        composeRule.activityRule.scenario.onActivity { activity ->
+            activity.forwardDeepLink(
+                Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse("vibecheck://quiz/quiz.developer.001"),
+                ),
+            )
+        }
+
+        composeRule.onNodeWithText("😂 Bạn vừa được chia sẻ quiz này").assertIsDisplayed()
+        composeRule.onNodeWithText("Bạn thuộc kiểu Developer nào?").assertIsDisplayed()
+        composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
+    }
+
+    @Test
+    fun warmInvalidDeepLink_returnsToHomeSafely() {
+        composeRule.onNodeWithText("View Quiz").performClick()
+        composeRule.onNodeWithText("Start Quiz").assertIsDisplayed()
+
+        composeRule.activityRule.scenario.onActivity { activity ->
+            activity.forwardDeepLink(Intent(Intent.ACTION_VIEW, Uri.parse("vibecheck://quiz/")))
+        }
+
         composeRule.onNodeWithText("Ready to discover your vibe?").assertIsDisplayed()
     }
 

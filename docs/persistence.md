@@ -6,6 +6,10 @@ Phase 5 persists completed result snapshots and favorite quiz IDs completely
 offline. It does not persist incomplete sessions and introduces no backend,
 account, cloud-sync, analytics, or sharing behavior.
 
+Phase 8 additionally stores one non-sensitive `has_completed_onboarding` Boolean
+in Preferences DataStore. It is separate from Room because it is simple app
+configuration, and it is never accessed directly from a Composable.
+
 ## Runtime boundary
 
 ```text

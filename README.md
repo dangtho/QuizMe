@@ -5,7 +5,7 @@ Compose, Material 3, Clean Architecture, and MVVM.
 
 ## Current status
 
-Phase 7 — Viral Sharing + Result Card Generator is implemented:
+Phase 8 — Deep Links + Viral Loop + Onboarding + Retention is implemented:
 
 - Offline JSON content in `data/src/main/assets/quizzes/quizzes.json`
 - 12 quizzes, 6 categories, and 65 questions
@@ -30,7 +30,13 @@ Phase 7 — Viral Sharing + Result Card Generator is implemented:
 - Dynamic entertainment-focused share text
 - Secure FileProvider `content://` delivery through Android's native share sheet
 - MediaStore Save Image support in `Pictures/VibeCheck`
-- Replaceable share-link provider prepared for a future `vibecheck://quiz/{quizId}` format
+- Canonical `vibecheck://quiz/{quizId}` links in every result share message
+- Validated Android-free deep-link parser and builder with future HTTPS parsing preparation
+- Cold-, warm-, and background-start routing through the existing MainActivity
+- One-shot, SavedState-backed pending links that survive first-launch onboarding
+- Three-page accessible onboarding with Skip and DataStore-backed completion
+- Deep-linked Quiz Detail social banner and offline-friendly missing-content state
+- Returning-user Home with Room-backed Recently Played and existing Favorites
 - Session state survives normal configuration changes through its ViewModel
 - Loading, empty, error, retry, and invalid-ID handling
 - Room database version 2 with exported schemas and an explicit 1→2 migration
@@ -46,8 +52,8 @@ Phase 7 — Viral Sharing + Result Card Generator is implemented:
 - Content-driven Featured, Trending, Popular, New, Categories, and Favorites discovery
 - Room-backed recent searches with deduplication, removal, clear, and migration 1→2
 
-Production deep links, backend/cloud sync, analytics, authentication, and Phase 8
-viral-loop/onboarding work remain intentionally deferred.
+Verified HTTPS App Links, backend/cloud sync, analytics, authentication, notifications,
+and Phase 9 content-expansion work remain intentionally deferred.
 
 ## Architecture
 
@@ -72,6 +78,10 @@ ResultId → ShareCardData → ShareCardGenerator → PNG → FileProvider → S
 ```
 
 ```text
+Share Link → MainActivity → DeepLinkParser → StartupState → Quiz Detail → Start Quiz
+```
+
+```text
 Room → History/Favorites Repository → UseCase → ViewModel → Compose
 ```
 
@@ -85,7 +95,8 @@ Room → History/Favorites Repository → UseCase → ViewModel → Compose
 
 Domain has no Android, Compose, resource, JSON DTO, or persistence dependency.
 See `docs/architecture/architecture.md`, `docs/content.md`, `docs/quiz-flow.md`,
-and `docs/sharing.md` for details.
+`docs/sharing.md`, `docs/deep-links.md`, `docs/onboarding.md`, and
+`docs/viral-loop.md` for details.
 
 ## Local catalog
 

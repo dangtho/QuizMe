@@ -31,6 +31,7 @@ class HomeScreenTest {
                             popularQuizzes = listOf(PreviewCatalogData.quiz),
                             newQuizzes = listOf(PreviewCatalogData.quiz),
                             favoriteQuizzes = emptyList(),
+                            recentlyPlayedQuizzes = emptyList(),
                         ),
                     ),
                     onCategoryClick = {},

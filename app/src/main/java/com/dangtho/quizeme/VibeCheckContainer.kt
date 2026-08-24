@@ -5,6 +5,7 @@ import com.dangtho.quizeme.data.local.AssetQuizContentReader
 import com.dangtho.quizeme.data.local.JsonQuizLocalDataSource
 import com.dangtho.quizeme.data.repository.QuizRepositoryImpl
 import com.dangtho.quizeme.data.repository.InMemoryShareResultRepository
+import com.dangtho.quizeme.data.preferences.DataStoreOnboardingRepository
 import com.dangtho.quizeme.data.local.database.VibeCheckLocalPersistence
 import com.dangtho.quizeme.domain.usecase.AddFavoriteQuizUseCase
 import com.dangtho.quizeme.domain.usecase.ClearQuizHistoryUseCase
@@ -38,6 +39,10 @@ import com.dangtho.quizeme.domain.usecase.ShareCardDataMapper
 import com.dangtho.quizeme.domain.usecase.ShareLinkProvider
 import com.dangtho.quizeme.domain.usecase.ShareTextGenerator
 import com.dangtho.quizeme.domain.usecase.ShareTextTemplate
+import com.dangtho.quizeme.domain.usecase.CompleteOnboardingUseCase
+import com.dangtho.quizeme.domain.usecase.ObserveOnboardingCompletedUseCase
+import com.dangtho.quizeme.domain.deeplink.DeepLinkBuilder
+import com.dangtho.quizeme.domain.deeplink.DeepLinkParser
 import com.dangtho.quizeme.presentation.share.ShareCardUiModelMapper
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardGenerator
 import com.dangtho.quizeme.presentation.share.platform.AndroidShareCardSaver
@@ -55,6 +60,9 @@ class VibeCheckContainer(context: Context) {
     private val favoriteRepository = persistence.favorites
     private val recentSearchRepository = persistence.recentSearches
     private val transientShareResultRepository = InMemoryShareResultRepository()
+    private val onboardingRepository = DataStoreOnboardingRepository(context)
+    val deepLinkParser = DeepLinkParser()
+    val deepLinkBuilder = DeepLinkBuilder()
 
     val getQuizzes = GetQuizzesUseCase(quizRepository)
     val getQuizById = GetQuizByIdUseCase(quizRepository)
@@ -81,6 +89,8 @@ class VibeCheckContainer(context: Context) {
     val saveRecentSearch = SaveRecentSearchUseCase(recentSearchRepository)
     val removeRecentSearch = RemoveRecentSearchUseCase(recentSearchRepository)
     val clearRecentSearches = ClearRecentSearchesUseCase(recentSearchRepository)
+    val observeOnboardingCompleted = ObserveOnboardingCompletedUseCase(onboardingRepository)
+    val completeOnboarding = CompleteOnboardingUseCase(onboardingRepository)
     val cacheTransientShareResult = CacheTransientShareResultUseCase(transientShareResultRepository)
     val getShareableResultById = GetShareableResultByIdUseCase(
         resultRepository,
@@ -91,7 +101,7 @@ class VibeCheckContainer(context: Context) {
             branding = context.getString(R.string.share_branding),
             callToAction = context.getString(R.string.share_card_cta),
         ),
-        linkProvider = ShareLinkProvider { null },
+        linkProvider = ShareLinkProvider(deepLinkBuilder::buildQuizLink),
     )
     val shareTextGenerator = ShareTextGenerator(
         ShareTextTemplate(

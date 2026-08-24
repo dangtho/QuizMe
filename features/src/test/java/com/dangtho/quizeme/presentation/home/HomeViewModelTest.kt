@@ -6,6 +6,8 @@ import com.dangtho.quizeme.domain.usecase.GetQuizzesUseCase
 import com.dangtho.quizeme.domain.usecase.*
 import com.dangtho.quizeme.testing.FakeQuizRepository
 import com.dangtho.quizeme.testing.FakeFavoriteRepository
+import com.dangtho.quizeme.testing.FakeQuizResultRepository
+import com.dangtho.quizeme.testing.historyFixture
 import com.dangtho.quizeme.testing.MainDispatcherRule
 import com.dangtho.quizeme.testing.quizFixture
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -31,6 +33,10 @@ class HomeViewModelTest {
         val state = viewModel.uiState.value as HomeUiState.Content
         assertEquals("quiz.developer.001", state.content.featuredQuiz.id)
         assertEquals(6, state.content.categories.size)
+        assertEquals(
+            listOf("quiz.developer.001"),
+            state.content.recentlyPlayedQuizzes.map { it.id },
+        )
     }
 
     @Test
@@ -50,9 +56,13 @@ class HomeViewModelTest {
 
     private fun viewModel(repository: FakeQuizRepository): HomeViewModel {
         val favorites = FakeFavoriteRepository()
+        val history = FakeQuizResultRepository(
+            initialResults = listOf(historyFixture()),
+        )
         return HomeViewModel(
             GetQuizzesUseCase(repository), GetFeaturedQuizzesUseCase(), GetTrendingQuizzesUseCase(),
             GetPopularQuizzesUseCase(), GetNewQuizzesUseCase(), GetFavoriteQuizzesUseCase(favorites),
+            GetQuizHistoryUseCase(history),
             AddFavoriteQuizUseCase(favorites), RemoveFavoriteQuizUseCase(favorites),
         )
     }

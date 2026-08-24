@@ -1,5 +1,6 @@
 package com.dangtho.quizeme.domain.usecase
 
+import com.dangtho.quizeme.domain.deeplink.DeepLinkBuilder
 import com.dangtho.quizeme.domain.model.HistoricalDimensionScore
 import com.dangtho.quizeme.domain.model.HistoricalProfileSnapshot
 import com.dangtho.quizeme.domain.model.PersonalityDimensionId
@@ -58,6 +59,21 @@ class ShareResultUseCasesTest {
         assertTrue(text.contains("Người Săn Bug Lúc 2 Giờ Sáng"))
         assertTrue(text.contains("37% match!"))
         assertNull(data.description)
+    }
+
+    @Test
+    fun shareText_containsCanonicalBuilderLink() {
+        val mapper = ShareCardDataMapper(
+            ShareCardCopy("VibeCheck", "Take the quiz"),
+            ShareLinkProvider(DeepLinkBuilder()::buildQuizLink),
+        )
+        val data = mapper.map(history(dimensionCount = 1))
+        val text = ShareTextGenerator(
+            ShareTextTemplate("{emoji} {quizTitle}", "{matchPercentage}%", "Try it", "✨"),
+        ).generate(data)
+
+        assertEquals("vibecheck://quiz/quiz.test", data.shareUrl)
+        assertTrue(text.endsWith("vibecheck://quiz/quiz.test"))
     }
 
     private fun history(dimensionCount: Int) = QuizResultHistory(

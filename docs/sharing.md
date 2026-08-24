@@ -50,15 +50,15 @@ API 30 and newer, so no legacy storage permission or pre-scoped-storage branch
 is necessary. Pending rows are finalized after success and removed after a
 failed write.
 
-## Future links
+## Quiz links
 
-`ShareLinkProvider` currently returns no URL, so Phase 7 does not publish an
-unhandled link or QR code. A later implementation can supply:
+`ShareLinkProvider` delegates to the single domain `DeepLinkBuilder`, so every
+new and historical result message ends with:
 
 ```text
 vibecheck://quiz/{quizId}
 ```
 
-Phase 8 can then route social post → VibeCheck → specific quiz → Start Quiz,
-including cold- and warm-start handling, without changing card generation or
-share-text composition.
+The URL points to the quiz rather than a remotely hosted result. Android routes
+it through onboarding when needed, then opens the local Quiz Detail. The card
+CTA remains short; the clickable link lives in share text.

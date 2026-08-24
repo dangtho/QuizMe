@@ -13,6 +13,7 @@ data class HomeContentUiModel(
     val popularQuizzes: List<QuizPreviewUiModel>,
     val newQuizzes: List<QuizPreviewUiModel>,
     val favoriteQuizzes: List<QuizPreviewUiModel>,
+    val recentlyPlayedQuizzes: List<QuizPreviewUiModel>,
 )
 
 sealed interface HomeUiState {

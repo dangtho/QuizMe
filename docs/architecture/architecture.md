@@ -8,8 +8,9 @@ shell, Phase 2 added a local-first quiz content pipeline, Phase 3 added a
 generic in-memory Quiz Player, Phase 4 added pure scoring and result engines,
 and Phase 5 adds Room-backed Result History and Favorites without changing
 dependency direction. Phase 6 adds offline Search and Discovery, and Phase 7
-adds local result-card generation and native Android sharing while preserving
-the same boundaries.
+adds local result-card generation and native Android sharing. Phase 8 adds
+startup coordination, local onboarding preferences, quiz deep links, and
+history-backed retention while preserving the same boundaries.
 
 ```text
 Android composition root
@@ -247,10 +248,39 @@ saving are behind presentation-facing abstractions. The generated card uses a
 fixed VibeCheck light palette, so its appearance does not change with system
 theme; Share Preview itself continues to follow Light, Dark, or System mode.
 
+## Deep-link and startup flow
+
+```text
+ACTION_VIEW Intent
+  ↓ MainActivity forwards dataString only
+StartupViewModel + SavedStateHandle
+  ↓ DeepLinkParser
+DeepLinkDestination.Quiz
+  ↓ onboarding complete?
+  ├── no → Onboarding → Preferences DataStore → pending destination
+  └── yes
+Quiz Detail route (quizId + DEEP_LINK entry point)
+  ↓ GetQuizByIdUseCase
+Validated local JSON catalog
+```
+
+Domain owns the parser, builder, destination, and `QuizEntryPoint` without
+Android URI or Intent types. MainActivity contains no catalog lookup or routing
+business logic. The startup ViewModel gives the latest accepted link a monotonic
+token, retains it in `SavedStateHandle`, and clears it only after Navigation
+Compose consumes it. A deep link replaces an already-visible Quiz Detail rather
+than stacking duplicate detail destinations.
+
+Preferences DataStore stores only `has_completed_onboarding`. Pending links are
+transient SavedState, not permanent tracking data. Home combines existing Room
+result history and favorite flows with the local catalog to show up to three
+distinct recently played quizzes and useful favorites.
+
 ## Decisions deferred
 
-Dependency-injection framework, HTTP client, backend/cloud sync, production
-deep links, and authentication remain deferred. Room is the approved Phase 5 local database.
+Dependency-injection framework, HTTP client, backend/cloud sync, verified HTTPS
+App Links, and authentication remain deferred. Room is the approved result/favorite
+database and Preferences DataStore owns the approved onboarding flag.
 Kotlinx Serialization serves catalog JSON and internal snapshot columns without
 introducing another serializer.
 
